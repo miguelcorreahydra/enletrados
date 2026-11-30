@@ -93,8 +93,12 @@ async function formar(p, palabra) {
     await progreso({ hechos: [1, 2], monedas: 100, llegada: "2026-11-01" }); await ir("/nivel/3/");
     const e3 = await estado(); if (!e3.groone && e3.slots.every(s => s.startsWith("anchor:"))) ok("nivel 3 mientras se juega: solo el anchor de arriba"); else mal("nivel 3 en juego: " + JSON.stringify(e3));
     await completar(); const e3b = await estado();
-    const fin = await p.evaluate(() => { const d = document.querySelector(".espacio-anuncio.real"), b = document.querySelector("a.con-vineta");
+    const fin = await p.evaluate(() => { const ds = document.querySelectorAll(".hoja .espacio-anuncio.real"), d = ds[ds.length - 1], b = document.querySelector("a.con-vineta");
       return { distancia: d && b ? Math.round(d.getBoundingClientRect().top - b.getBoundingClientRect().bottom) : null, lleno: !!(d && d.querySelector(".gpt-sim")) }; });
+    if (e3b.slots.some(s => /^display:Enletrados_Content5_/.test(s))) ok("nivel 3 completado: segundo display Content5"); else mal("sin Content5: " + JSON.stringify(e3b.slots));
+    const orden = await p.evaluate(() => { const d = document.querySelector(".hoja .espacio-anuncio.real"), r = document.querySelector(".hoja .repaso"), b = document.querySelector(".hoja .botones");
+      if (!d || !r || !b) return null; const c = d.getBoundingClientRect(); return { antesDelRepaso: c.bottom <= r.getBoundingClientRect().top, lejosBotones: b.getBoundingClientRect().top - c.bottom }; });
+    if (orden && orden.antesDelRepaso && orden.lejosBotones >= 32) ok(`Content5 va antes del repaso, a ${Math.round(orden.lejosBotones)} px de los botones`); else mal("Content5 fuera de lugar: " + JSON.stringify(orden));
     if (e3b.vineta === "true" && e3b.slots.some(s => /^display:Enletrados_Content3_/.test(s)) && fin.lleno) ok(`nivel 3 completado: Content3 y viñeta para «Siguiente nivel» (${e3b.slots.join(", ")})`); else mal("nivel 3 completado: " + JSON.stringify({ e3b, fin }));
     const CAP = path.join(__dirname, "capturas"); fs.mkdirSync(CAP, { recursive: true });
     await p.evaluate(() => { const d = document.querySelector(".espacio-anuncio.real"); d && d.scrollIntoView({ block: "center" }); }); await espera(400);
@@ -147,19 +151,25 @@ async function formar(p, palabra) {
     if (carta && oc && c2 && hoy1 === 1 && hoy2 === 2) ok("otra carta: al ver el anuncio llega otra carta y se abre con su regalo"); else mal("otra carta: " + JSON.stringify({ carta: !!carta, oferta: !!oc, otra: !!c2, hoy1, hoy2 }));
 
     // 3b) regalo de Tilde: sale solo en el nivel 4 (no en el 5, que tiene cofre, ni en el 6); al verlo, +30 y sin viñeta
-    const regalo = async (n, modo, ver) => {
+    const regalo = async (n, modo, ver, variante = "monedas") => {
       await progreso({ hechos: Array.from({ length: n - 1 }, (_, i) => i + 1), monedas: 100, llegada: "2026-11-01" });
+      await p.evaluate(v => localStorage.setItem("enl_varregalo", JSON.stringify(v)), variante);
       await ir(`/nivel/${n}/`, 2000); await p.evaluate(m => (window.__gptModo = m), modo);
       await completar(); const hay = !!(await p.$("#regalo-tilde"));
       if (!hay || !ver) return { hay };
-      const antes = await p.evaluate(() => JSON.parse(localStorage.getItem("enl_progreso")).monedas);
+      const texto = await p.$eval("#regalo-tilde", e => e.textContent);
+      const leerP = () => p.evaluate(() => JSON.parse(localStorage.getItem("enl_progreso")));
+      const antes = await leerP();
       await p.click('[data-accion="regalo-ver"]'); await espera(3000);
-      return { hay, ganadas: (await p.evaluate(() => JSON.parse(localStorage.getItem("enl_progreso")).monedas)) - antes,
+      const despues = await leerP();
+      return { hay, texto, ganadas: despues.monedas - antes.monedas, letras: despues.gratis - antes.gratis,
         sinVineta: await p.evaluate(() => { const a = [...document.querySelectorAll(".hoja .botones a")].find(x => /Siguiente/.test(x.textContent)); return !!a && a.dataset.googleInterstitial === "false" && !a.classList.contains("con-vineta"); }) };
     };
     const g4 = await regalo(4, "ok", true), g5 = await regalo(5, "ok", false), g6 = await regalo(6, "ok", false);
     if (g4.hay && g4.ganadas === 30 && g4.sinVineta) ok("regalo de Tilde en el nivel 4: al ver el anuncio da +30 monedas y apaga la viñeta de ese paso"); else mal("regalo nivel 4: " + JSON.stringify(g4));
     if (!g5.hay && !g6.hay) ok("sin regalo en el nivel 5 (tiene cofre) ni en el 6"); else mal("regalo fuera de lugar: " + JSON.stringify({ g5, g6 }));
+    const g4b = await regalo(4, "ok", true, "letras");
+    if (g4b.hay && /2 letras gratis/.test(g4b.texto) && g4b.letras === 2 && g4b.ganadas === 0 && g4b.sinVineta) ok("prueba A/B: con la versión «letras» el regalo da 2 letras gratis (sin monedas) y apaga la viñeta"); else mal("regalo letras: " + JSON.stringify(g4b));
     const g7 = await regalo(7, "ok", false);
     if (g7.hay) { await p.click('[data-accion="regalo-no"]'); await espera(500); }
     if (g7.hay && !(await p.$("#regalo-tilde"))) ok("nivel 7: el regalo sale y «No, gracias» lo cierra sin anuncio"); else mal("nivel 7: " + JSON.stringify(g7));

@@ -311,7 +311,7 @@
   // display de las pantallas de completado: con Ad Manager, un <div groone="ContentN"> (groone.js se carga al aparecer)
   function espacioAnuncio(extra, cual) {
     if (ANUNCIOS === "simulados") return '<div class="espacio-anuncio" data-clarity-mask="true" data-hj-suppress>Espacio de anuncio (simulado)' + (extra || "") + "</div>";
-    var nombre = ANUNCIOS === "activos" && document.documentElement.dataset[cual === "diario" ? "espacioDiario" : "espacioNivel"];
+    var nombre = ANUNCIOS === "activos" && document.documentElement.dataset[cual === "diario" ? "espacioDiario" : cual === "nivel2" ? "espacioNivel2" : "espacioNivel"];
     return nombre && /^Content\d+$/.test(nombre) ? '<div class="espacio-anuncio real" data-clarity-mask="true" data-hj-suppress><div groone="' + nombre + '" lazyload="true"></div></div>' : "";
   }
   function recompensasHoy() { var r = leer("recompensas", null); return r && r.fecha === HOY ? r.n : 0; }
@@ -897,25 +897,33 @@
     var UMBRALES = [1, 4, 8, 13, 20, 30];
     // Ventana «Tilde tiene un regalo»: el anuncio solo se ve si el jugador toca «Ver anuncio» (así lo exige Google para la
     // recompensa). Si lo ve, gana 30 monedas y ese paso al siguiente nivel no muestra la viñeta (nunca dos anuncios seguidos).
-    var REGALO_MONEDAS = 30;
+    var REGALO_MONEDAS = 30, REGALO_LETRAS = 2;
+    // Prueba A/B (30 nov 2026): a la mitad de los jugadores el regalo les da 2 letras gratis en vez de 30 monedas.
+    // A cada jugador le toca una versión al azar y siempre ve la misma. En GA4: tipo «regalo» (monedas) o «regalo_letras».
+    var VAR_REGALO = leer("varregalo", null);
+    if (VAR_REGALO !== "monedas" && VAR_REGALO !== "letras") { VAR_REGALO = Math.random() < 0.5 ? "monedas" : "letras"; guardar("varregalo", VAR_REGALO); }
+    var REG_LETRAS = VAR_REGALO === "letras", TIPO_REGALO = REG_LETRAS ? "regalo_letras" : "regalo";
+    var PREMIO_REGALO = REG_LETRAS ? REGALO_LETRAS + " letras gratis" : "+" + REGALO_MONEDAS + " monedas";
     function regaloTilde() {
       if (!$("velo").classList.contains("ver") || $("regalo-tilde")) return;
       var v = document.createElement("div"); v.className = "regalo-velo"; v.id = "regalo-tilde";
       v.innerHTML = '<div class="regalo" role="dialog" aria-modal="true" aria-labelledby="regalo-t">' +
         '<svg class="regalo-tilde" viewBox="0 0 64 40" aria-hidden="true"><path d="M4 20C14 6 24 6 31 17s19 12 29-3" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><ellipse cx="33" cy="22" rx="9" ry="5.5" fill="currentColor"/><circle cx="42" cy="19" r="4.6" fill="currentColor"/><path d="M46 19.5l5 1-5 1.6z" fill="#E08A3C"/><path d="M25 23l-11 9M26 25l-8 11" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>' +
-        '<h3 id="regalo-t">Tilde tiene un regalo para ti</h3><p>Mira un anuncio corto y gana <b>+' + REGALO_MONEDAS + ' monedas</b>.</p>' +
-        ofertaAnuncio("regalo-ver", "Ver anuncio", "+" + REGALO_MONEDAS + " monedas al verlo completo") +
+        '<h3 id="regalo-t">Tilde tiene un regalo para ti</h3><p>Mira un anuncio corto y gana <b>' + PREMIO_REGALO + '</b>.</p>' +
+        ofertaAnuncio("regalo-ver", "Ver anuncio", PREMIO_REGALO + " al verlo completo") +
         '<button class="boton sec" data-accion="regalo-no">No, gracias</button></div>';
       document.body.appendChild(v);
       requestAnimationFrame(function () { v.classList.add("ver"); });
-      evento("enl_recompensa", { tipo: "regalo", estado: "ofrecido", nivel: D.n });
+      evento("enl_recompensa", { tipo: TIPO_REGALO, estado: "ofrecido", nivel: D.n });
       var fuera = function () { v.classList.remove("ver"); setTimeout(function () { v.remove(); }, 250); };
       v.addEventListener("click", function (e) {
         if (e.target === v || e.target.closest('[data-accion="regalo-no"]')) return fuera();
         var b = e.target.closest('[data-accion="regalo-ver"]'); if (!b) return;
         fuera();
-        verAnuncio("regalo", function () {
-          ganarMonedas(REGALO_MONEDAS, $("monedas")); suena.cofre(); aviso("¡+" + REGALO_MONEDAS + " monedas de Tilde!", 2200);
+        verAnuncio(TIPO_REGALO, function () {
+          if (REG_LETRAS) { p.gratis += REGALO_LETRAS; guardarP(); dibujarCupo(true); aviso("¡" + PREMIO_REGALO + " de Tilde!", 2600); }
+          else { ganarMonedas(REGALO_MONEDAS, $("monedas")); aviso("¡+" + REGALO_MONEDAS + " monedas de Tilde!", 2200); }
+          suena.cofre();
           var sig = document.querySelector(".hoja a.con-vineta"); // sin viñeta después de ver la recompensa
           if (sig) { sig.classList.remove("con-vineta"); sig.setAttribute("data-google-interstitial", "false"); }
         });
@@ -961,6 +969,8 @@
           '</small></div><div class="barra"><i id="barra-escena" style="--p:' + (antes / totalMundo * 100) + '"></i></div><p class="nota-detalle">' + nota + "</p></div></div>";
         h = h.replace('class="escena"', 'class="escena" data-det="' + det + '" data-antes="' + detAntes + '"');
       }
+      // segundo display (Content5, aprobado el 30 nov 2026): entre la escena y el repaso, lejos de los botones
+      h += espacioAnuncio("", "nivel2");
       h += repaso();
       if (st.x.length) h += '<p class="extras-nota">Además encontraste ' + st.x.length + " palabra" + (st.x.length > 1 ? "s" : "") + " extra.</p>";
       var sig = D.siguiente ? '<a class="boton prin' + (D.vinetaSiguiente ? " con-vineta" : "") + '" href="' + D.siguiente + '"' + (D.vinetaSiguiente ? "" : ' data-google-interstitial="false"') +

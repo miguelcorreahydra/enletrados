@@ -44,3 +44,12 @@ Cada día el usuario envía capturas de **ayer, día completo**: Meta (vista «E
 - **Regalo de Tilde:** 379 ofrecidos, 17 aceptados (4,5 %; subió desde 1,6 %).
 - Decisión: seguir hasta el día 7 sin subir presupuesto. Pendiente: desglose por anuncio y por país (Meta y Groone).
 - Por anuncio, acumulado 27–29 nov: Anuncio 2 = 386 COP por nivel 3 (10), Anuncio 1 = 485 (10), Anuncio 3 = 583 (69; Meta le da el 78 % del gasto), **Anuncio 4 = 944 (7), el peor**. Recomendación: apagar el 4.
+
+## Desglose por país, 28–29 nov (Meta + GA4; Groone no da país)
+| País | Inversión | Jugadores GA4 | Costo/jugador | Nivel 3 (Meta) | Costo N3 | Niveles completos | Niveles/jugador | Min/jugador | Costo por nivel jugado | CPM | Ingreso estimado* | Ingreso ÷ inversión* |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| México | 21.213 | 84 | 253 | 42 | 505 | 902 | 10,7 | 7,6 | 23,5 | 5.278 | ~1.890 | ~8,9 % |
+| Argentina | 10.548 | 41 | 257 | 18 | 586 | 628 | 15,3 | 10,0 | 16,8 | 4.814 | ~1.240 | ~11,8 % |
+| Colombia | 9.709 | 30 | 324 | 13 | 747 | 397 | 13,2 | 14,5 | 24,5 | 5.110 | ~750 | ~7,7 % |
+| Chile | 1.547 | 7 | 221 | 1 | 1.547 | 73 | 10,4 | 3,0 | 21,2 | 6.366 | ~160 | ~10,6 % |
+\* Reparte los 4.050 COP de Groone según páginas vistas de cada país, suponiendo el mismo eCPM en todos (no lo sabemos).

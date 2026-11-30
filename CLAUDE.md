@@ -85,7 +85,7 @@ Responder siempre en español.
   portada y páginas de texto, 1,2 s después de la página (con `data-anchor="TOP"`); niveles y diario, **solo cuando
   aparece la pantalla de completado** (groone busca los `div groone` una sola vez), con `data-interstitial` desde el
   nivel 3. Espacios: portada Content1, cómo jugar Content2, nivel completado Content3, diario completado Content4
-  (Content5 libre). Muro de ofertas bloqueado con `googlefc.controlledMessagingFunction`.
+  y **Content5 (30 nov 2026): segundo display en nivel completado, entre la escena y el repaso** (lejos de los botones). Muro de ofertas bloqueado con `googlefc.controlledMessagingFunction`.
   **No se usa `rewardsv2.min.js`**: abre sola una ventana que bloquea la página al cargar (también en plena partida),
   puede redirigir, carga Poppins de Google y no le avisa al juego. La recompensa va por `verAnuncio()` con la unidad de
   Ad Manager en `recompensa`: `/23070559321/enletrados.cosmovil.com.mx/Enletrados_Rewards_20261127` (leída de la
@@ -271,6 +271,8 @@ Responder siempre en español.
     - **regalo de Tilde** (aprobado el 27 nov 2026): en los niveles 4, 7, 10, 13… (no en los de cofre) sale sola una
       ventana «Tilde tiene un regalo para ti» con «Ver anuncio» (+30 monedas) y «No, gracias». Si lo ve, ese paso al
       siguiente nivel no muestra la viñeta. Reemplaza a «triplicar monedas»;
+      **prueba A/B desde el 30 nov 2026:** la mitad de los jugadores (al azar, fijo en `enl_varregalo`) recibe **2 letras
+      gratis** en vez de 30 monedas; en GA4 `tipo` = `regalo` o `regalo_letras`. Se decide la ganadora con los datos;
     - cartero: **abrir otra carta ahora**, sin esperar las 4 horas.
     - Todo pasa por `verAnuncio()` en `app.js`: hoy simula; con Ad Manager activo usa `window.enlAnuncios.recompensa()`.
       Evento `enl_recompensa` (pedido, visto, cerrado, sin_anuncio). Vigilar el CTR: en los blogs el reward llegó a 45–48 %.

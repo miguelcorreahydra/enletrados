@@ -71,7 +71,7 @@ const social = (ruta, d) => [["og:type", "website"], ["og:site_name", "Enletrado
   ["og:image:alt", "El pueblo de Enletrados y Tilde, la golondrina"]].map(([k, v]) => `<meta property="${k}" content="${esc(v)}">`).join("\n")
   + `\n<meta name="twitter:card" content="summary_large_image">`;
 function pagina(ruta, d) {
-  const html = sinVineta(rellenar(BASE, Object.assign({ css: CSS, js: JS, iconos: ICONOS, robots: "index, follow", precarga: PRECARGA, anuncios: MODO_ANUNCIOS, estiloExtra: "", htmlExtra: "", anunciosJs: (ANUNCIOS_JS ? ` data-anuncios-js="/${ANUNCIOS_JS}" data-espacio-nivel="${ESPACIOS.nivel_completado || ""}" data-espacio-diario="${ESPACIOS.diario_completado || ""}"` : "") + Object.entries(MED).map(([k, v]) => ` data-${k}="${v}"`).join(""),
+  const html = sinVineta(rellenar(BASE, Object.assign({ css: CSS, js: JS, iconos: ICONOS, robots: "index, follow", precarga: PRECARGA, anuncios: MODO_ANUNCIOS, estiloExtra: "", htmlExtra: "", anunciosJs: (ANUNCIOS_JS ? ` data-anuncios-js="/${ANUNCIOS_JS}" data-espacio-nivel="${ESPACIOS.nivel_completado || ""}" data-espacio-nivel2="${ESPACIOS.nivel_completado_2 || ""}" data-espacio-diario="${ESPACIOS.diario_completado || ""}"` : "") + Object.entries(MED).map(([k, v]) => ` data-${k}="${v}"`).join(""),
     canonica: d.indexar === false ? "" : `<link rel="canonical" href="${DOMINIO}${ruta}">`, social: social(ruta, d) }, d)));
   if (ruta.endsWith(".html")) fs.writeFileSync(path.join(DIST, ruta), html);
   else { const dir = path.join(DIST, ruta); fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(path.join(dir, "index.html"), html); }
@@ -281,5 +281,5 @@ if (sinAprobar) console.log(`Ojo: ${sinAprobar} de ${enUso.length} palabras en u
 const bytesDe = r => fs.statSync(path.join(DIST, r.replace(/^\//, ""))).size;
 const letrasB = bytesDe(ARCHIVO["fraunces-600.woff2"]) + bytesDe(ARCHIVO["nunito-800.woff2"]), puebloB = bytesDe(ARCHIVO["pueblo.webp"]) + bytesDe(ARCHIVO["lugar-1.webp"]);
 const portadaTotal = portadaGz + cssGz + jsGz + letrasB + puebloB, nivelTotal = nivelGz + cssGz + jsGz + letrasB;
-console.log(`Primera carga: portada ${kb(portadaTotal)} (letras ${kb(letrasB)}, pueblo ${kb(puebloB)}) · nivel ${kb(nivelTotal)} (límite: 100 KB)`);
+console.log(`Primera carga: portada ${kb(portadaTotal)} [${portadaTotal} B] (letras ${kb(letrasB)}, pueblo ${kb(puebloB)}) · nivel ${kb(nivelTotal)} (límite: 100 KB)`);
 if (portadaTotal > 100 * 1024 || nivelTotal > 100 * 1024) console.error("Ojo: la primera carga pasa de 100 KB.");

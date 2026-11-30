@@ -1,0 +1,2734 @@
+{
+ "dias": {
+  "2026-11-27": {
+   "totalUsers": 53,
+   "newUsers": 54,
+   "sessions": 66,
+   "engagedSessions": 55,
+   "averageSessionDuration": 466.4757154848484,
+   "userEngagementDuration": 18888,
+   "screenPageViews": 571,
+   "eventos": {
+    "enl_palabra": {
+     "veces": 1033,
+     "usuarios": 30
+    },
+    "page_view": {
+     "veces": 571,
+     "usuarios": 53
+    },
+    "user_engagement": {
+     "veces": 548,
+     "usuarios": 41
+    },
+    "scroll": {
+     "veces": 506,
+     "usuarios": 52
+    },
+    "enl_nivel_inicio": {
+     "veces": 339,
+     "usuarios": 34
+    },
+    "enl_nivel_completo": {
+     "veces": 323,
+     "usuarios": 28
+    },
+    "enl_recompensa": {
+     "veces": 74,
+     "usuarios": 10
+    },
+    "session_start": {
+     "veces": 67,
+     "usuarios": 53
+    },
+    "first_visit": {
+     "veces": 54,
+     "usuarios": 53
+    },
+    "enl_ayuda": {
+     "veces": 52,
+     "usuarios": 13
+    },
+    "enl_inicio": {
+     "veces": 29,
+     "usuarios": 29
+    },
+    "enl_nivel_1": {
+     "veces": 28,
+     "usuarios": 27
+    },
+    "enl_nivel_3": {
+     "veces": 13,
+     "usuarios": 13
+    },
+    "enl_navegador_externo": {
+     "veces": 11,
+     "usuarios": 11
+    },
+    "enl_nivel_5": {
+     "veces": 7,
+     "usuarios": 7
+    },
+    "enl_nivel_10": {
+     "veces": 6,
+     "usuarios": 6
+    },
+    "enl_diario_inicio": {
+     "veces": 2,
+     "usuarios": 2
+    },
+    "enl_cartero": {
+     "veces": 1,
+     "usuarios": 1
+    },
+    "enl_diario": {
+     "veces": 1,
+     "usuarios": 1
+    }
+   },
+   "paises": [
+    {
+     "pais": "Colombia",
+     "usuarios": 21,
+     "sesiones": 24,
+     "min_por_usuario": 2.7,
+     "seg_por_sesion": 244
+    },
+    {
+     "pais": "Mexico",
+     "usuarios": 21,
+     "sesiones": 27,
+     "min_por_usuario": 9.9,
+     "seg_por_sesion": 689
+    },
+    {
+     "pais": "Argentina",
+     "usuarios": 10,
+     "sesiones": 12,
+     "min_por_usuario": 4.4,
+     "seg_por_sesion": 309
+    },
+    {
+     "pais": "Chile",
+     "usuarios": 1,
+     "sesiones": 3,
+     "min_por_usuario": 6.8,
+     "seg_por_sesion": 866
+    }
+   ],
+   "fuentes": [
+    {
+     "fuente": "facebook / paid",
+     "usuarios": 46,
+     "sesiones": 57
+    },
+    {
+     "fuente": "(direct) / (none)",
+     "usuarios": 7,
+     "sesiones": 9
+    }
+   ],
+   "dispositivos": [
+    {
+     "tipo": "mobile",
+     "usuarios": 46
+    },
+    {
+     "tipo": "desktop",
+     "usuarios": 6
+    },
+    {
+     "tipo": "tablet",
+     "usuarios": 2
+    }
+   ],
+   "recompensas": [
+    {
+     "tipo": "regalo",
+     "estado": "ofrecido",
+     "veces": 63
+    },
+    {
+     "tipo": "cofre",
+     "estado": "pedido",
+     "veces": 4
+    },
+    {
+     "tipo": "cofre",
+     "estado": "sin_anuncio",
+     "veces": 3
+    },
+    {
+     "tipo": "letras",
+     "estado": "pedido",
+     "veces": 2
+    },
+    {
+     "tipo": "regalo",
+     "estado": "pedido",
+     "veces": 1
+    },
+    {
+     "tipo": "regalo",
+     "estado": "visto",
+     "veces": 1
+    }
+   ],
+   "niveles": [
+    {
+     "nivel": 1,
+     "usuarios": 52,
+     "vistas": 74
+    },
+    {
+     "nivel": 2,
+     "usuarios": 29,
+     "vistas": 39
+    },
+    {
+     "nivel": 3,
+     "usuarios": 27,
+     "vistas": 38
+    },
+    {
+     "nivel": 4,
+     "usuarios": 18,
+     "vistas": 23
+    },
+    {
+     "nivel": 5,
+     "usuarios": 15,
+     "vistas": 22
+    },
+    {
+     "nivel": 6,
+     "usuarios": 13,
+     "vistas": 19
+    },
+    {
+     "nivel": 7,
+     "usuarios": 11,
+     "vistas": 14
+    },
+    {
+     "nivel": 8,
+     "usuarios": 10,
+     "vistas": 13
+    },
+    {
+     "nivel": 9,
+     "usuarios": 9,
+     "vistas": 13
+    },
+    {
+     "nivel": 10,
+     "usuarios": 9,
+     "vistas": 12
+    },
+    {
+     "nivel": 11,
+     "usuarios": 9,
+     "vistas": 11
+    },
+    {
+     "nivel": 12,
+     "usuarios": 9,
+     "vistas": 16
+    },
+    {
+     "nivel": 13,
+     "usuarios": 9,
+     "vistas": 16
+    },
+    {
+     "nivel": 14,
+     "usuarios": 8,
+     "vistas": 12
+    },
+    {
+     "nivel": 15,
+     "usuarios": 7,
+     "vistas": 10
+    },
+    {
+     "nivel": 16,
+     "usuarios": 7,
+     "vistas": 7
+    },
+    {
+     "nivel": 17,
+     "usuarios": 7,
+     "vistas": 10
+    },
+    {
+     "nivel": 18,
+     "usuarios": 7,
+     "vistas": 7
+    },
+    {
+     "nivel": 19,
+     "usuarios": 5,
+     "vistas": 5
+    },
+    {
+     "nivel": 20,
+     "usuarios": 4,
+     "vistas": 4
+    },
+    {
+     "nivel": 21,
+     "usuarios": 4,
+     "vistas": 4
+    },
+    {
+     "nivel": 22,
+     "usuarios": 4,
+     "vistas": 4
+    },
+    {
+     "nivel": 23,
+     "usuarios": 4,
+     "vistas": 5
+    },
+    {
+     "nivel": 24,
+     "usuarios": 4,
+     "vistas": 4
+    },
+    {
+     "nivel": 25,
+     "usuarios": 3,
+     "vistas": 3
+    },
+    {
+     "nivel": 26,
+     "usuarios": 3,
+     "vistas": 3
+    },
+    {
+     "nivel": 27,
+     "usuarios": 3,
+     "vistas": 3
+    },
+    {
+     "nivel": 28,
+     "usuarios": 3,
+     "vistas": 3
+    },
+    {
+     "nivel": 29,
+     "usuarios": 3,
+     "vistas": 3
+    },
+    {
+     "nivel": 30,
+     "usuarios": 2,
+     "vistas": 2
+    },
+    {
+     "nivel": 31,
+     "usuarios": 2,
+     "vistas": 2
+    },
+    {
+     "nivel": 32,
+     "usuarios": 2,
+     "vistas": 2
+    },
+    {
+     "nivel": 33,
+     "usuarios": 2,
+     "vistas": 2
+    },
+    {
+     "nivel": 34,
+     "usuarios": 2,
+     "vistas": 2
+    },
+    {
+     "nivel": 35,
+     "usuarios": 2,
+     "vistas": 2
+    },
+    {
+     "nivel": 36,
+     "usuarios": 2,
+     "vistas": 2
+    },
+    {
+     "nivel": 37,
+     "usuarios": 2,
+     "vistas": 2
+    },
+    {
+     "nivel": 38,
+     "usuarios": 2,
+     "vistas": 2
+    },
+    {
+     "nivel": 39,
+     "usuarios": 2,
+     "vistas": 2
+    },
+    {
+     "nivel": 40,
+     "usuarios": 2,
+     "vistas": 2
+    },
+    {
+     "nivel": 41,
+     "usuarios": 2,
+     "vistas": 1
+    },
+    {
+     "nivel": 42,
+     "usuarios": 2,
+     "vistas": 2
+    },
+    {
+     "nivel": 43,
+     "usuarios": 2,
+     "vistas": 2
+    },
+    {
+     "nivel": 44,
+     "usuarios": 2,
+     "vistas": 2
+    },
+    {
+     "nivel": 45,
+     "usuarios": 2,
+     "vistas": 2
+    },
+    {
+     "nivel": 46,
+     "usuarios": 2,
+     "vistas": 2
+    },
+    {
+     "nivel": 47,
+     "usuarios": 2,
+     "vistas": 2
+    },
+    {
+     "nivel": 48,
+     "usuarios": 2,
+     "vistas": 2
+    },
+    {
+     "nivel": 49,
+     "usuarios": 2,
+     "vistas": 2
+    },
+    {
+     "nivel": 50,
+     "usuarios": 2,
+     "vistas": 2
+    },
+    {
+     "nivel": 51,
+     "usuarios": 2,
+     "vistas": 2
+    },
+    {
+     "nivel": 52,
+     "usuarios": 2,
+     "vistas": 2
+    },
+    {
+     "nivel": 53,
+     "usuarios": 2,
+     "vistas": 2
+    },
+    {
+     "nivel": 54,
+     "usuarios": 2,
+     "vistas": 2
+    },
+    {
+     "nivel": 55,
+     "usuarios": 2,
+     "vistas": 2
+    },
+    {
+     "nivel": 56,
+     "usuarios": 2,
+     "vistas": 2
+    },
+    {
+     "nivel": 57,
+     "usuarios": 2,
+     "vistas": 2
+    },
+    {
+     "nivel": 58,
+     "usuarios": 2,
+     "vistas": 2
+    },
+    {
+     "nivel": 59,
+     "usuarios": 2,
+     "vistas": 2
+    },
+    {
+     "nivel": 60,
+     "usuarios": 2,
+     "vistas": 2
+    },
+    {
+     "nivel": 61,
+     "usuarios": 1,
+     "vistas": 1
+    },
+    {
+     "nivel": 62,
+     "usuarios": 1,
+     "vistas": 1
+    },
+    {
+     "nivel": 63,
+     "usuarios": 1,
+     "vistas": 1
+    },
+    {
+     "nivel": 64,
+     "usuarios": 1,
+     "vistas": 1
+    },
+    {
+     "nivel": 65,
+     "usuarios": 1,
+     "vistas": 1
+    },
+    {
+     "nivel": 66,
+     "usuarios": 1,
+     "vistas": 1
+    },
+    {
+     "nivel": 67,
+     "usuarios": 1,
+     "vistas": 1
+    },
+    {
+     "nivel": 68,
+     "usuarios": 1,
+     "vistas": 1
+    },
+    {
+     "nivel": 69,
+     "usuarios": 1,
+     "vistas": 1
+    },
+    {
+     "nivel": 70,
+     "usuarios": 1,
+     "vistas": 1
+    },
+    {
+     "nivel": 71,
+     "usuarios": 1,
+     "vistas": 1
+    },
+    {
+     "nivel": 72,
+     "usuarios": 1,
+     "vistas": 1
+    },
+    {
+     "nivel": 73,
+     "usuarios": 1,
+     "vistas": 1
+    },
+    {
+     "nivel": 74,
+     "usuarios": 1,
+     "vistas": 1
+    },
+    {
+     "nivel": 75,
+     "usuarios": 1,
+     "vistas": 1
+    },
+    {
+     "nivel": 76,
+     "usuarios": 1,
+     "vistas": 1
+    },
+    {
+     "nivel": 77,
+     "usuarios": 1,
+     "vistas": 1
+    },
+    {
+     "nivel": 78,
+     "usuarios": 1,
+     "vistas": 1
+    },
+    {
+     "nivel": 79,
+     "usuarios": 1,
+     "vistas": 1
+    },
+    {
+     "nivel": 80,
+     "usuarios": 1,
+     "vistas": 1
+    },
+    {
+     "nivel": 81,
+     "usuarios": 1,
+     "vistas": 1
+    },
+    {
+     "nivel": 82,
+     "usuarios": 1,
+     "vistas": 1
+    },
+    {
+     "nivel": 83,
+     "usuarios": 1,
+     "vistas": 1
+    },
+    {
+     "nivel": 84,
+     "usuarios": 1,
+     "vistas": 1
+    },
+    {
+     "nivel": 85,
+     "usuarios": 1,
+     "vistas": 1
+    },
+    {
+     "nivel": 86,
+     "usuarios": 1,
+     "vistas": 1
+    },
+    {
+     "nivel": 87,
+     "usuarios": 1,
+     "vistas": 1
+    },
+    {
+     "nivel": 88,
+     "usuarios": 1,
+     "vistas": 1
+    },
+    {
+     "nivel": 89,
+     "usuarios": 1,
+     "vistas": 1
+    },
+    {
+     "nivel": 90,
+     "usuarios": 1,
+     "vistas": 1
+    },
+    {
+     "nivel": 91,
+     "usuarios": 1,
+     "vistas": 1
+    },
+    {
+     "nivel": 92,
+     "usuarios": 1,
+     "vistas": 1
+    },
+    {
+     "nivel": 93,
+     "usuarios": 1,
+     "vistas": 1
+    },
+    {
+     "nivel": 94,
+     "usuarios": 1,
+     "vistas": 1
+    },
+    {
+     "nivel": 95,
+     "usuarios": 1,
+     "vistas": 1
+    },
+    {
+     "nivel": 96,
+     "usuarios": 1,
+     "vistas": 1
+    },
+    {
+     "nivel": 97,
+     "usuarios": 1,
+     "vistas": 1
+    },
+    {
+     "nivel": 98,
+     "usuarios": 1,
+     "vistas": 1
+    },
+    {
+     "nivel": 99,
+     "usuarios": 1,
+     "vistas": 1
+    },
+    {
+     "nivel": 100,
+     "usuarios": 1,
+     "vistas": 1
+    },
+    {
+     "nivel": 101,
+     "usuarios": 1,
+     "vistas": 1
+    },
+    {
+     "nivel": 102,
+     "usuarios": 1,
+     "vistas": 1
+    },
+    {
+     "nivel": 103,
+     "usuarios": 1,
+     "vistas": 1
+    },
+    {
+     "nivel": 104,
+     "usuarios": 1,
+     "vistas": 2
+    }
+   ],
+   "nivel_max": 104
+  },
+  "2026-11-28": {
+   "totalUsers": 90,
+   "newUsers": 80,
+   "sessions": 107,
+   "engagedSessions": 94,
+   "averageSessionDuration": 865.8648482336448,
+   "userEngagementDuration": 60370,
+   "screenPageViews": 1473,
+   "eventos": {
+    "enl_palabra": {
+     "veces": 4001,
+     "usuarios": 80
+    },
+    "page_view": {
+     "veces": 1473,
+     "usuarios": 90
+    },
+    "user_engagement": {
+     "veces": 1391,
+     "usuarios": 69
+    },
+    "scroll": {
+     "veces": 1375,
+     "usuarios": 89
+    },
+    "enl_nivel_inicio": {
+     "veces": 1374,
+     "usuarios": 90
+    },
+    "enl_nivel_completo": {
+     "veces": 1242,
+     "usuarios": 73
+    },
+    "enl_recompensa": {
+     "veces": 278,
+     "usuarios": 36
+    },
+    "enl_ayuda": {
+     "veces": 213,
+     "usuarios": 44
+    },
+    "session_start": {
+     "veces": 106,
+     "usuarios": 89
+    },
+    "first_visit": {
+     "veces": 80,
+     "usuarios": 79
+    },
+    "enl_inicio": {
+     "veces": 77,
+     "usuarios": 77
+    },
+    "enl_nivel_1": {
+     "veces": 60,
+     "usuarios": 60
+    },
+    "enl_nivel_3": {
+     "veces": 43,
+     "usuarios": 43
+    },
+    "enl_navegador_externo": {
+     "veces": 41,
+     "usuarios": 41
+    },
+    "enl_nivel_5": {
+     "veces": 30,
+     "usuarios": 30
+    },
+    "enl_nivel_10": {
+     "veces": 24,
+     "usuarios": 24
+    },
+    "enl_regreso": {
+     "veces": 11,
+     "usuarios": 11
+    },
+    "enl_cartero": {
+     "veces": 3,
+     "usuarios": 3
+    },
+    "enl_diario": {
+     "veces": 1,
+     "usuarios": 1
+    },
+    "enl_diario_inicio": {
+     "veces": 1,
+     "usuarios": 1
+    }
+   },
+   "paises": [
+    {
+     "pais": "Mexico",
+     "usuarios": 44,
+     "sesiones": 48,
+     "min_por_usuario": 8.5,
+     "seg_por_sesion": 746
+    },
+    {
+     "pais": "Argentina",
+     "usuarios": 24,
+     "sesiones": 31,
+     "min_por_usuario": 13.2,
+     "seg_por_sesion": 829
+    },
+    {
+     "pais": "Colombia",
+     "usuarios": 17,
+     "sesiones": 22,
+     "min_por_usuario": 17.7,
+     "seg_por_sesion": 1220
+    },
+    {
+     "pais": "Chile",
+     "usuarios": 5,
+     "sesiones": 6,
+     "min_por_usuario": 3,
+     "seg_por_sesion": 718
+    }
+   ],
+   "fuentes": [
+    {
+     "fuente": "facebook / paid",
+     "usuarios": 87,
+     "sesiones": 102
+    },
+    {
+     "fuente": "(direct) / (none)",
+     "usuarios": 3,
+     "sesiones": 5
+    }
+   ],
+   "dispositivos": [
+    {
+     "tipo": "mobile",
+     "usuarios": 89
+    },
+    {
+     "tipo": "desktop",
+     "usuarios": 1
+    },
+    {
+     "tipo": "tablet",
+     "usuarios": 1
+    }
+   ],
+   "recompensas": [
+    {
+     "tipo": "regalo",
+     "estado": "ofrecido",
+     "veces": 245
+    },
+    {
+     "tipo": "regalo",
+     "estado": "pedido",
+     "veces": 11
+    },
+    {
+     "tipo": "regalo",
+     "estado": "visto",
+     "veces": 10
+    },
+    {
+     "tipo": "cofre",
+     "estado": "pedido",
+     "veces": 5
+    },
+    {
+     "tipo": "letras",
+     "estado": "pedido",
+     "veces": 3
+    },
+    {
+     "tipo": "cofre",
+     "estado": "visto",
+     "veces": 2
+    },
+    {
+     "tipo": "cofre",
+     "estado": "sin_anuncio",
+     "veces": 1
+    },
+    {
+     "tipo": "letras",
+     "estado": "cerrado",
+     "veces": 1
+    }
+   ],
+   "niveles": [
+    {
+     "nivel": 1,
+     "usuarios": 86,
+     "vistas": 123
+    },
+    {
+     "nivel": 2,
+     "usuarios": 59,
+     "vistas": 76
+    },
+    {
+     "nivel": 3,
+     "usuarios": 53,
+     "vistas": 70
+    },
+    {
+     "nivel": 4,
+     "usuarios": 41,
+     "vistas": 51
+    },
+    {
+     "nivel": 5,
+     "usuarios": 37,
+     "vistas": 47
+    },
+    {
+     "nivel": 6,
+     "usuarios": 34,
+     "vistas": 41
+    },
+    {
+     "nivel": 7,
+     "usuarios": 33,
+     "vistas": 46
+    },
+    {
+     "nivel": 8,
+     "usuarios": 28,
+     "vistas": 36
+    },
+    {
+     "nivel": 9,
+     "usuarios": 28,
+     "vistas": 36
+    },
+    {
+     "nivel": 10,
+     "usuarios": 27,
+     "vistas": 32
+    },
+    {
+     "nivel": 11,
+     "usuarios": 25,
+     "vistas": 31
+    },
+    {
+     "nivel": 12,
+     "usuarios": 22,
+     "vistas": 27
+    },
+    {
+     "nivel": 13,
+     "usuarios": 21,
+     "vistas": 24
+    },
+    {
+     "nivel": 14,
+     "usuarios": 21,
+     "vistas": 23
+    },
+    {
+     "nivel": 15,
+     "usuarios": 19,
+     "vistas": 21
+    },
+    {
+     "nivel": 16,
+     "usuarios": 18,
+     "vistas": 19
+    },
+    {
+     "nivel": 17,
+     "usuarios": 17,
+     "vistas": 18
+    },
+    {
+     "nivel": 18,
+     "usuarios": 16,
+     "vistas": 19
+    },
+    {
+     "nivel": 19,
+     "usuarios": 16,
+     "vistas": 15
+    },
+    {
+     "nivel": 20,
+     "usuarios": 16,
+     "vistas": 17
+    },
+    {
+     "nivel": 21,
+     "usuarios": 16,
+     "vistas": 18
+    },
+    {
+     "nivel": 22,
+     "usuarios": 15,
+     "vistas": 17
+    },
+    {
+     "nivel": 23,
+     "usuarios": 15,
+     "vistas": 16
+    },
+    {
+     "nivel": 24,
+     "usuarios": 14,
+     "vistas": 15
+    },
+    {
+     "nivel": 25,
+     "usuarios": 14,
+     "vistas": 15
+    },
+    {
+     "nivel": 26,
+     "usuarios": 13,
+     "vistas": 14
+    },
+    {
+     "nivel": 27,
+     "usuarios": 13,
+     "vistas": 14
+    },
+    {
+     "nivel": 28,
+     "usuarios": 13,
+     "vistas": 14
+    },
+    {
+     "nivel": 29,
+     "usuarios": 14,
+     "vistas": 16
+    },
+    {
+     "nivel": 30,
+     "usuarios": 14,
+     "vistas": 19
+    },
+    {
+     "nivel": 31,
+     "usuarios": 14,
+     "vistas": 15
+    },
+    {
+     "nivel": 32,
+     "usuarios": 14,
+     "vistas": 15
+    },
+    {
+     "nivel": 33,
+     "usuarios": 14,
+     "vistas": 15
+    },
+    {
+     "nivel": 34,
+     "usuarios": 14,
+     "vistas": 15
+    },
+    {
+     "nivel": 35,
+     "usuarios": 12,
+     "vistas": 13
+    },
+    {
+     "nivel": 36,
+     "usuarios": 11,
+     "vistas": 13
+    },
+    {
+     "nivel": 37,
+     "usuarios": 11,
+     "vistas": 13
+    },
+    {
+     "nivel": 38,
+     "usuarios": 11,
+     "vistas": 12
+    },
+    {
+     "nivel": 39,
+     "usuarios": 11,
+     "vistas": 14
+    },
+    {
+     "nivel": 40,
+     "usuarios": 11,
+     "vistas": 15
+    },
+    {
+     "nivel": 41,
+     "usuarios": 11,
+     "vistas": 14
+    },
+    {
+     "nivel": 42,
+     "usuarios": 11,
+     "vistas": 14
+    },
+    {
+     "nivel": 43,
+     "usuarios": 11,
+     "vistas": 14
+    },
+    {
+     "nivel": 44,
+     "usuarios": 11,
+     "vistas": 12
+    },
+    {
+     "nivel": 45,
+     "usuarios": 10,
+     "vistas": 10
+    },
+    {
+     "nivel": 46,
+     "usuarios": 10,
+     "vistas": 10
+    },
+    {
+     "nivel": 47,
+     "usuarios": 10,
+     "vistas": 10
+    },
+    {
+     "nivel": 48,
+     "usuarios": 9,
+     "vistas": 9
+    },
+    {
+     "nivel": 49,
+     "usuarios": 9,
+     "vistas": 10
+    },
+    {
+     "nivel": 50,
+     "usuarios": 8,
+     "vistas": 8
+    },
+    {
+     "nivel": 51,
+     "usuarios": 8,
+     "vistas": 8
+    },
+    {
+     "nivel": 52,
+     "usuarios": 8,
+     "vistas": 8
+    },
+    {
+     "nivel": 53,
+     "usuarios": 8,
+     "vistas": 8
+    },
+    {
+     "nivel": 54,
+     "usuarios": 7,
+     "vistas": 7
+    },
+    {
+     "nivel": 55,
+     "usuarios": 7,
+     "vistas": 7
+    },
+    {
+     "nivel": 56,
+     "usuarios": 7,
+     "vistas": 7
+    },
+    {
+     "nivel": 57,
+     "usuarios": 7,
+     "vistas": 7
+    },
+    {
+     "nivel": 58,
+     "usuarios": 6,
+     "vistas": 6
+    },
+    {
+     "nivel": 59,
+     "usuarios": 5,
+     "vistas": 5
+    },
+    {
+     "nivel": 60,
+     "usuarios": 5,
+     "vistas": 5
+    },
+    {
+     "nivel": 61,
+     "usuarios": 5,
+     "vistas": 5
+    },
+    {
+     "nivel": 62,
+     "usuarios": 5,
+     "vistas": 5
+    },
+    {
+     "nivel": 63,
+     "usuarios": 5,
+     "vistas": 5
+    },
+    {
+     "nivel": 64,
+     "usuarios": 4,
+     "vistas": 4
+    },
+    {
+     "nivel": 65,
+     "usuarios": 4,
+     "vistas": 4
+    },
+    {
+     "nivel": 66,
+     "usuarios": 4,
+     "vistas": 4
+    },
+    {
+     "nivel": 67,
+     "usuarios": 4,
+     "vistas": 4
+    },
+    {
+     "nivel": 68,
+     "usuarios": 4,
+     "vistas": 4
+    },
+    {
+     "nivel": 69,
+     "usuarios": 4,
+     "vistas": 4
+    },
+    {
+     "nivel": 70,
+     "usuarios": 4,
+     "vistas": 4
+    },
+    {
+     "nivel": 71,
+     "usuarios": 4,
+     "vistas": 4
+    },
+    {
+     "nivel": 72,
+     "usuarios": 4,
+     "vistas": 4
+    },
+    {
+     "nivel": 73,
+     "usuarios": 4,
+     "vistas": 4
+    },
+    {
+     "nivel": 74,
+     "usuarios": 4,
+     "vistas": 4
+    },
+    {
+     "nivel": 75,
+     "usuarios": 4,
+     "vistas": 4
+    },
+    {
+     "nivel": 76,
+     "usuarios": 4,
+     "vistas": 4
+    },
+    {
+     "nivel": 77,
+     "usuarios": 4,
+     "vistas": 4
+    },
+    {
+     "nivel": 78,
+     "usuarios": 4,
+     "vistas": 4
+    },
+    {
+     "nivel": 79,
+     "usuarios": 4,
+     "vistas": 4
+    },
+    {
+     "nivel": 80,
+     "usuarios": 3,
+     "vistas": 3
+    },
+    {
+     "nivel": 81,
+     "usuarios": 3,
+     "vistas": 3
+    },
+    {
+     "nivel": 82,
+     "usuarios": 3,
+     "vistas": 3
+    },
+    {
+     "nivel": 83,
+     "usuarios": 3,
+     "vistas": 3
+    },
+    {
+     "nivel": 84,
+     "usuarios": 3,
+     "vistas": 3
+    },
+    {
+     "nivel": 85,
+     "usuarios": 3,
+     "vistas": 3
+    },
+    {
+     "nivel": 86,
+     "usuarios": 3,
+     "vistas": 3
+    },
+    {
+     "nivel": 87,
+     "usuarios": 2,
+     "vistas": 2
+    },
+    {
+     "nivel": 88,
+     "usuarios": 2,
+     "vistas": 2
+    },
+    {
+     "nivel": 89,
+     "usuarios": 2,
+     "vistas": 2
+    },
+    {
+     "nivel": 90,
+     "usuarios": 2,
+     "vistas": 2
+    },
+    {
+     "nivel": 91,
+     "usuarios": 2,
+     "vistas": 2
+    },
+    {
+     "nivel": 92,
+     "usuarios": 2,
+     "vistas": 2
+    },
+    {
+     "nivel": 93,
+     "usuarios": 2,
+     "vistas": 2
+    },
+    {
+     "nivel": 94,
+     "usuarios": 2,
+     "vistas": 2
+    },
+    {
+     "nivel": 95,
+     "usuarios": 2,
+     "vistas": 2
+    },
+    {
+     "nivel": 96,
+     "usuarios": 2,
+     "vistas": 2
+    },
+    {
+     "nivel": 97,
+     "usuarios": 2,
+     "vistas": 2
+    },
+    {
+     "nivel": 98,
+     "usuarios": 1,
+     "vistas": 1
+    },
+    {
+     "nivel": 99,
+     "usuarios": 1,
+     "vistas": 1
+    },
+    {
+     "nivel": 100,
+     "usuarios": 1,
+     "vistas": 1
+    },
+    {
+     "nivel": 101,
+     "usuarios": 1,
+     "vistas": 1
+    },
+    {
+     "nivel": 102,
+     "usuarios": 1,
+     "vistas": 1
+    }
+   ],
+   "nivel_max": 102
+  },
+  "2026-11-29": {
+   "totalUsers": 93,
+   "newUsers": 70,
+   "sessions": 109,
+   "engagedSessions": 87,
+   "averageSessionDuration": 401.47616388073396,
+   "userEngagementDuration": 29899,
+   "screenPageViews": 943,
+   "eventos": {
+    "enl_palabra": {
+     "veces": 2349,
+     "usuarios": 73
+    },
+    "page_view": {
+     "veces": 943,
+     "usuarios": 92
+    },
+    "enl_nivel_inicio": {
+     "veces": 879,
+     "usuarios": 92
+    },
+    "scroll": {
+     "veces": 876,
+     "usuarios": 92
+    },
+    "user_engagement": {
+     "veces": 843,
+     "usuarios": 62
+    },
+    "enl_nivel_completo": {
+     "veces": 758,
+     "usuarios": 63
+    },
+    "enl_recompensa": {
+     "veces": 153,
+     "usuarios": 27
+    },
+    "enl_ayuda": {
+     "veces": 140,
+     "usuarios": 42
+    },
+    "session_start": {
+     "veces": 111,
+     "usuarios": 92
+    },
+    "first_visit": {
+     "veces": 70,
+     "usuarios": 70
+    },
+    "enl_inicio": {
+     "veces": 67,
+     "usuarios": 67
+    },
+    "enl_nivel_1": {
+     "veces": 44,
+     "usuarios": 43
+    },
+    "enl_nivel_3": {
+     "veces": 28,
+     "usuarios": 28
+    },
+    "enl_navegador_externo": {
+     "veces": 25,
+     "usuarios": 25
+    },
+    "enl_nivel_5": {
+     "veces": 22,
+     "usuarios": 22
+    },
+    "enl_regreso": {
+     "veces": 19,
+     "usuarios": 18
+    },
+    "enl_nivel_10": {
+     "veces": 17,
+     "usuarios": 16
+    },
+    "enl_cartero": {
+     "veces": 2,
+     "usuarios": 2
+    },
+    "enl_diario": {
+     "veces": 2,
+     "usuarios": 2
+    },
+    "enl_diario_inicio": {
+     "veces": 2,
+     "usuarios": 2
+    }
+   },
+   "paises": [
+    {
+     "pais": "Mexico",
+     "usuarios": 51,
+     "sesiones": 60,
+     "min_por_usuario": 5.2,
+     "seg_por_sesion": 394
+    },
+    {
+     "pais": "Argentina",
+     "usuarios": 22,
+     "sesiones": 23,
+     "min_por_usuario": 4.2,
+     "seg_por_sesion": 320
+    },
+    {
+     "pais": "Colombia",
+     "usuarios": 16,
+     "sesiones": 19,
+     "min_por_usuario": 8.3,
+     "seg_por_sesion": 624
+    },
+    {
+     "pais": "Chile",
+     "usuarios": 4,
+     "sesiones": 7,
+     "min_por_usuario": 1.4,
+     "seg_por_sesion": 134
+    }
+   ],
+   "fuentes": [
+    {
+     "fuente": "facebook / paid",
+     "usuarios": 92,
+     "sesiones": 108
+    },
+    {
+     "fuente": "(not set)",
+     "usuarios": 20,
+     "sesiones": 20
+    }
+   ],
+   "dispositivos": [
+    {
+     "tipo": "mobile",
+     "usuarios": 93
+    }
+   ],
+   "recompensas": [
+    {
+     "tipo": "regalo",
+     "estado": "ofrecido",
+     "veces": 127
+    },
+    {
+     "tipo": "regalo",
+     "estado": "pedido",
+     "veces": 6
+    },
+    {
+     "tipo": "cofre",
+     "estado": "pedido",
+     "veces": 5
+    },
+    {
+     "tipo": "regalo",
+     "estado": "visto",
+     "veces": 5
+    },
+    {
+     "tipo": "cofre",
+     "estado": "visto",
+     "veces": 4
+    },
+    {
+     "tipo": "letras",
+     "estado": "pedido",
+     "veces": 3
+    },
+    {
+     "tipo": "letras",
+     "estado": "cerrado",
+     "veces": 1
+    },
+    {
+     "tipo": "letras",
+     "estado": "sin_anuncio",
+     "veces": 1
+    },
+    {
+     "tipo": "letras",
+     "estado": "visto",
+     "veces": 1
+    }
+   ],
+   "niveles": [
+    {
+     "nivel": 1,
+     "usuarios": 88,
+     "vistas": 119
+    },
+    {
+     "nivel": 2,
+     "usuarios": 50,
+     "vistas": 61
+    },
+    {
+     "nivel": 3,
+     "usuarios": 44,
+     "vistas": 63
+    },
+    {
+     "nivel": 4,
+     "usuarios": 33,
+     "vistas": 38
+    },
+    {
+     "nivel": 5,
+     "usuarios": 31,
+     "vistas": 38
+    },
+    {
+     "nivel": 6,
+     "usuarios": 30,
+     "vistas": 35
+    },
+    {
+     "nivel": 7,
+     "usuarios": 30,
+     "vistas": 35
+    },
+    {
+     "nivel": 8,
+     "usuarios": 26,
+     "vistas": 32
+    },
+    {
+     "nivel": 9,
+     "usuarios": 25,
+     "vistas": 27
+    },
+    {
+     "nivel": 10,
+     "usuarios": 21,
+     "vistas": 23
+    },
+    {
+     "nivel": 11,
+     "usuarios": 21,
+     "vistas": 24
+    },
+    {
+     "nivel": 12,
+     "usuarios": 21,
+     "vistas": 23
+    },
+    {
+     "nivel": 13,
+     "usuarios": 19,
+     "vistas": 20
+    },
+    {
+     "nivel": 14,
+     "usuarios": 18,
+     "vistas": 19
+    },
+    {
+     "nivel": 15,
+     "usuarios": 16,
+     "vistas": 17
+    },
+    {
+     "nivel": 16,
+     "usuarios": 15,
+     "vistas": 15
+    },
+    {
+     "nivel": 17,
+     "usuarios": 14,
+     "vistas": 16
+    },
+    {
+     "nivel": 18,
+     "usuarios": 14,
+     "vistas": 15
+    },
+    {
+     "nivel": 19,
+     "usuarios": 13,
+     "vistas": 14
+    },
+    {
+     "nivel": 20,
+     "usuarios": 13,
+     "vistas": 13
+    },
+    {
+     "nivel": 21,
+     "usuarios": 12,
+     "vistas": 12
+    },
+    {
+     "nivel": 22,
+     "usuarios": 11,
+     "vistas": 11
+    },
+    {
+     "nivel": 23,
+     "usuarios": 11,
+     "vistas": 11
+    },
+    {
+     "nivel": 24,
+     "usuarios": 11,
+     "vistas": 11
+    },
+    {
+     "nivel": 25,
+     "usuarios": 11,
+     "vistas": 11
+    },
+    {
+     "nivel": 26,
+     "usuarios": 10,
+     "vistas": 10
+    },
+    {
+     "nivel": 27,
+     "usuarios": 10,
+     "vistas": 9
+    },
+    {
+     "nivel": 28,
+     "usuarios": 10,
+     "vistas": 10
+    },
+    {
+     "nivel": 29,
+     "usuarios": 10,
+     "vistas": 10
+    },
+    {
+     "nivel": 30,
+     "usuarios": 10,
+     "vistas": 11
+    },
+    {
+     "nivel": 31,
+     "usuarios": 8,
+     "vistas": 8
+    },
+    {
+     "nivel": 32,
+     "usuarios": 7,
+     "vistas": 7
+    },
+    {
+     "nivel": 33,
+     "usuarios": 7,
+     "vistas": 7
+    },
+    {
+     "nivel": 34,
+     "usuarios": 6,
+     "vistas": 8
+    },
+    {
+     "nivel": 35,
+     "usuarios": 5,
+     "vistas": 5
+    },
+    {
+     "nivel": 36,
+     "usuarios": 5,
+     "vistas": 5
+    },
+    {
+     "nivel": 37,
+     "usuarios": 5,
+     "vistas": 5
+    },
+    {
+     "nivel": 38,
+     "usuarios": 5,
+     "vistas": 5
+    },
+    {
+     "nivel": 39,
+     "usuarios": 4,
+     "vistas": 4
+    },
+    {
+     "nivel": 40,
+     "usuarios": 4,
+     "vistas": 4
+    },
+    {
+     "nivel": 41,
+     "usuarios": 4,
+     "vistas": 4
+    },
+    {
+     "nivel": 42,
+     "usuarios": 4,
+     "vistas": 4
+    },
+    {
+     "nivel": 43,
+     "usuarios": 3,
+     "vistas": 3
+    },
+    {
+     "nivel": 44,
+     "usuarios": 3,
+     "vistas": 3
+    },
+    {
+     "nivel": 45,
+     "usuarios": 2,
+     "vistas": 3
+    },
+    {
+     "nivel": 46,
+     "usuarios": 2,
+     "vistas": 2
+    },
+    {
+     "nivel": 47,
+     "usuarios": 1,
+     "vistas": 1
+    },
+    {
+     "nivel": 48,
+     "usuarios": 1,
+     "vistas": 1
+    },
+    {
+     "nivel": 49,
+     "usuarios": 1,
+     "vistas": 1
+    },
+    {
+     "nivel": 50,
+     "usuarios": 1,
+     "vistas": 1
+    },
+    {
+     "nivel": 51,
+     "usuarios": 1,
+     "vistas": 1
+    },
+    {
+     "nivel": 52,
+     "usuarios": 1,
+     "vistas": 1
+    },
+    {
+     "nivel": 53,
+     "usuarios": 2,
+     "vistas": 2
+    },
+    {
+     "nivel": 54,
+     "usuarios": 2,
+     "vistas": 2
+    },
+    {
+     "nivel": 55,
+     "usuarios": 2,
+     "vistas": 2
+    },
+    {
+     "nivel": 56,
+     "usuarios": 2,
+     "vistas": 2
+    },
+    {
+     "nivel": 57,
+     "usuarios": 2,
+     "vistas": 3
+    },
+    {
+     "nivel": 58,
+     "usuarios": 2,
+     "vistas": 2
+    },
+    {
+     "nivel": 59,
+     "usuarios": 2,
+     "vistas": 2
+    },
+    {
+     "nivel": 60,
+     "usuarios": 2,
+     "vistas": 2
+    },
+    {
+     "nivel": 61,
+     "usuarios": 2,
+     "vistas": 2
+    },
+    {
+     "nivel": 62,
+     "usuarios": 2,
+     "vistas": 3
+    },
+    {
+     "nivel": 63,
+     "usuarios": 2,
+     "vistas": 4
+    },
+    {
+     "nivel": 64,
+     "usuarios": 2,
+     "vistas": 3
+    },
+    {
+     "nivel": 65,
+     "usuarios": 2,
+     "vistas": 2
+    },
+    {
+     "nivel": 66,
+     "usuarios": 2,
+     "vistas": 3
+    },
+    {
+     "nivel": 67,
+     "usuarios": 2,
+     "vistas": 2
+    },
+    {
+     "nivel": 68,
+     "usuarios": 1,
+     "vistas": 2
+    },
+    {
+     "nivel": 69,
+     "usuarios": 1,
+     "vistas": 2
+    },
+    {
+     "nivel": 70,
+     "usuarios": 1,
+     "vistas": 2
+    },
+    {
+     "nivel": 71,
+     "usuarios": 1,
+     "vistas": 2
+    },
+    {
+     "nivel": 72,
+     "usuarios": 1,
+     "vistas": 1
+    },
+    {
+     "nivel": 102,
+     "usuarios": 1,
+     "vistas": 0
+    }
+   ],
+   "nivel_max": 102
+  }
+ },
+ "total": {
+  "totalUsers": 202,
+  "newUsers": 204,
+  "sessions": 280,
+  "engagedSessions": 235,
+  "averageSessionDuration": 597.1279923071429,
+  "userEngagementDuration": 109157,
+  "screenPageViews": 2987,
+  "eventos": {
+   "enl_palabra": {
+    "veces": 7383,
+    "usuarios": 159
+   },
+   "page_view": {
+    "veces": 2987,
+    "usuarios": 202
+   },
+   "user_engagement": {
+    "veces": 2782,
+    "usuarios": 147
+   },
+   "scroll": {
+    "veces": 2757,
+    "usuarios": 201
+   },
+   "enl_nivel_inicio": {
+    "veces": 2592,
+    "usuarios": 187
+   },
+   "enl_nivel_completo": {
+    "veces": 2323,
+    "usuarios": 142
+   },
+   "enl_recompensa": {
+    "veces": 505,
+    "usuarios": 68
+   },
+   "enl_ayuda": {
+    "veces": 405,
+    "usuarios": 87
+   },
+   "session_start": {
+    "veces": 284,
+    "usuarios": 202
+   },
+   "first_visit": {
+    "veces": 204,
+    "usuarios": 202
+   },
+   "enl_inicio": {
+    "veces": 173,
+    "usuarios": 173
+   },
+   "enl_nivel_1": {
+    "veces": 132,
+    "usuarios": 130
+   },
+   "enl_nivel_3": {
+    "veces": 84,
+    "usuarios": 84
+   },
+   "enl_navegador_externo": {
+    "veces": 77,
+    "usuarios": 77
+   },
+   "enl_nivel_5": {
+    "veces": 59,
+    "usuarios": 59
+   },
+   "enl_nivel_10": {
+    "veces": 47,
+    "usuarios": 46
+   },
+   "enl_regreso": {
+    "veces": 30,
+    "usuarios": 29
+   },
+   "enl_cartero": {
+    "veces": 6,
+    "usuarios": 6
+   },
+   "enl_diario_inicio": {
+    "veces": 5,
+    "usuarios": 5
+   },
+   "enl_diario": {
+    "veces": 4,
+    "usuarios": 4
+   }
+  },
+  "paises": [
+   {
+    "pais": "Mexico",
+    "usuarios": 99,
+    "sesiones": 134,
+    "min_por_usuario": 8.6,
+    "seg_por_sesion": 582
+   },
+   {
+    "pais": "Colombia",
+    "usuarios": 50,
+    "sesiones": 65,
+    "min_por_usuario": 9.8,
+    "seg_por_sesion": 686
+   },
+   {
+    "pais": "Argentina",
+    "usuarios": 46,
+    "sesiones": 65,
+    "min_por_usuario": 9.8,
+    "seg_por_sesion": 566
+   },
+   {
+    "pais": "Chile",
+    "usuarios": 7,
+    "sesiones": 16,
+    "min_por_usuario": 3.9,
+    "seg_por_sesion": 490
+   }
+  ],
+  "fuentes": [
+   {
+    "fuente": "facebook / paid",
+    "usuarios": 193,
+    "sesiones": 265
+   },
+   {
+    "fuente": "(not set)",
+    "usuarios": 20,
+    "sesiones": 20
+   },
+   {
+    "fuente": "(direct) / (none)",
+    "usuarios": 9,
+    "sesiones": 14
+   }
+  ],
+  "dispositivos": [
+   {
+    "tipo": "mobile",
+    "usuarios": 195
+   },
+   {
+    "tipo": "desktop",
+    "usuarios": 7
+   },
+   {
+    "tipo": "tablet",
+    "usuarios": 2
+   }
+  ],
+  "recompensas": [
+   {
+    "tipo": "regalo",
+    "estado": "ofrecido",
+    "veces": 435
+   },
+   {
+    "tipo": "regalo",
+    "estado": "pedido",
+    "veces": 18
+   },
+   {
+    "tipo": "regalo",
+    "estado": "visto",
+    "veces": 16
+   },
+   {
+    "tipo": "cofre",
+    "estado": "pedido",
+    "veces": 14
+   },
+   {
+    "tipo": "letras",
+    "estado": "pedido",
+    "veces": 8
+   },
+   {
+    "tipo": "cofre",
+    "estado": "visto",
+    "veces": 6
+   },
+   {
+    "tipo": "cofre",
+    "estado": "sin_anuncio",
+    "veces": 4
+   },
+   {
+    "tipo": "letras",
+    "estado": "cerrado",
+    "veces": 2
+   },
+   {
+    "tipo": "letras",
+    "estado": "sin_anuncio",
+    "veces": 1
+   },
+   {
+    "tipo": "letras",
+    "estado": "visto",
+    "veces": 1
+   }
+  ],
+  "niveles": [
+   {
+    "nivel": 1,
+    "usuarios": 197,
+    "vistas": 316
+   },
+   {
+    "nivel": 2,
+    "usuarios": 118,
+    "vistas": 176
+   },
+   {
+    "nivel": 3,
+    "usuarios": 104,
+    "vistas": 171
+   },
+   {
+    "nivel": 4,
+    "usuarios": 78,
+    "vistas": 112
+   },
+   {
+    "nivel": 5,
+    "usuarios": 71,
+    "vistas": 107
+   },
+   {
+    "nivel": 6,
+    "usuarios": 66,
+    "vistas": 95
+   },
+   {
+    "nivel": 7,
+    "usuarios": 64,
+    "vistas": 95
+   },
+   {
+    "nivel": 8,
+    "usuarios": 56,
+    "vistas": 81
+   },
+   {
+    "nivel": 9,
+    "usuarios": 54,
+    "vistas": 76
+   },
+   {
+    "nivel": 10,
+    "usuarios": 49,
+    "vistas": 67
+   },
+   {
+    "nivel": 11,
+    "usuarios": 47,
+    "vistas": 66
+   },
+   {
+    "nivel": 12,
+    "usuarios": 43,
+    "vistas": 66
+   },
+   {
+    "nivel": 13,
+    "usuarios": 41,
+    "vistas": 60
+   },
+   {
+    "nivel": 14,
+    "usuarios": 40,
+    "vistas": 54
+   },
+   {
+    "nivel": 15,
+    "usuarios": 37,
+    "vistas": 48
+   },
+   {
+    "nivel": 16,
+    "usuarios": 36,
+    "vistas": 41
+   },
+   {
+    "nivel": 17,
+    "usuarios": 33,
+    "vistas": 44
+   },
+   {
+    "nivel": 18,
+    "usuarios": 33,
+    "vistas": 41
+   },
+   {
+    "nivel": 19,
+    "usuarios": 30,
+    "vistas": 34
+   },
+   {
+    "nivel": 20,
+    "usuarios": 30,
+    "vistas": 34
+   },
+   {
+    "nivel": 21,
+    "usuarios": 29,
+    "vistas": 34
+   },
+   {
+    "nivel": 22,
+    "usuarios": 29,
+    "vistas": 32
+   },
+   {
+    "nivel": 23,
+    "usuarios": 29,
+    "vistas": 32
+   },
+   {
+    "nivel": 24,
+    "usuarios": 28,
+    "vistas": 30
+   },
+   {
+    "nivel": 25,
+    "usuarios": 27,
+    "vistas": 29
+   },
+   {
+    "nivel": 26,
+    "usuarios": 25,
+    "vistas": 27
+   },
+   {
+    "nivel": 27,
+    "usuarios": 25,
+    "vistas": 26
+   },
+   {
+    "nivel": 28,
+    "usuarios": 25,
+    "vistas": 27
+   },
+   {
+    "nivel": 29,
+    "usuarios": 25,
+    "vistas": 29
+   },
+   {
+    "nivel": 30,
+    "usuarios": 25,
+    "vistas": 32
+   },
+   {
+    "nivel": 31,
+    "usuarios": 23,
+    "vistas": 25
+   },
+   {
+    "nivel": 32,
+    "usuarios": 22,
+    "vistas": 24
+   },
+   {
+    "nivel": 33,
+    "usuarios": 22,
+    "vistas": 24
+   },
+   {
+    "nivel": 34,
+    "usuarios": 21,
+    "vistas": 25
+   },
+   {
+    "nivel": 35,
+    "usuarios": 18,
+    "vistas": 20
+   },
+   {
+    "nivel": 36,
+    "usuarios": 17,
+    "vistas": 20
+   },
+   {
+    "nivel": 37,
+    "usuarios": 17,
+    "vistas": 20
+   },
+   {
+    "nivel": 38,
+    "usuarios": 17,
+    "vistas": 19
+   },
+   {
+    "nivel": 39,
+    "usuarios": 16,
+    "vistas": 20
+   },
+   {
+    "nivel": 40,
+    "usuarios": 16,
+    "vistas": 21
+   },
+   {
+    "nivel": 41,
+    "usuarios": 16,
+    "vistas": 19
+   },
+   {
+    "nivel": 42,
+    "usuarios": 16,
+    "vistas": 20
+   },
+   {
+    "nivel": 43,
+    "usuarios": 15,
+    "vistas": 19
+   },
+   {
+    "nivel": 44,
+    "usuarios": 15,
+    "vistas": 17
+   },
+   {
+    "nivel": 45,
+    "usuarios": 13,
+    "vistas": 15
+   },
+   {
+    "nivel": 46,
+    "usuarios": 13,
+    "vistas": 14
+   },
+   {
+    "nivel": 47,
+    "usuarios": 12,
+    "vistas": 13
+   },
+   {
+    "nivel": 48,
+    "usuarios": 11,
+    "vistas": 12
+   },
+   {
+    "nivel": 49,
+    "usuarios": 11,
+    "vistas": 13
+   },
+   {
+    "nivel": 50,
+    "usuarios": 10,
+    "vistas": 11
+   },
+   {
+    "nivel": 51,
+    "usuarios": 10,
+    "vistas": 11
+   },
+   {
+    "nivel": 52,
+    "usuarios": 10,
+    "vistas": 11
+   },
+   {
+    "nivel": 53,
+    "usuarios": 10,
+    "vistas": 12
+   },
+   {
+    "nivel": 54,
+    "usuarios": 10,
+    "vistas": 11
+   },
+   {
+    "nivel": 55,
+    "usuarios": 10,
+    "vistas": 11
+   },
+   {
+    "nivel": 56,
+    "usuarios": 10,
+    "vistas": 11
+   },
+   {
+    "nivel": 57,
+    "usuarios": 10,
+    "vistas": 12
+   },
+   {
+    "nivel": 58,
+    "usuarios": 10,
+    "vistas": 10
+   },
+   {
+    "nivel": 59,
+    "usuarios": 9,
+    "vistas": 9
+   },
+   {
+    "nivel": 60,
+    "usuarios": 9,
+    "vistas": 9
+   },
+   {
+    "nivel": 61,
+    "usuarios": 8,
+    "vistas": 8
+   },
+   {
+    "nivel": 62,
+    "usuarios": 8,
+    "vistas": 9
+   },
+   {
+    "nivel": 63,
+    "usuarios": 8,
+    "vistas": 10
+   },
+   {
+    "nivel": 64,
+    "usuarios": 7,
+    "vistas": 8
+   },
+   {
+    "nivel": 65,
+    "usuarios": 7,
+    "vistas": 7
+   },
+   {
+    "nivel": 66,
+    "usuarios": 7,
+    "vistas": 8
+   },
+   {
+    "nivel": 67,
+    "usuarios": 7,
+    "vistas": 7
+   },
+   {
+    "nivel": 68,
+    "usuarios": 6,
+    "vistas": 7
+   },
+   {
+    "nivel": 69,
+    "usuarios": 6,
+    "vistas": 7
+   },
+   {
+    "nivel": 70,
+    "usuarios": 6,
+    "vistas": 7
+   },
+   {
+    "nivel": 71,
+    "usuarios": 6,
+    "vistas": 7
+   },
+   {
+    "nivel": 72,
+    "usuarios": 6,
+    "vistas": 6
+   },
+   {
+    "nivel": 73,
+    "usuarios": 5,
+    "vistas": 5
+   },
+   {
+    "nivel": 74,
+    "usuarios": 5,
+    "vistas": 5
+   },
+   {
+    "nivel": 75,
+    "usuarios": 5,
+    "vistas": 5
+   },
+   {
+    "nivel": 76,
+    "usuarios": 5,
+    "vistas": 5
+   },
+   {
+    "nivel": 77,
+    "usuarios": 5,
+    "vistas": 5
+   },
+   {
+    "nivel": 78,
+    "usuarios": 5,
+    "vistas": 5
+   },
+   {
+    "nivel": 79,
+    "usuarios": 5,
+    "vistas": 5
+   },
+   {
+    "nivel": 80,
+    "usuarios": 4,
+    "vistas": 4
+   },
+   {
+    "nivel": 81,
+    "usuarios": 4,
+    "vistas": 4
+   },
+   {
+    "nivel": 82,
+    "usuarios": 4,
+    "vistas": 4
+   },
+   {
+    "nivel": 83,
+    "usuarios": 4,
+    "vistas": 4
+   },
+   {
+    "nivel": 84,
+    "usuarios": 4,
+    "vistas": 4
+   },
+   {
+    "nivel": 85,
+    "usuarios": 4,
+    "vistas": 4
+   },
+   {
+    "nivel": 86,
+    "usuarios": 4,
+    "vistas": 4
+   },
+   {
+    "nivel": 87,
+    "usuarios": 3,
+    "vistas": 3
+   },
+   {
+    "nivel": 88,
+    "usuarios": 3,
+    "vistas": 3
+   },
+   {
+    "nivel": 89,
+    "usuarios": 3,
+    "vistas": 3
+   },
+   {
+    "nivel": 90,
+    "usuarios": 3,
+    "vistas": 3
+   },
+   {
+    "nivel": 91,
+    "usuarios": 3,
+    "vistas": 3
+   },
+   {
+    "nivel": 92,
+    "usuarios": 3,
+    "vistas": 3
+   },
+   {
+    "nivel": 93,
+    "usuarios": 3,
+    "vistas": 3
+   },
+   {
+    "nivel": 94,
+    "usuarios": 3,
+    "vistas": 3
+   },
+   {
+    "nivel": 95,
+    "usuarios": 3,
+    "vistas": 3
+   },
+   {
+    "nivel": 96,
+    "usuarios": 3,
+    "vistas": 3
+   },
+   {
+    "nivel": 97,
+    "usuarios": 3,
+    "vistas": 3
+   },
+   {
+    "nivel": 98,
+    "usuarios": 2,
+    "vistas": 2
+   },
+   {
+    "nivel": 99,
+    "usuarios": 2,
+    "vistas": 2
+   },
+   {
+    "nivel": 100,
+    "usuarios": 2,
+    "vistas": 2
+   },
+   {
+    "nivel": 101,
+    "usuarios": 2,
+    "vistas": 2
+   },
+   {
+    "nivel": 102,
+    "usuarios": 2,
+    "vistas": 2
+   },
+   {
+    "nivel": 103,
+    "usuarios": 1,
+    "vistas": 1
+   },
+   {
+    "nivel": 104,
+    "usuarios": 1,
+    "vistas": 2
+   }
+  ],
+  "nivel_max": 104
+ },
+ "cohortes": [
+  {
+   "cohorte": "2026-11-28",
+   "dia": 0,
+   "usuarios": 79
+  },
+  {
+   "cohorte": "2026-11-29",
+   "dia": 0,
+   "usuarios": 70
+  },
+  {
+   "cohorte": "2026-11-27",
+   "dia": 0,
+   "usuarios": 53
+  },
+  {
+   "cohorte": "2026-11-27",
+   "dia": 1,
+   "usuarios": 11
+  }
+ ],
+ "regreso_evento": [
+  {
+   "fecha": "20261128",
+   "evento": "first_visit",
+   "usuarios": 79
+  },
+  {
+   "fecha": "20261129",
+   "evento": "first_visit",
+   "usuarios": 70
+  },
+  {
+   "fecha": "20261127",
+   "evento": "first_visit",
+   "usuarios": 53
+  },
+  {
+   "fecha": "20261129",
+   "evento": "enl_regreso",
+   "usuarios": 18
+  },
+  {
+   "fecha": "20261128",
+   "evento": "enl_regreso",
+   "usuarios": 11
+  }
+ ]
+}
