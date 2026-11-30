@@ -100,6 +100,8 @@ async function formar(p, palabra) {
       if (!d || !r || !b) return null; const c = d.getBoundingClientRect(); return { antesDelRepaso: c.bottom <= r.getBoundingClientRect().top, lejosBotones: b.getBoundingClientRect().top - c.bottom }; });
     if (orden && orden.antesDelRepaso && orden.lejosBotones >= 32) ok(`Content5 va antes del repaso, a ${Math.round(orden.lejosBotones)} px de los botones`); else mal("Content5 fuera de lugar: " + JSON.stringify(orden));
     if (e3b.vineta === "true" && e3b.slots.some(s => /^display:Enletrados_Content3_/.test(s)) && fin.lleno) ok(`nivel 3 completado: Content3 y viñeta para «Siguiente nivel» (${e3b.slots.join(", ")})`); else mal("nivel 3 completado: " + JSON.stringify({ e3b, fin }));
+    const sal = await p.evaluate(() => { dispatchEvent(new Event("pagehide")); dispatchEvent(new Event("pagehide")); return (window.dataLayer || []).filter(x => x.event === "enl_salida_completado"); });
+    if (sal.length === 1 && sal[0].nivel === 3 && sal[0].tipo === "anuncio_cargado" && /s/.test(sal[0].estado)) ok(`al salir de «nivel completado» se mide una vez: ${sal[0].tipo}, ${sal[0].estado}`); else mal("enl_salida_completado: " + JSON.stringify(sal));
     const CAP = path.join(__dirname, "capturas"); fs.mkdirSync(CAP, { recursive: true });
     await p.evaluate(() => { const d = document.querySelector(".espacio-anuncio.real"); d && d.scrollIntoView({ block: "center" }); }); await espera(400);
     await p.screenshot({ path: path.join(CAP, "anuncio-nivel-completado.png") });

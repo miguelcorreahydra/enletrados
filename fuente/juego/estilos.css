@@ -371,6 +371,11 @@ canvas.confeti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-e
 .cofre-tarjeta { display: flex; align-items: center; gap: var(--e-3); padding: 12px 14px; margin: 10px 0 14px; border-radius: var(--r-l);
   background: linear-gradient(135deg, var(--dorado-claro), var(--crema)); border: 1px solid var(--linea); }
 .cofre-tarjeta b { font-family: var(--serif); font-size: var(--t-l); display: block; }
+.tarjeta-regreso { display: flex; align-items: center; gap: var(--e-3); padding: 12px 14px; margin: var(--e-4) 0 0; background: var(--crema); border: 1px solid var(--linea); color: inherit; text-decoration: none; text-align: left; }
+.tarjeta-regreso > span { flex: 1; min-width: 0; }
+.tarjeta-regreso b { font-family: var(--serif); font-size: var(--t-l); display: block; }
+.tarjeta-regreso small { color: var(--tinta-2); font-size: var(--t-s); }
+.tarjeta-regreso .i { flex: none; color: var(--terracota); }
 .cofre-tarjeta small { color: var(--tinta-2); font-size: var(--t-s); }
 .cofre { width: 84px; height: 68px; flex: none; overflow: visible; }
 .cofre .tapa { transform-box: fill-box; transform-origin: 0% 100%; transition: transform .6s var(--rebote); }
@@ -577,7 +582,7 @@ body.nivel .cabecera { background: transparent; }
 
 /* ---------- componentes del sistema de diseño ---------- */
 /* tarjetas: todas con la misma esquina y la misma sombra */
-.tarjeta-lugar, .mundo-item, .pista, .racha > div, .racha > a, .cifras div, .logros li, .ajuste, .externo, .escena-tarjeta, .dato-contacto, .cartero, .cofre-tarjeta, .vecino-tarjeta {
+.tarjeta-lugar, .mundo-item, .pista, .racha > div, .racha > a, .cifras div, .logros li, .ajuste, .externo, .escena-tarjeta, .dato-contacto, .cartero, .cofre-tarjeta, .tarjeta-regreso, .vecino-tarjeta {
   border-radius: var(--r-l); box-shadow: var(--s-2); }
 .hoja, .aviso { box-shadow: var(--s-3); }
 /* botones redondos: 44 px como mínimo para tocar cómodo */

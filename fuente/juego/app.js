@@ -929,6 +929,41 @@
         });
       });
     }
+    // Cuánto se queda el jugador en «nivel completado» y si alcanzó a cargar el anuncio (30 nov 2026): si sale antes, el
+    // pedido a Groone queda sin impresión y baja el relleno. Usa los parámetros que ya existen en Tag Manager y GA4:
+    // tipo = anuncio_cargado / anuncio_sin_cargar / sin_anuncios; estado = tramo de segundos.
+    function medirSalida() {
+      var t0 = Date.now(), listo = false;
+      var salida = function () {
+        if (listo) return; listo = true;
+        var s = (Date.now() - t0) / 1000, cargado = [].some.call(document.querySelectorAll(".hoja .espacio-anuncio.real iframe"), function (f) { return f.offsetHeight > 0; });
+        evento("enl_salida_completado", { nivel: D.n, tipo: ANUNCIOS !== "activos" ? "sin_anuncios" : cargado ? "anuncio_cargado" : "anuncio_sin_cargar",
+          estado: s < 2 ? "0-2 s" : s < 5 ? "2-5 s" : s < 10 ? "5-10 s" : s < 30 ? "10-30 s" : "30 s o más" });
+      };
+      document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest(".hoja a[href]")) salida(); }, true);
+      addEventListener("pagehide", salida);
+    }
+    // Razones para volver (30 nov 2026). Desde el nivel 5, en «nivel completado»: hasta 3 invitaciones al día al Diario
+    // mientras no se haya jugado el de hoy; después, una vez al día, lo que espera mañana. Sin presión: nada se pierde.
+    // Eventos: enl_invitacion con tipo diario/manana y estado ofrecido/abrir.
+    function tarjetaRegreso() {
+      if (D.n < 5) return "";
+      var inv = leer("invdiario", null); if (!inv || inv.fecha !== HOY) inv = { fecha: HOY, n: 0, m: 0 };
+      var h = "";
+      if (!p.diario[HOY] && inv.n < 3) {
+        inv.n++; evento("enl_invitacion", { tipo: "diario", estado: "ofrecido", nivel: D.n });
+        h = '<a class="tarjeta-regreso" href="/diario/" data-google-interstitial="false" data-inv="diario"><svg class="i"><use href="#i-calendario"/></svg>' +
+          "<span><b>El Diario del Pueblo</b><small>Hoy hay un crucigrama nuevo, el mismo para todos · +25 monedas</small></span>" +
+          '<svg class="i"><use href="#i-flecha"/></svg></a>';
+      } else if (!inv.m) {
+        inv.m = 1; evento("enl_invitacion", { tipo: "manana", estado: "ofrecido", nivel: D.n });
+        var r = rachaVigente();
+        h = '<div class="tarjeta-regreso manana"><svg class="i"><use href="#i-carta"/></svg><span><b>Mañana en el pueblo</b><small>Un Diario nuevo y cartas de Tilde con regalos' +
+          (r ? " · tu racha va en " + r + (r === 1 ? " día" : " días") : "") + "</small></span></div>";
+      }
+      guardar("invdiario", inv); return h;
+    }
+    document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("[data-inv]"); if (a) evento("enl_invitacion", { tipo: a.dataset.inv, estado: "abrir", nivel: D.n }); }, true);
     function completado() {
       clearTimeout(tTilde);
       if (diario) return diarioCompletado();
@@ -973,12 +1008,13 @@
       h += espacioAnuncio("", "nivel2");
       h += repaso();
       if (st.x.length) h += '<p class="extras-nota">Además encontraste ' + st.x.length + " palabra" + (st.x.length > 1 ? "s" : "") + " extra.</p>";
+      h += tarjetaRegreso();
       var sig = D.siguiente ? '<a class="boton prin' + (D.vinetaSiguiente ? " con-vineta" : "") + '" href="' + D.siguiente + '"' + (D.vinetaSiguiente ? "" : ' data-google-interstitial="false"') +
         ">Siguiente nivel <svg class=\"i\"><use href=\"#i-flecha\"/></svg></a>" : '<a class="boton prin" href="/mundos/" data-google-interstitial="false">Ver los lugares</a>';
       h += '<div class="botones">' + sig + '<a class="boton sec" href="/" data-google-interstitial="false">Volver al pueblo</a></div>';
       h += ofertaNavegador(D.n, D.siguiente || location.pathname);
       h += espacioAnuncio("<br>Solo en esta pantalla, 36 px debajo de los botones");
-      abrir(h); chispasEstrellas();
+      abrir(h); chispasEstrellas(); medirSalida();
       if (regalo) setTimeout(regaloTilde, 1800); // después de las estrellas y el confeti
       setTimeout(function () { Array.prototype.forEach.call(document.querySelectorAll(".hoja .vecino-tarjeta.nuevo .cara, .hoja .premio-postal .postal"), function (el) {
         var r = el.getBoundingClientRect(); chispas(r.left + r.width / 2, r.top + r.height / 2, { n: 10, radio: 60, ms: 900 }); }); }, 1100);

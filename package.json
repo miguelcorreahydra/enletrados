@@ -28,6 +28,10 @@
     "publicar": "sh herramientas/publicar.sh",
     "paquete": "sh herramientas/paquete.sh",
     "construir:publicado": "node herramientas/construir.js --publicado",
-    "seguridad": "node herramientas/pruebas/seguridad.js"
+    "seguridad": "node herramientas/pruebas/seguridad.js",
+    "prueba:regreso": "node herramientas/pruebas/regreso.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.24.2"
   }
 }

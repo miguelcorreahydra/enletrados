@@ -100,6 +100,13 @@ Responder siempre en español.
   personalizado» de Tag Manager quedan bloqueadas. `npm run prueba:medicion` lo comprueba sin mandar nada.
 - **Accesibilidad y SEO revisados (27 nov 2026):** `npm run accesibilidad` (axe-core, WCAG 2.2 AA, y SEO de las 313
   páginas) en 0 problemas. **Jugar con teclado: descartado** por el usuario (la campaña es solo para celulares).
+- **Fase 1 del plan de ingresos (30 nov 2026, aprobada por el usuario):**
+  - el JS y el CSS se minifican con **esbuild** (devDependency, versión fija) en `construir.js`: portada de 100,0 a ~97,5 KB;
+  - evento `enl_salida_completado` al salir de «nivel completado» (`tipo` = anuncio_cargado / anuncio_sin_cargar /
+    sin_anuncios, `estado` = tramo de segundos): mide los pedidos a Groone que se pierden porque el jugador sale antes;
+  - desde el nivel 5, en «nivel completado», hasta 3 invitaciones al día al Diario (mientras no se juegue el de hoy) y
+    después, una vez al día, la tarjeta «Mañana en el pueblo» (`enl_invdiario`; evento `enl_invitacion`, tipo diario o
+    manana, estado ofrecido o abrir). `npm run prueba:regreso`.
 - **Fondos de los niveles** (aprobados el 27 nov 2026): `herramientas/lib/fondos.js`. Un papel tapiz por lugar (trigo,
   flores, adoquines, olas, montañas, rieles, notas, casas, hojas, estrellas) y la hora dentro del lugar: niveles 1–10
   mañana, 11–20 tarde, **21–30 noche con los colores oscuros** (`data-hora="noche"`, aunque el jugador use el tema
