@@ -119,7 +119,9 @@ Responder siempre en español.
   español con pistas», «Crucigrama del día gratis en español», «300 niveles de crucigrama con pistas»), datos estructurados
   JSON-LD (WebSite, Organization y VideoGame en la portada; VideoGame en el Diario; **sin calificaciones inventadas**), una
   sección de texto «Un crucigrama gratis en español» al final de la portada, y la etiqueta de **Google Search Console**
-  (propiedad «Prefijo de URL» con verificación por etiqueta HTML; el código va en `medicion.json` › `search_console`). La
+  (propiedad «Prefijo de URL», **verificada el 30 nov 2026 con el archivo** `fuente/publico/googled685f4cbac724721.html`, que
+  no se debe borrar; Cloudflare lo sirve tras una redirección a la ruta sin .html y Google la aceptó. `sitemap.xml` enviado:
+  10 páginas, estado «Correcto»). La ranura `medicion.json` › `search_console` queda para una etiqueta, si algún día hace falta. La
   portada quedó en ~99 KB: **queda ~1 KB de margen**.
 - **Vista previa al compartir:** `fuente/publico/compartir.jpg` (1200×630, JPG aprobado como excepción a la regla 6),
   se rehace con `npm run compartir`; etiquetas Open Graph en todas las páginas.
