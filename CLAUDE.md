@@ -115,6 +115,12 @@ Responder siempre en español.
   gzip). Con el tema oscuro, los fondos de mañana y tarde llevan un velo. Se apaga en Ajustes («Fondos con
   movimiento», `enl_fondomov`) y con «reducir movimiento». `npm run prueba:fondos`. El Diario tiene papel de periódico
   (titulares y columnas en sepia) con letras que suben (`fondoDiario()`).
+- **Posicionamiento, fase A (30 nov 2026, aprobada):** títulos y descripciones pensados en búsquedas («Crucigrama gratis en
+  español con pistas», «Crucigrama del día gratis en español», «300 niveles de crucigrama con pistas»), datos estructurados
+  JSON-LD (WebSite, Organization y VideoGame en la portada; VideoGame en el Diario; **sin calificaciones inventadas**), una
+  sección de texto «Un crucigrama gratis en español» al final de la portada, y la etiqueta de **Google Search Console**
+  (propiedad «Prefijo de URL» con verificación por etiqueta HTML; el código va en `medicion.json` › `search_console`). La
+  portada quedó en ~99 KB: **queda ~1 KB de margen**.
 - **Vista previa al compartir:** `fuente/publico/compartir.jpg` (1200×630, JPG aprobado como excepción a la regla 6),
   se rehace con `npm run compartir`; etiquetas Open Graph en todas las páginas.
 - **Rediseño premium en curso** (aprobado el 26 nov 2026, antes de postales y vecinos):

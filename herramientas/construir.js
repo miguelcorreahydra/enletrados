@@ -73,12 +73,26 @@ const social = (ruta, d) => [["og:type", "website"], ["og:site_name", "Enletrado
   ["og:image:alt", "El pueblo de Enletrados y Tilde, la golondrina"]].map(([k, v]) => `<meta property="${k}" content="${esc(v)}">`).join("\n")
   + `\n<meta name="twitter:card" content="summary_large_image">`;
 function pagina(ruta, d) {
-  const html = sinVineta(rellenar(BASE, Object.assign({ css: CSS, js: JS, iconos: ICONOS, robots: "index, follow", precarga: PRECARGA, anuncios: MODO_ANUNCIOS, estiloExtra: "", htmlExtra: "", anunciosJs: (ANUNCIOS_JS ? ` data-anuncios-js="/${ANUNCIOS_JS}" data-espacio-nivel="${ESPACIOS.nivel_completado || ""}" data-espacio-nivel2="${ESPACIOS.nivel_completado_2 || ""}" data-espacio-diario="${ESPACIOS.diario_completado || ""}"` : "") + Object.entries(MED).map(([k, v]) => ` data-${k}="${v}"`).join(""),
+  const html = sinVineta(rellenar(BASE, Object.assign({ css: CSS, js: JS, iconos: ICONOS, robots: "index, follow", precarga: PRECARGA, anuncios: MODO_ANUNCIOS, estiloExtra: "", htmlExtra: "", extraHead: "", anunciosJs: (ANUNCIOS_JS ? ` data-anuncios-js="/${ANUNCIOS_JS}" data-espacio-nivel="${ESPACIOS.nivel_completado || ""}" data-espacio-nivel2="${ESPACIOS.nivel_completado_2 || ""}" data-espacio-diario="${ESPACIOS.diario_completado || ""}"` : "") + Object.entries(MED).map(([k, v]) => ` data-${k}="${v}"`).join(""),
     canonica: d.indexar === false ? "" : `<link rel="canonical" href="${DOMINIO}${ruta}">`, social: social(ruta, d) }, d)));
   if (ruta.endsWith(".html")) fs.writeFileSync(path.join(DIST, ruta), html);
   else { const dir = path.join(DIST, ruta); fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(path.join(dir, "index.html"), html); }
   paginas.push({ ruta, bytes: html.length, indexar: d.indexar !== false });
 }
+const SITIO = JSON.parse(leer("contenido/sitio.json"));
+// datos estructurados para Google (fase A de posicionamiento): quién publica, qué es el sitio y qué es el juego
+const ldJson = o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`;
+const EDITOR = { "@type": "Organization", name: SITIO.empresa, url: DOMINIO.replace("enletrados.", ""), email: SITIO.correo,
+  address: { "@type": "PostalAddress", streetAddress: SITIO.direccion, addressCountry: "CO" } };
+const LD_PORTADA = ldJson({ "@context": "https://schema.org", "@graph": [
+  { "@type": "WebSite", "@id": DOMINIO + "/#sitio", name: "Enletrados", alternateName: "Enletrados · Crucigrama de palabras", url: DOMINIO + "/", inLanguage: "es", publisher: EDITOR },
+  { "@type": "VideoGame", name: "Enletrados", url: DOMINIO + "/", inLanguage: "es", isAccessibleForFree: true,
+    description: "Crucigrama gratis en español: forma palabras con una rueda de letras y completa el crucigrama con pistas. 300 niveles y un crucigrama del día.",
+    genre: ["Juego de palabras", "Crucigrama"], gamePlatform: "Navegador web", applicationCategory: "Game", operatingSystem: "Web",
+    image: DOMINIO + "/compartir.jpg", publisher: EDITOR, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } }] });
+const LD_DIARIO = ldJson({ "@context": "https://schema.org", "@type": "VideoGame", name: "El Diario del Pueblo · Crucigrama del día", url: DOMINIO + "/diario/",
+  inLanguage: "es", isAccessibleForFree: true, isPartOf: { "@id": DOMINIO + "/#sitio" }, genre: ["Crucigrama", "Desafío diario"], gamePlatform: "Navegador web",
+  description: "Un crucigrama nuevo cada día, el mismo para todos, gratis en el navegador.", publisher: EDITOR });
 // vecinos (12) y postales (2 por lugar: de día en el nivel 15 y de noche en el 30)
 const VECINOS = JSON.parse(leer("contenido/vecinos.json")), VECINOS_SVG = leer("plantillas/vecinos.svg").trim();
 const sitio = { total: TOTAL, vecinos: VECINOS, mundos: mundos.map(m => ({ id: m.id, lugar: m.lugar, tema: m.tema, color: m.color, desde: m.desde, hasta: m.hasta, frase: m.frase })) };
@@ -123,6 +137,8 @@ const anuncio = (cual, perezoso) => SIMULADOS ? '<div class="espacio-anuncio" da
 const MEDICION = fs.existsSync(F("contenido/medicion.json")) ? JSON.parse(leer("contenido/medicion.json")) : {};
 const FORMATOS = { gtm: /^GTM-[A-Z0-9]+$/, pixel: /^\d{10,20}$/, clarity: /^[a-z0-9]{6,20}$/, hotjar: /^\d{4,12}$/ };
 for (const [k, re] of Object.entries(FORMATOS)) if (MEDICION[k] && !re.test(MEDICION[k])) { console.error(`✗ medicion.json: «${k}» no tiene el formato esperado.`); process.exit(1); }
+// Google Search Console (fase A de posicionamiento, 30 nov 2026): etiqueta de verificación solo en la portada
+const VERIFICACION = /^[\w-]{20,80}$/.test(MEDICION.search_console || "") ? `<meta name="google-site-verification" content="${MEDICION.search_console}">` : "";
 const MED = {}; if (PUBLICADO && !PRUEBA_ANUNCIOS) for (const k of Object.keys(FORMATOS)) if (MEDICION[k]) MED[k] = MEDICION[k];
 const GTM = MED.gtm || "";
 // anuncios.js (carga groone.js y la recompensa): solo existe en el sitio cuando los anuncios están activos
@@ -136,22 +152,22 @@ if (ACTIVOS) {
 if (CONF_ANUNCIOS.ads_txt) fs.writeFileSync(path.join(DIST, "ads.txt"), String(CONF_ANUNCIOS.ads_txt).trim() + "\n");
 
 // portada
-pagina("/", { titulo: "Enletrados · Crucigrama de palabras en español", pagina: "portada", clase: CON_ANCHOR,
-  descripcion: "Forma palabras deslizando el dedo por las letras y completa el crucigrama. Cada palabra tiene su pista. Gratis y sin instalar nada.",
+pagina("/", { titulo: "Crucigrama gratis en español con pistas · Enletrados", pagina: "portada", clase: CON_ANCHOR, extraHead: VERIFICACION + LD_PORTADA,
+  descripcion: "Juego de palabras gratis: forma palabras con la rueda de letras y completa el crucigrama con pistas. 300 niveles y un crucigrama del día, sin descargar.",
   contenido: ANCHOR + plantilla("portada.html", { pueblo: PUEBLO, anuncioPortada: anuncio("portada", false), frase1: esc(mundos[0].frase), datos: json(sitio) }) });
 
 // mundos
 const lista = mundos.map(m => `    <li><a class="mundo-item cerrado" data-mundo="${m.id}" style="--mundo:${m.color}"><span class="num">${m.id}</span><div><b>${esc(m.lugar)}</b>` +
   `<small>${esc(m.tema)} · <span class="cuenta">${m.desde <= TOTAL ? "Se abre al terminar el lugar anterior" : "Pronto"}</span></small><div class="barra"><i></i></div></div>` +
   `<svg class="i"><use href="#i-candado"/></svg></a></li>`).join("\n");
-pagina("/mundos/", { titulo: "Los lugares del pueblo · Enletrados", pagina: "mundos", clase: CON_ANCHOR, descripcion: "Los diez lugares del pueblo de Enletrados, de la panadería al faro: 300 niveles de crucigrama con rueda de letras.",
+pagina("/mundos/", { titulo: "300 niveles de crucigrama con pistas · Enletrados", pagina: "mundos", clase: CON_ANCHOR, descripcion: "Crucigramas de cocina, jardín, ciudad, mar, montaña, viajes, música, hogar, bosque y cielo: 300 niveles gratis con rueda de letras y pistas.",
   contenido: ANCHOR + plantilla("mundos.html", { lista, datos: json(sitio) }) });
 
 // Diario del Pueblo: una página y un archivo por tablero (se baja solo el del día)
 const INICIO_DIARIO = "2026-01-01";
 const FONDO_DIARIO = FONDOS.fondoDiario(); // papel de periódico (herramientas/lib/fondos.js)
-pagina("/diario/", { titulo: "El Diario del Pueblo · Crucigrama diario · Enletrados", pagina: "diario", clase: "nivel", estiloExtra: `<style>${FONDO_DIARIO.css}</style>`,
-  descripcion: "Un crucigrama nuevo cada día, el mismo para todos. Forma las palabras con la rueda de letras y comparte tu resultado sin revelar las respuestas.",
+pagina("/diario/", { titulo: "Crucigrama del día gratis en español · Enletrados", pagina: "diario", clase: "nivel", estiloExtra: `<style>${FONDO_DIARIO.css}</style>`, extraHead: LD_DIARIO,
+  descripcion: "Un crucigrama nuevo cada día, el mismo para todos. Juega gratis en el navegador, sin registrarte, y comparte tu resultado sin revelar las palabras.",
   contenido: FONDO_DIARIO.html + plantilla("diario.html", {}) + `\n<template id="t-escena"></template>\n<script type="application/json" id="datos-diario">${json({ inicio: INICIO_DIARIO, dias: diario.length, color: "#B98A2E" })}</script>` });
 fs.mkdirSync(path.join(DIST, "diario/dia"), { recursive: true });
 diario.forEach((l, i) => fs.writeFileSync(path.join(DIST, `diario/dia/${i + 1}.json`), JSON.stringify({ letras: l.letras, palabras: l.palabras, filas: l.filas,
@@ -208,10 +224,9 @@ niveles.forEach((l, i) => {
 });
 
 // cómo jugar, quiénes somos, contacto, créditos y páginas legales (en el índice de Google)
-const SITIO = JSON.parse(leer("contenido/sitio.json"));
 if (ESTRICTO && Object.entries(SITIO).some(([k, v]) => k !== "nota" && /POR CONFIRMAR/.test(v))) { console.error("Faltan datos en fuente/contenido/sitio.json (dicen POR CONFIRMAR)."); process.exit(1); }
 const TEXTOS = {
-  "como-jugar": ["Cómo jugar · Enletrados", "Cómo se juega Enletrados: desliza el dedo por la rueda de letras, completa el crucigrama con las pistas, gana estrellas y juega el Diario del Pueblo.", true],
+  "como-jugar": ["Cómo jugar al crucigrama con rueda de letras · Enletrados", "Cómo se juega Enletrados: desliza el dedo por la rueda de letras, completa el crucigrama con las pistas, gana estrellas y juega el Diario del Pueblo.", true],
   "quienes-somos": ["Quiénes somos · Enletrados", "Enletrados es un sitio de juegos de palabras en español neutro para toda Latinoamérica."],
   "contacto": ["Contacto · Enletrados", "Escríbenos si encontraste un error en una pista o tienes una idea para Enletrados."],
   "creditos": ["Créditos · Enletrados", "Las listas de palabras, ilustraciones y letras de libre uso que usa Enletrados, con sus autores y licencias."],

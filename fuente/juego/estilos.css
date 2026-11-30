@@ -137,6 +137,9 @@ svg.i { width: 22px; height: 22px; flex: none; }
 .barra i { display: block; height: 100%; width: calc(var(--p, 0) * 1%); border-radius: inherit;
   background: linear-gradient(90deg, var(--dorado), var(--mundo)); transition: width .9s var(--suave); }
 .seccion-t { font-family: var(--serif); font-size: var(--t-xl); margin: 30px 0 10px; }
+.sobre-juego { margin-top: var(--e-6); color: var(--tinta-2); font-size: var(--t-s); line-height: 1.55; }
+.sobre-juego ul { padding-left: 1.2em; margin: var(--e-2) 0; } .sobre-juego li { margin: var(--e-1) 0; }
+.sobre-juego a { color: var(--terracota); font-weight: 700; }
 
 /* el pueblo isométrico (piezas de Kenney): apagado por defecto; cada lugar se enciende con color */
 .escenario { background: linear-gradient(180deg, var(--cielo-a), var(--cielo-b) 72%); }

@@ -1,7 +1,8 @@
 {
-  "nota": "Medición propia de Enletrados (nunca la de los blogs; comprobado el 27 nov 2026). Solo entra en el sitio publicado (--publicado y --estricto); en local no se carga. Los eventos del juego (enl_inicio, enl_nivel_3, enl_diario…) llegan a dataLayer; los del píxel los manda app.js. Deja un campo vacío para apagar ese servicio.",
+  "nota": "Medición propia de Enletrados (nunca la de los blogs; comprobado el 27 nov 2026). Solo entra en el sitio publicado (--publicado y --estricto); en local no se carga. Los eventos del juego (enl_inicio, enl_nivel_3, enl_diario…) llegan a dataLayer; los del píxel los manda app.js. Deja un campo vacío para apagar ese servicio. «search_console»: el código de la etiqueta de verificación de Google Search Console (solo el content; no es secreto, va visible en la portada).",
   "gtm": "GTM-NWZLHLTD",
   "pixel": "1187863220859635",
   "clarity": "zk7p49h1s2",
-  "hotjar": "6856127"
+  "hotjar": "6856127",
+  "search_console": ""
 }
