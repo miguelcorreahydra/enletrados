@@ -30,7 +30,8 @@
     "construir:publicado": "node herramientas/construir.js --publicado",
     "seguridad": "node herramientas/pruebas/seguridad.js",
     "prueba:regreso": "node herramientas/pruebas/regreso.js",
-    "prueba:recompensas": "node herramientas/pruebas/recompensas.js"
+    "prueba:recompensas": "node herramientas/pruebas/recompensas.js",
+    "busqueda": "node herramientas/medicion/search_console.js"
   },
   "devDependencies": {
     "esbuild": "0.24.2"

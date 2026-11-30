@@ -11,6 +11,7 @@ const ALCANCES = {
   gtm_version: "https://www.googleapis.com/auth/tagmanager.edit.containerversions",
   gtm_publicar: "https://www.googleapis.com/auth/tagmanager.publish",
   ga_leer: "https://www.googleapis.com/auth/analytics.readonly",
+  sc_leer: "https://www.googleapis.com/auth/webmasters.readonly", // Search Console, solo lectura (30 nov 2026)
   ga_editar: "https://www.googleapis.com/auth/analytics.edit"
 };
 const cache = {};

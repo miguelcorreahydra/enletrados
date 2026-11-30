@@ -121,7 +121,9 @@ Responder siempre en español.
   sección de texto «Un crucigrama gratis en español» al final de la portada, y la etiqueta de **Google Search Console**
   (propiedad «Prefijo de URL», **verificada el 30 nov 2026 con el archivo** `fuente/publico/googled685f4cbac724721.html`, que
   no se debe borrar; Cloudflare lo sirve tras una redirección a la ruta sin .html y Google la aceptó. `sitemap.xml` enviado:
-  10 páginas, estado «Correcto»). La ranura `medicion.json` › `search_console` queda para una etiqueta, si algún día hace falta. La
+  10 páginas, estado «Correcto»). La ranura `medicion.json` › `search_console` queda para una etiqueta, si algún día hace falta.
+  La cuenta robot lee Search Console (permiso «Restringido», API activada en el proyecto de Enletrados): `npm run busqueda`
+  muestra la indexación de las páginas del sitemap, las búsquedas, las páginas y los países. La
   portada quedó en ~99 KB: **queda ~1 KB de margen**.
 - **Vista previa al compartir:** `fuente/publico/compartir.jpg` (1200×630, JPG aprobado como excepción a la regla 6),
   se rehace con `npm run compartir`; etiquetas Open Graph en todas las páginas.
