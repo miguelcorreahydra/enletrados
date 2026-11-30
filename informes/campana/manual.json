@@ -136,7 +136,48 @@
         "visitas": 201,
         "resultados_n3": 74,
         "costo_resultado_cop": 581,
-        "anuncios": []
+        "anuncios": [
+          {
+            "anuncio": "Anuncio 1",
+            "gasto_cop": 2629,
+            "impresiones": 407,
+            "clics": 14,
+            "ctr_pct": 3.44,
+            "visitas": 10,
+            "resultados_n3": 3,
+            "costo_resultado_cop": 876
+          },
+          {
+            "anuncio": "Anuncio 2",
+            "gasto_cop": 3465,
+            "impresiones": 613,
+            "clics": 22,
+            "ctr_pct": 3.59,
+            "visitas": 18,
+            "resultados_n3": 10,
+            "costo_resultado_cop": 347
+          },
+          {
+            "anuncio": "Anuncio 3",
+            "gasto_cop": 33762,
+            "impresiones": 6899,
+            "clics": 203,
+            "ctr_pct": 2.94,
+            "visitas": 162,
+            "resultados_n3": 57,
+            "costo_resultado_cop": 592
+          },
+          {
+            "anuncio": "Anuncio 4",
+            "gasto_cop": 3161,
+            "impresiones": 434,
+            "clics": 15,
+            "ctr_pct": 3.46,
+            "visitas": 11,
+            "resultados_n3": 4,
+            "costo_resultado_cop": 790
+          }
+        ]
       },
       "groone": {
         "solicitudes": 2582,

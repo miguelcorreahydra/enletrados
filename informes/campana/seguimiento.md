@@ -43,3 +43,4 @@ Cada día el usuario envía capturas de **ayer, día completo**: Meta (vista «E
 - **Retorno de la primera visita:** ~6–9 % del gasto (según la tasa de cambio). Lejos del 30 %.
 - **Regalo de Tilde:** 379 ofrecidos, 17 aceptados (4,5 %; subió desde 1,6 %).
 - Decisión: seguir hasta el día 7 sin subir presupuesto. Pendiente: desglose por anuncio y por país (Meta y Groone).
+- Por anuncio, acumulado 27–29 nov: Anuncio 2 = 386 COP por nivel 3 (10), Anuncio 1 = 485 (10), Anuncio 3 = 583 (69; Meta le da el 78 % del gasto), **Anuncio 4 = 944 (7), el peor**. Recomendación: apagar el 4.
