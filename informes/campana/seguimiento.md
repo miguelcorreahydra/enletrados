@@ -53,3 +53,13 @@ Cada día el usuario envía capturas de **ayer, día completo**: Meta (vista «E
 | Colombia | 9.709 | 30 | 324 | 13 | 747 | 397 | 13,2 | 14,5 | 24,5 | 5.110 | ~750 | ~7,7 % |
 | Chile | 1.547 | 7 | 221 | 1 | 1.547 | 73 | 10,4 | 3,0 | 21,2 | 6.366 | ~160 | ~10,6 % |
 \* Reparte los 4.050 COP de Groone según páginas vistas de cada país, suponiendo el mismo eCPM en todos (no lo sabemos).
+
+## Groone por país, 27–29 nov (captura del usuario, 30 nov) cruzado con Meta y GA4
+| País | Solicitudes | Impresiones | Relleno | Ingreso USD | eCPM | Viñeta eCPM | Jugadores GA4 | Imp./jugador | Ingreso/jugador (COP) | Inversión est.* | Costo/jugador | Ingreso ÷ inversión |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| México | 1.664 | 954 | 57 % | 0,67 | 0,70 | 1,47 | 99 | 9,6 | 28,5 | 27.385 | 277 | 10,3 % |
+| Argentina | 662 | 288 | 44 % | 0,29 | 1,01 | 1,93 | 46 | 6,3 | 26,6 | 13.617 | 296 | 9,0 % |
+| Colombia | 883 | 483 | 55 % | 0,18 | 0,37 | 0,50 | 50 | 9,7 | 15,2 | 12.534 | 251 | 6,1 % |
+| Chile | 12 | 9 | — | 0,00 | 0,00 | — | 7 | 1,3 | 0 | 1.997 | 285 | 0 % |
+\* El 27 Meta no tiene desglose por país: se reparte con la proporción del 28–29. Tasa de Groone: 4.216 COP por dólar.
+Canadá: 1 impresión de viñeta a 20 USD de eCPM (0,02 USD). CTR de la viñeta en México: 5,49 %.
