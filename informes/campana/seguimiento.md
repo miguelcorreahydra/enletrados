@@ -30,3 +30,16 @@ Cada día el usuario envía capturas de **ayer, día completo**: Meta (vista «E
   se va el 36 % (coincide con la primera viñeta); 9 llegaron al nivel 10 y 4 al 20.
 - **Regalo de Tilde:** 63 ofrecidos, 1 aceptado (1,6 %). +30 monedas no atrae. Cofre doble: 3 de 4 pedidos sin anuncio.
 - Decisión: ninguna en la campaña (día 3). Para conversar: premio del regalo, caída del nivel 1 y viñeta en el paso 3→4.
+
+## Día 3 — lectura del 28–29 nov (30 nov)
+- **Meta (28–29):** 43.017 COP; 8.353 impresiones; CTR 3,04 % (bajó desde 4,22 %); frecuencia 1,57; 201 visitas;
+  **74 al nivel 3, a 581 COP c/u** (estable).
+- **GA4:** 162 jugadores reales; **9,3 min por jugador**; 2.030 niveles completados por 123 jugadores (~16 por
+  jugador); 43 llegaron al nivel 10 y 23 al 30.
+- **Regreso al día siguiente:** 27 nov = **20,8 %** (cohorte GA4: 11 de 53); 28 nov ≈ **22,8 %** (estimado con
+  enl_regreso, 18 de 79). Zona «ajustar» del plan (15–25 %).
+- **Groone (28–29):** 1.419 impresiones, relleno 55 %, **eCPM 0,62 USD** (bajó), ingreso **0,88 USD**. Viñeta eCPM 1,23,
+  CTR 4,5 %. Anchor arriba: eCPM 0,40, relleno 71 %, **CTR 0,48 %** (sin clics accidentales). Rewards eCPM 2,86.
+- **Retorno de la primera visita:** ~6–9 % del gasto (según la tasa de cambio). Lejos del 30 %.
+- **Regalo de Tilde:** 379 ofrecidos, 17 aceptados (4,5 %; subió desde 1,6 %).
+- Decisión: seguir hasta el día 7 sin subir presupuesto. Pendiente: desglose por anuncio y por país (Meta y Groone).

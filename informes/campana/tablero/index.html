@@ -100,7 +100,8 @@
     <li>Jugadores reales: usuarios de GA4 en Colombia, México, Chile y Argentina. Las visitas de EE. UU., Irlanda o Suecia son revisores automáticos de Meta y no cuentan.</li>
     <li>Nivel 3: el resultado de la campaña en Meta («Cliente potencial»), que el juego envía al completar el nivel 3.</li>
     <li>Ingreso de anuncios: lo que reporta Groone en USD, pasado a pesos a 3.000 COP por dólar, como su propio panel. Ad Manager completa el ingreso con algunas horas de atraso.</li>
-    <li>Meta y Groone se transcriben de las capturas diarias; GA4 se lee directamente. Los datos del día se cargan a la mañana siguiente.</li>
+    <li>Meta y Groone se transcriben de las capturas diarias; GA4 se lee directamente. Cuando las capturas vienen sumadas (por ejemplo 28–29 nov), ese período va como un solo registro y GA4 se lee para el mismo período.</li>
+    <li>Regreso al día siguiente: el 27 nov sale de la cohorte de GA4 (11 de 53). El 28–29 es una estimación con el evento del juego enl_regreso (18 de 79), una cota alta, hasta que GA4 procese la cohorte.</li>
   </ul></details>
 </div>
 
@@ -149,7 +150,8 @@ dash.calc("total", { title: "Acumulado de la prueba", description: "Sumas de tod
     el.classList.remove("dash-skeleton");
     el.textContent = r.status === "ok" && r.data.length ? fmt(r.data[0][campo]) : "—";
   });
-  cifra("fecha-hoy", "hoy", "fecha", F.fecha); cifra("costo-hoy", "hoy", "costo_n3_cop", F.cop); cifra("retorno-hoy", "hoy", "retorno_pct", F.pct);
+  dash.draw("fecha-hoy", (el) => { const r = dash.data("hoy"); if (r.status === "loading") return;
+    el.textContent = r.status === "ok" && r.data.length ? (r.data[0].periodo || F.fecha(r.data[0].fecha)) : "—"; }); cifra("costo-hoy", "hoy", "costo_n3_cop", F.cop); cifra("retorno-hoy", "hoy", "retorno_pct", F.pct);
   cifra("k-gasto", "hoy", "gasto_cop", F.cop); cifra("k-gasto-total", "total", "gasto_cop", F.cop);
   cifra("k-jugadores", "hoy", "jugadores", F.num); cifra("k-n3", "hoy", "jugadores_n3", F.num); cifra("k-costo", "hoy", "costo_n3_cop", F.cop);
   cifra("k-tiempo", "hoy", "minutos_por_jugador", F.dec); cifra("k-ingreso", "hoy", "ingreso_cop", F.cop);
@@ -196,13 +198,14 @@ dash.calc("total", { title: "Acumulado de la prueba", description: "Sumas de tod
     const x2 = d3.scaleBand().domain(["gasto_cop", "ingreso_cop"]).range([0, x.bandwidth()]).padding(0.1);
     svg.append("g").attr("class", "grid").selectAll("line").data(ticks).join("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y).attr("y2", y);
     svg.append("g").attr("class", "eje").selectAll("text").data(ticks).join("text").attr("x", m.l - 6).attr("y", y).attr("dy", "0.32em").attr("text-anchor", "end").text((d) => F.num(d));
-    svg.append("g").attr("transform", `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickFormat(F.fecha).tickSizeOuter(0));
+    const etiqueta = (f) => { const d = dias.find((z) => z.fecha === f); return d && d.periodo ? d.periodo : F.fecha(f); };
+    svg.append("g").attr("transform", `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickFormat(etiqueta).tickSizeOuter(0));
     const t = tip(el);
     const gr = svg.append("g").selectAll("g").data(dias).join("g").attr("transform", (d) => `translate(${x(d.fecha)},0)`);
     gr.selectAll("rect").data((d) => ["gasto_cop", "ingreso_cop"].map((k, i) => ({ k, i, v: d[k], d }))).join("rect")
       .attr("x", (o) => x2(o.k)).attr("width", x2.bandwidth()).attr("y", (o) => y(o.v)).attr("height", (o) => y(0) - y(o.v)).attr("rx", 2)
       .style("fill", (o) => dash.colors[o.i])
-      .on("pointermove", (ev, o) => { const [px, py] = d3.pointer(ev, el); t.hidden = false; t.textContent = F.fecha(o.d.fecha) + " · " + (o.k === "gasto_cop" ? "Gasto " : "Ingreso ") + F.cop(o.v);
+      .on("pointermove", (ev, o) => { const [px, py] = d3.pointer(ev, el); t.hidden = false; t.textContent = (o.d.periodo || F.fecha(o.d.fecha)) + " · " + (o.k === "gasto_cop" ? "Gasto " : "Ingreso ") + F.cop(o.v);
         t.style.left = Math.min(px + 12, el.clientWidth - t.offsetWidth) + "px"; t.style.top = Math.max(0, py - 30) + "px"; })
       .on("pointerleave", () => { t.hidden = true; });
     el.append(t);
@@ -240,6 +243,7 @@ dash.calc("total", { title: "Acumulado de la prueba", description: "Sumas de tod
     const r = dash.data(src); tb.replaceChildren();
     if (r.status !== "ok") { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = cols.length; td.textContent = r.status === "error" ? "No se pudieron cargar." : "Cargando…"; return; }
     const ult = d3.max(r.data, (d) => d.fecha), filas = r.data.filter((d) => d.fecha === ult).sort(orden);
+    if (!filas.length) { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = cols.length; td.textContent = "Sin desglose en el último período."; return; }
     for (const d of filas) { const tr = tb.insertRow(); tr.dataset.key = encodeURIComponent(d.fecha) + "," + encodeURIComponent(cols[0][0] === "anuncio" ? d.anuncio : d[cols[0][0]]);
       for (const [k, f] of cols) tr.insertCell().textContent = f(d[k]); }
   });
