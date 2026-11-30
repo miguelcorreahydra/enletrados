@@ -62,6 +62,16 @@
   function aFecha(s) { var x = s.split("-"); return new Date(+x[0], x[1] - 1, +x[2]); }
   function diasEntre(a, b) { return Math.round((aFecha(b) - aFecha(a)) / 864e5); }
   var HOY = fecha();
+  function haceDias(k) { var d = new Date(); d.setDate(d.getDate() - k); return fecha(d); }
+  // Ediciones anteriores del Diario (30 nov 2026): los últimos 7 días, cada una se abre con un anuncio con recompensa.
+  var DIAS_ATRAS = 7;
+  function fechaAtrasada(s) { return typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s) && diasEntre(s, HOY) >= 1 && diasEntre(s, HOY) <= DIAS_ATRAS; }
+  function atrasados() { var a = leer("atrasados", []); return Array.isArray(a) ? a.filter(fechaAtrasada) : []; }
+  function abrirAtrasado(dia) {
+    if (!fechaAtrasada(dia)) return;
+    var a = atrasados(); if (a.indexOf(dia) < 0) a.push(dia); guardar("atrasados", a);
+    location.href = "/diario/?dia=" + dia;
+  }
 
   // ---------- progreso ----------
   // monedas: se empieza con 100. +10 por nivel, +2 por palabra extra, +25 por el diario. Letra 30, palabra 80.
@@ -835,7 +845,7 @@
       }
       if (D.extras.indexOf(w) >= 0) {
         if (st.x.indexOf(w) >= 0) { burbuja(w, "repetida"); aviso("Ya la encontraste"); return soltarBurbuja("", 600); }
-        st.x.push(w); p.extras++; p.monedas += 2; var regalo = p.extras % 5 === 0; if (regalo) p.gratis++;
+        st.x.push(w); p.extras++; p.monedas += 2; var regalo = p.extras % 5 === 0; if (regalo) { p.gratis++; st.f = 1; }
         guardarP(); persistir(); suena.extra(); vibrar(12);
         burbuja(w, "extra");
         aviso(regalo ? "¡Frasco lleno! Ganaste una letra gratis" : "Palabra extra · +2 monedas");
@@ -870,7 +880,7 @@
       var h = '<h2>¿Necesitas una ayuda?</h2><p class="sub">Tienes <b>' + esc(p.monedas) + '</b> monedas. Las ganas jugando: nunca se compran.</p><div class="botones">' +
         '<button class="boton prin" data-accion="letra"' + (p.monedas < PRECIO_LETRA ? " disabled" : "") + '>Revelar una letra <small>' + PRECIO_LETRA + ' monedas</small></button>' +
         '<button class="boton sec" data-accion="palabra"' + (p.monedas < PRECIO_PALABRA ? " disabled" : "") + '>Revelar la palabra <small>' + PRECIO_PALABRA + ' monedas</small></button>';
-      if (p.monedas < PRECIO_LETRA && quedanRecompensas()) h += ofertaAnuncio("ver-letra", "Mira un anuncio corto", "y te revelamos 2 letras");
+      if (quedanRecompensas()) h += ofertaAnuncio("ver-letra", "Mira un anuncio corto", "y te revelamos 2 letras");
       h += '<button class="boton sec" data-accion="cerrar">No, gracias</button></div><p class="nota-chica">Cada 5 palabras extra llenas el frasco y ganas una letra gratis.</p>';
       abrir(h);
     }
@@ -988,8 +998,12 @@
       if (est < 3 && !mismo) h += '<p class="nota-chica">Sin ayudas ganas las 3 estrellas.</p>';
       if (cofre) h += '<div class="cofre-tarjeta">' + COFRE + "<div><b>¡Un cofre!</b><small>Cada 5 niveles: +50 monedas y una letra gratis</small></div></div>";
       if (cofre && quedanRecompensas()) h += ofertaAnuncio("doble-cofre", "Duplica tu cofre", "Mira un anuncio: +50 monedas y otra letra gratis");
+      // frasco (30 nov 2026): si en este nivel se llenó el frasco, se ofrece duplicarlo aquí, nunca durante la partida.
+      // Una oferta por pantalla: cofre, después frasco, después el regalo de Tilde.
+      var frasco = !cofre && !!st.f && quedanRecompensas();
+      if (frasco) h += ofertaAnuncio("doble-frasco", "Duplica tu frasco", "Llenaste el frasco: mira un anuncio y gana otra letra gratis");
       // regalo de Tilde (aprobado el 27 nov 2026): en los niveles 4, 7, 10, 13… sale solo, como oferta que se puede rechazar
-      var regalo = !mismo && !cofre && D.n >= 4 && (D.n - 4) % 3 === 0 && quedanRecompensas();
+      var regalo = !mismo && !cofre && !frasco && D.n >= 4 && (D.n - 4) % 3 === 0 && quedanRecompensas();
       if (D.vecino && !mismo) h += tarjetaVecino(D.vecino, true);
       var tPostal = $("t-escena");
       if (D.postal && !mismo && tPostal && tPostal.innerHTML.trim()) h += '<div class="premio-postal"><b>¡Te llegó una postal!</b>' + postalHtml(D.mundo, D.postal, tPostal.innerHTML) + '<a href="/logros/#album" data-google-interstitial="false">Ver el álbum</a></div>';
@@ -1031,25 +1045,41 @@
     }
 
     var compartirTexto = "";
+    // ediciones anteriores: las abiertas se juegan directo; la más reciente sin abrir se ofrece con un anuncio (una oferta)
+    function nombreDia(d) { return aFecha(d).toLocaleDateString("es", { weekday: "long", day: "numeric", month: "long" }); }
+    function edicionesHtml() {
+      var ab = atrasados(), h = "", pendiente = null;
+      for (var k = 1; k <= DIAS_ATRAS; k++) {
+        var d = haceDias(k); if (p.diario[d] || d === D.fecha) continue;
+        if (ab.indexOf(d) >= 0) h += '<a class="edicion" href="/diario/?dia=' + d + '" data-google-interstitial="false"><b>' + nombreDia(d) + "</b><small>Abierta · jugar</small></a>";
+        else if (!pendiente) pendiente = d;
+      }
+      var oferta = pendiente && quedanRecompensas() ? ofertaAnuncio("abrir-dia", "Edición del " + nombreDia(pendiente), "Mira un anuncio y ábrela para jugarla · +" + MONEDAS_ATRASADO + " monedas")
+        .replace('data-accion="abrir-dia"', 'data-accion="abrir-dia" data-dia="' + pendiente + '"') : "";
+      if (!h && !oferta) return "";
+      if (oferta) evento("enl_recompensa", { tipo: "diario_atrasado", estado: "ofrecido" });
+      return '<div class="ediciones"><h3>Ediciones anteriores</h3>' + h + oferta + "</div>";
+    }
+    var MONEDAS_ATRASADO = 10;
     function diarioCompletado() {
-      var nuevo = !p.diario[D.fecha], est = estrellasDe(st.a), msgRacha = null;
+      var nuevo = !p.diario[D.fecha], est = estrellasDe(st.a), msgRacha = null, premio = D.atrasado ? MONEDAS_ATRASADO : 25;
       var cuadros = D.palabras.map(function (w, i) { return celdasDe(i).some(function (k) { return st.r.indexOf(k) >= 0; }) ? "🟨" : "🟧"; }).join("");
       if (nuevo) {
-        msgRacha = marcarDia(); p.diario[D.fecha] = { e: est, c: cuadros, x: st.x.length }; p.monedas += 25; guardarP();
-        evento("enl_diario", { estrellas: est, ayudas: st.a });
+        msgRacha = marcarDia(); p.diario[D.fecha] = { e: est, c: cuadros, x: st.x.length }; p.monedas += premio; guardarP();
+        evento(D.atrasado ? "enl_diario_atrasado" : "enl_diario", { estrellas: est, ayudas: st.a });
         suena.completo(); vibrar([20, 60, 20, 60, 40]); confeti();
       }
-      var r = rachaVigente(), fechaLarga = new Date().toLocaleDateString("es", { day: "numeric", month: "long" });
+      var r = rachaVigente(), fechaLarga = aFecha(D.fecha).toLocaleDateString("es", { day: "numeric", month: "long" });
       compartirTexto = "Enletrados · El Diario del Pueblo\n" + fechaLarga + "\n" + cuadros + "\n" + "⭐".repeat(est) + (r > 1 ? " · 🔥 " + r + " días" : "") + "\n" + location.origin + "/diario/";
       var h = '<h2 class="brillo">¡Diario completo!</h2><p class="sub">El tablero del ' + fechaLarga + "</p>" + estrellasHtml(est, nuevo) +
         '<div class="resultado" aria-label="Tu resultado">' + cuadros + "</div>" +
-        '<p class="premios">' + (nuevo ? "+25 monedas · " : "") + (r ? "Racha de " + r + (r === 1 ? " día" : " días") : "") + "</p>" +
+        '<p class="premios">' + (nuevo ? "+" + premio + " monedas · " : "") + (r ? "Racha de " + r + (r === 1 ? " día" : " días") : "") + "</p>" +
         (msgRacha ? '<p class="premios">' + msgRacha + "</p>" : "") +
         '<p class="nota-chica">🟧 sin ayuda · 🟨 con ayuda. Al compartir no se ven las palabras.</p>' +
         '<div class="botones"><a class="boton prin" target="_blank" rel="noopener" data-google-interstitial="false" href="https://wa.me/?text=' + encodeURIComponent(compartirTexto) + '"><svg class="i"><use href="#i-whatsapp"/></svg>Compartir por WhatsApp</a>' +
         (navigator.share ? '<button class="boton sec" data-accion="compartir"><svg class="i"><use href="#i-compartir"/></svg>Compartir de otra forma</button>' : '<button class="boton sec" data-accion="copiar">Copiar el resultado</button>') +
         '<a class="boton sec" href="/" data-google-interstitial="false">Volver al pueblo</a></div>' +
-        '<p class="nota-chica">Mañana habrá un tablero nuevo en el Diario.</p>' + repaso() +
+        '<p class="nota-chica">Mañana habrá un tablero nuevo en el Diario.</p>' + edicionesHtml() + repaso() +
         espacioAnuncio("", "diario");
       abrir(h); if (nuevo) chispasEstrellas();
       setTimeout(function () { pintarMonedas(true); }, 900);
@@ -1087,6 +1117,8 @@
         verAnuncio("letras", function () { revelar(false); setTimeout(function () { if (seleccion >= 0) revelar(false); }, 500); },
           function () { aviso("Ahora no hay anuncios: Tilde te regala una letra", 2600); revelar(false, true); }); }
       else if (a === "doble-cofre") { verAnuncio("cofre", function () { p.gratis++; guardarP(); ganarMonedas(50, b); b.disabled = true; b.querySelector("b").textContent = "¡Cofre duplicado!"; b.querySelector("small").textContent = "+50 monedas y otra letra gratis"; suena.cofre(); }); }
+      else if (a === "doble-frasco") { verAnuncio("frasco", function () { p.gratis++; guardarP(); b.disabled = true; b.querySelector("b").textContent = "¡Frasco duplicado!"; b.querySelector("small").textContent = "Ganaste otra letra gratis"; suena.cofre(); }); }
+      else if (a === "abrir-dia") { var dia = b.dataset.dia; verAnuncio("diario_atrasado", function () { abrirAtrasado(dia); }, function () { abrirAtrasado(dia); }); }
       else if (a === "tilde") { st.t = 1; tildeVisible = false; persistir(); revelar(false, true); aviso("Tilde te regaló una letra"); }
       else if (a === "compartir") { navigator.share({ text: compartirTexto }).catch(function () {}); }
       else if (a === "copiar") { try { navigator.clipboard.writeText(compartirTexto); aviso("Resultado copiado"); } catch (x) {} }
@@ -1104,11 +1136,14 @@
 
   // ---------- Diario del Pueblo: el tablero depende de la fecha local; el mismo para todos ese día ----------
   function paginaDiario(cfg) {
-    var idx = ((diasEntre(cfg.inicio, HOY) % cfg.dias) + cfg.dias) % cfg.dias + 1;
-    var f = $("diario-fecha"); if (f) f.textContent = new Date().toLocaleDateString("es", { weekday: "long", day: "numeric", month: "long" });
+    // ?dia=AAAA-MM-DD: una edición anterior, solo si es de los últimos 7 días y el jugador ya la abrió
+    var pedido = new URLSearchParams(location.search).get("dia"), dia = fechaAtrasada(pedido) && atrasados().indexOf(pedido) >= 0 ? pedido : HOY;
+    if (pedido && history.replaceState) history.replaceState(null, "", location.pathname);
+    var idx = ((diasEntre(cfg.inicio, dia) % cfg.dias) + cfg.dias) % cfg.dias + 1;
+    var f = $("diario-fecha"); if (f) f.textContent = (dia === HOY ? "" : "Edición del ") + aFecha(dia).toLocaleDateString("es", { weekday: "long", day: "numeric", month: "long" });
     var r = rachaVigente(), rt = $("diario-racha"); if (rt && r) rt.textContent = "Racha: " + r + (r === 1 ? " día" : " días");
     fetch("/diario/dia/" + idx + ".json").then(function (x) { if (!x.ok) throw 0; return x.json(); }).then(function (D) {
-      D.fecha = HOY; D.n = idx; D.mundo = { color: cfg.color };
+      D.fecha = dia; D.atrasado = dia !== HOY; D.n = idx; D.mundo = { color: cfg.color };
       juego(D, "diario");
     }).catch(function () { aviso("No se pudo cargar el tablero. Revisa tu conexión.", 4000); });
   }

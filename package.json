@@ -29,7 +29,8 @@
     "paquete": "sh herramientas/paquete.sh",
     "construir:publicado": "node herramientas/construir.js --publicado",
     "seguridad": "node herramientas/pruebas/seguridad.js",
-    "prueba:regreso": "node herramientas/pruebas/regreso.js"
+    "prueba:regreso": "node herramientas/pruebas/regreso.js",
+    "prueba:recompensas": "node herramientas/pruebas/recompensas.js"
   },
   "devDependencies": {
     "esbuild": "0.24.2"

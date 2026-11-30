@@ -24,7 +24,7 @@ const r1 = v => Math.round(v * 10) / 10, r2 = v => Math.round(v * 100) / 100;
     for (const x of pg) { const m = x.d[0].match(/^\/nivel\/(\d+)\/$/); if (m && +m[1] <= 30) embudo.push({ fecha, nivel: +m[1], jugadores: x.m[0] }); }
     const rc = filas(await api(["ga_leer"], "https://analyticsdata.googleapis.com/v1beta/properties/566075014:runReport", { method: "POST", body: JSON.stringify({ dateRanges: [rango(fq)],
       dimensions: [{ name: "customEvent:tipo" }, { name: "customEvent:estado" }], metrics: [{ name: "eventCount" }], dimensionFilter: { filter: { fieldName: "eventName", stringFilter: { value: "enl_recompensa" } } } }) }));
-    const TIPO = { regalo: "Regalo de Tilde (+30 monedas)", regalo_letras: "Regalo de Tilde (2 letras)", cofre: "Cofre doble", letras: "Pista sin monedas", carta: "Otra carta" };
+    const TIPO = { regalo: "Regalo de Tilde (+30 monedas)", regalo_letras: "Regalo de Tilde (2 letras)", diario_atrasado: "Edición anterior del Diario", frasco: "Frasco doble", cofre: "Cofre doble", letras: "Pista sin monedas", carta: "Otra carta" };
     const porTipo = {}; for (const x of rc) { const t = TIPO[x.d[0]] || x.d[0]; porTipo[t] = porTipo[t] || { fecha, oferta: t, ofrecidos: 0, aceptados: 0, vistos: 0, sin_anuncio: 0 };
       const k = { ofrecido: "ofrecidos", pedido: "aceptados", visto: "vistos", sin_anuncio: "sin_anuncio" }[x.d[1]]; if (k) porTipo[t][k] += x.m[0]; }
     recompensas.push(...Object.values(porTipo));

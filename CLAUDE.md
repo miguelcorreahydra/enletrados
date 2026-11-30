@@ -281,6 +281,12 @@ Responder siempre en español.
       **prueba A/B desde el 30 nov 2026:** la mitad de los jugadores (al azar, fijo en `enl_varregalo`) recibe **2 letras
       gratis** en vez de 30 monedas; en GA4 `tipo` = `regalo` o `regalo_letras`. Se decide la ganadora con los datos;
     - cartero: **abrir otra carta ahora**, sin esperar las 4 horas.
+    - **(30 nov 2026, tras revisar CrazyGames, Arkadium y La Palabra del Día):** la pista ofrece el anuncio (2 letras)
+      **siempre**, no solo sin monedas; **frasco doble** en nivel completado si se llenó en ese nivel (+1 letra; orden de
+      prioridad cofre › frasco › regalo, una oferta por pantalla); **ediciones anteriores del Diario**: al terminar el
+      Diario se ofrece abrir con un anuncio la edición más reciente de los últimos 7 días sin jugar (`enl_atrasados`,
+      `/diario/?dia=AAAA-MM-DD`, +10 monedas, no cambia la racha; sin anuncio se abre igual). Tipos en GA4: `letras`,
+      `frasco`, `diario_atrasado`; evento `enl_diario_atrasado`. `npm run prueba:recompensas`.
     - Todo pasa por `verAnuncio()` en `app.js`: hoy simula; con Ad Manager activo usa `window.enlAnuncios.recompensa()`.
       Evento `enl_recompensa` (pedido, visto, cerrado, sin_anuncio). Vigilar el CTR: en los blogs el reward llegó a 45–48 %.
   - Las monedas nunca se compran, nunca se canjean por dinero ni premios y no se transfieren.
