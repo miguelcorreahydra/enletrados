@@ -39,7 +39,7 @@ const CAPA_CSS = `
 #anuncio .final h1 span { color: #C0603A; }
 #anuncio .final p { margin: 0; font: 800 22px/1.25 "Nunito", sans-serif; color: #6B5D4F; }
 #anuncio .final .pie { margin-top: 18px; font: 900 24px "Nunito", sans-serif; color: #FFF8EE; background: #C0603A; border-radius: 99px; padding: 12px 22px; box-shadow: 0 5px 0 #7E3A22; }
-.espacio-anuncio, .anchor-sim, .cartero, #aviso, #pin { display: none !important; }`;
+.espacio-anuncio, .anchor-sim, .cartero, #aviso, #pin, .oferta-anuncio, .tarjeta-regreso, .ediciones, .regalo-velo, .externo { display: none !important; }`;
 const DEDO = `<svg class="dedo" viewBox="0 0 48 48"><path d="M18 6a4 4 0 0 1 8 0v14l9 2a5 5 0 0 1 4 6l-2 10a6 6 0 0 1-6 5H22a6 6 0 0 1-5-3l-7-11a3.5 3.5 0 0 1 5.5-4l2.5 3z" fill="#FFF6EA" stroke="#2E241B" stroke-width="2.2" stroke-linejoin="round"/></svg>`;
 
 async function abrir() {
@@ -97,10 +97,10 @@ async function capa(p) {
         { duration: 1300, easing: "cubic-bezier(.3,.7,.2,1)", fill: "forwards" });
       t.animate([{ transform: "translateY(0)" }, { transform: "translateY(-10px)" }], { duration: 700, delay: 1300, iterations: 4, direction: "alternate", composite: "add" });
     };
-    window.__final = url => {
+    window.__final = (url, frase, pie) => {
       const f = document.createElement("div"); f.className = "final";
       f.innerHTML = (url ? '<img src="' + url + '" style="width:300px;margin:-20px 0 -6px;filter:drop-shadow(0 12px 18px rgb(46 36 27 / .2))">' : "") +
-        '<svg class="t" viewBox="0 0 64 40"><use href="#tilde"/></svg><h1>En<span>letrados</span></h1><p>Forma palabras, completa el crucigrama<br>y devuélvele la luz al pueblo</p><div class="pie">Juega gratis · sin instalar nada</div>';
+        '<svg class="t" viewBox="0 0 64 40"><use href="#tilde"/></svg><h1>En<span>letrados</span></h1><p>' + (frase || "Forma palabras, completa el crucigrama<br>y devuélvele la luz al pueblo") + '</p><div class="pie">' + (pie || "Juega gratis · sin instalar nada") + "</div>";
       c.appendChild(f); f.animate([{ opacity: 0, transform: "scale(1.08)" }, { opacity: 1, transform: "none" }], { duration: 400, easing: "ease-out" });
     };
   }, DEDO);

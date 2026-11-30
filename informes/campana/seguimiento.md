@@ -63,3 +63,10 @@ Cada día el usuario envía capturas de **ayer, día completo**: Meta (vista «E
 | Chile | 12 | 9 | — | 0,00 | 0,00 | — | 7 | 1,3 | 0 | 1.997 | 285 | 0 % |
 \* El 27 Meta no tiene desglose por país: se reparte con la proporción del 28–29. Tasa de Groone: 4.216 COP por dólar.
 Canadá: 1 impresión de viñeta a 20 USD de eCPM (0,02 USD). CTR de la viñeta en México: 5,49 %.
+
+## Creativos para el día 7 (preparados el 30 nov, sin subir)
+Anuncio 2 de Meta = video «dinámico» (el más barato por resultado); 1 y 3 = versiones de 10 y 20 s (nivel 90); 4 = «historia» (apagado).
+Variantes del dinámico en `herramientas/demos/salida/videos/` (`node herramientas/videos/variantes.js`):
+- `anuncio-reto.mp4` (17 s): «¿Cuántas palabras ves en E R N O T?», resuelve las 5, la pista y el puerto que se enciende.
+- `anuncio-diario.mp4` (16,5 s): «Nuevo cada ¡día!», el Diario del Pueblo, compartir sin revelar, «vuelve mañana». Muestra la fecha del día en que se grabó: regrabar el día que se suba.
+- `anuncio-calma.mp4` (20 s): «Relájate. Piensa. ¡Acierta!», ritmo pausado, pista, calor/claro/coral y el kiosco.

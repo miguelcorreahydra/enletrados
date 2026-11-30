@@ -96,11 +96,29 @@
     </section>
   </div>
 
+  <section class="enl-sec" id="mejoras">
+    <h2>Lo publicado el 30 nov · último día</h2>
+    <p>Si el anuncio de «nivel completado» alcanza a cargar antes de que el jugador pase de nivel, y cuántos abren las tarjetas que invitan a volver.</p>
+    <div class="enl-dos">
+      <div class="enl-tabla"><table data-source="salida" data-row-key="fecha,tramo">
+        <thead><tr><th data-field="tramo">Tiempo en «nivel completado»</th><th data-field="salidas">Salidas</th><th data-field="pct_cargado">Anuncio cargado</th></tr></thead>
+        <tbody data-draw="t-salida"></tbody></table></div>
+      <div class="enl-tabla"><table data-source="invitaciones" data-row-key="fecha,tarjeta">
+        <thead><tr><th data-field="tarjeta">Tarjeta</th><th data-field="mostradas">Mostrada</th><th data-field="abiertas">Abierta</th><th data-field="pct_abiertas">% abierta</th></tr></thead>
+        <tbody data-draw="t-invitaciones"></tbody></table></div>
+    </div>
+    <div class="enl-tiles">
+      <div class="enl-tile" id="t-indexadas"><h3>Páginas en Google</h3><div class="enl-big dash-skeleton" data-draw="k-indexadas" data-source="busqueda" data-field="indexadas" data-row="0"></div><div class="enl-sub">de las <span data-draw="k-paginas" data-source="busqueda" data-field="paginas" data-row="0">—</span> del mapa del sitio</div></div>
+      <div class="enl-tile" id="t-busquedas"><h3>Apariciones en Google</h3><div class="enl-big dash-skeleton" data-draw="k-imp-google" data-source="busqueda" data-field="impresiones" data-row="0"></div><div class="enl-sub"><span data-draw="k-clics-google" data-source="busqueda" data-field="clics" data-row="0">—</span> clics desde el buscador</div></div>
+    </div>
+  </section>
+
   <details class="enl-notas" id="notas"><summary>Cómo se calculan estos números</summary><ul>
     <li>Jugadores reales: usuarios de GA4 en Colombia, México, Chile y Argentina. Las visitas de EE. UU., Irlanda o Suecia son revisores automáticos de Meta y no cuentan.</li>
     <li>Nivel 3: el resultado de la campaña en Meta («Cliente potencial»), que el juego envía al completar el nivel 3.</li>
     <li>Ingreso de anuncios: lo que reporta Groone en USD, pasado a pesos a 3.000 COP por dólar, como su propio panel. Ad Manager completa el ingreso con algunas horas de atraso.</li>
     <li>Meta y Groone se transcriben de las capturas diarias; GA4 se lee directamente. Cuando las capturas vienen sumadas (por ejemplo 28–29 nov), ese período va como un solo registro y GA4 se lee para el mismo período.</li>
+    <li>Lo publicado el 30 nov se lee de GA4 día por día, sin esperar las capturas. «Anuncio cargado» cuenta las salidas de «nivel completado» en las que el display ya se veía; las demás son pedidos a Groone que probablemente quedaron sin impresión. Search Console va unos 2 días atrasado.</li>
     <li>Regreso al día siguiente: el 27 nov sale de la cohorte de GA4 (11 de 53). El 28–29 es una estimación con el evento del juego enl_regreso (18 de 79), una cota alta, hasta que GA4 procese la cohorte.</li>
   </ul></details>
 </div>
@@ -122,7 +140,7 @@ window.enlFmt = (() => {
 </script>
 <script>
 // ---- cada conjunto toma su parte del archivo de datos ----
-for (const k of ["dias", "paises", "embudo", "anuncios", "bloques", "recompensas"]) {
+for (const k of ["dias", "paises", "embudo", "anuncios", "bloques", "recompensas", "salida", "invitaciones", "busqueda"]) {
   dash.loader(k, { description: "Toma la lista «" + k + "» del archivo de datos de la campaña.", fn: ({ answer }) => {
     if (!answer || !Array.isArray(answer[k])) throw new Error("El archivo no trae la lista " + k);
     return answer[k];
@@ -158,6 +176,8 @@ dash.calc("total", { title: "Acumulado de la prueba", description: "Sumas de tod
   cifra("k-ecpm", "hoy", "ecpm_usd", F.usd); cifra("k-relleno", "hoy", "relleno_pct", F.pct); cifra("k-retorno", "total", "retorno_pct", F.pct);
   cifra("l-regreso", "total", "regreso_d1_pct", (v) => v == null ? "Se mide desde el día 2" : F.pct(v));
   cifra("l-retorno", "total", "retorno_pct", F.pct); cifra("l-ctr", "hoy", "ctr_groone_pct", F.pct);
+  cifra("k-indexadas", "busqueda", "indexadas", F.num); cifra("k-paginas", "busqueda", "paginas", F.num);
+  cifra("k-imp-google", "busqueda", "impresiones", F.num); cifra("k-clics-google", "busqueda", "clics", F.num);
 
   // estado de cada luz, con los límites del plan (constantes elegidas en el plan de la campaña)
   const LIM = { regresoSeguir: 25, regresoParar: 15, retornoParar: 30, ctrAlarma: 10 };
@@ -251,6 +271,8 @@ dash.calc("total", { title: "Acumulado de la prueba", description: "Sumas de tod
   tabla("t-anuncios", "anuncios", [["anuncio", txt], ["gasto_cop", F.cop], ["ctr_pct", F.pct], ["resultados_n3", F.num], ["costo_resultado_cop", F.cop]], (a, b) => b.resultados_n3 - a.resultados_n3);
   tabla("t-bloques", "bloques", [["bloque", txt], ["impresiones", F.num], ["relleno_pct", F.pct], ["ctr_pct", F.pct], ["ecpm_usd", F.usd], ["ingreso_usd", F.usd]], (a, b) => b.impresiones - a.impresiones);
   tabla("t-paises", "paises", [["pais", txt], ["jugadores", F.num], ["sesiones", F.num], ["minutos_por_jugador", F.dec]], (a, b) => b.jugadores - a.jugadores);
+  tabla("t-salida", "salida", [["tramo", txt], ["salidas", F.num], ["pct_cargado", F.pct]], (a, b) => a.orden - b.orden);
+  tabla("t-invitaciones", "invitaciones", [["tarjeta", txt], ["mostradas", F.num], ["abiertas", F.num], ["pct_abiertas", F.pct]], (a, b) => b.mostradas - a.mostradas);
   tabla("t-recompensas", "recompensas", [["oferta", txt], ["ofrecidos", F.num], ["aceptados", F.num], ["vistos", F.num], ["sin_anuncio", F.num]], (a, b) => b.ofrecidos - a.ofrecidos);
 })();
 </script>
