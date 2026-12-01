@@ -92,6 +92,13 @@ async function formar(p, palabra) {
     if (await p.evaluate(() => [...document.querySelectorAll("a")].every(a => a.dataset.googleInterstitial === "false"))) ok("nivel 2: todos los enlaces con la viñeta apagada"); else mal("nivel 2: hay enlaces que podrían disparar la viñeta");
     await progreso({ hechos: [1, 2], monedas: 100, llegada: "2026-11-01" }); await ir("/nivel/3/");
     const e3 = await estado(); if (!e3.groone && e3.slots.every(s => s.startsWith("anchor:"))) ok("nivel 3 mientras se juega: solo el anchor de arriba"); else mal("nivel 3 en juego: " + JSON.stringify(e3));
+    // precarga (1 dic 2026): a los ~3 s se descargan groone.js y el GPT, sin ejecutar groone ni crear espacios
+    await espera(1500);
+    const pre = await p.evaluate(() => ({ link: !!document.querySelector('link[rel="preload"][href="https://genius.groone.com/groone.js"]'),
+      gpt: !!document.querySelector('script[src*="gpt.js"]'), groone: !!document.getElementById("grooneads"), espacios: document.querySelectorAll("[groone]").length }));
+    const e3p = await estado();
+    if (pre.link && pre.gpt && !pre.groone && !pre.espacios && pedidoGroone && e3p.slots.every(s => s.startsWith("anchor:"))) ok("nivel 3 mientras se juega: groone.js y el GPT precargados, sin ejecutar groone ni pedir anuncios");
+    else mal("precarga: " + JSON.stringify(Object.assign(pre, { pedido: !!pedidoGroone, slots: e3p.slots })));
     await completar(); const e3b = await estado();
     const fin = await p.evaluate(() => { const ds = document.querySelectorAll(".hoja .espacio-anuncio.real"), d = ds[ds.length - 1], b = document.querySelector("a.con-vineta");
       return { distancia: d && b ? Math.round(d.getBoundingClientRect().top - b.getBoundingClientRect().bottom) : null, lleno: !!(d && d.querySelector(".gpt-sim")) }; });

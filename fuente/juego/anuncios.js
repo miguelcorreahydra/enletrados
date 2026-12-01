@@ -38,6 +38,22 @@
     document.head.appendChild(s);
   }
 
+  // ---- precarga (1 dic 2026) ----
+  // El 30 nov, el 37 % de las veces el jugador salió de «nivel completado» antes de que cargara el anuncio (casi todos a
+  // los 2–5 s). Para ganar ese tiempo, unos segundos después de abrir el nivel o el diario se descargan groone.js y el
+  // GPT de Google. groone.js solo se descarga (no se ejecuta) y nadie define espacios ni pide anuncios: mientras se juega
+  // no aparece nada. Al completar, groone.js sale de la memoria del navegador y el GPT ya está listo.
+  function precargar() {
+    if (cargado) return;
+    var l = document.createElement("link"); l.rel = "preload"; l.as = "script"; l.href = "https://genius.groone.com/groone.js";
+    document.head.appendChild(l);
+    ["https://genius.groone.com", "https://pagead2.googlesyndication.com", "https://tpc.googlesyndication.com"].forEach(function (u) {
+      var c = document.createElement("link"); c.rel = "preconnect"; c.href = u; c.crossOrigin = ""; document.head.appendChild(c);
+    });
+    cargarGpt();
+  }
+  if (enPartida && !cargado) setTimeout(function () { (window.requestIdleCallback || function (f) { f(); })(precargar); }, 3000);
+
   // ---- anchor arriba durante el juego (28 nov 2026), solo en niveles de crucigrama chico ----
   // Por decisión del usuario sale normal, encima del juego, y el juego no se mueve: si alguien necesita ver lo que tapa,
   // lo oculta con la flecha del propio anuncio. Vigilar su CTR en Groone (clics accidentales sobre la cabecera).
