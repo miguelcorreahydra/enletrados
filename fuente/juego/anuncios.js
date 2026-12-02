@@ -57,7 +57,9 @@
   // ---- anchor arriba durante el juego (28 nov 2026), solo en niveles de crucigrama chico ----
   // Por decisión del usuario sale normal, encima del juego, y el juego no se mueve: si alguien necesita ver lo que tapa,
   // lo oculta con la flecha del propio anuncio. Vigilar su CTR en Groone (clics accidentales sobre la cabecera).
-  if (pagina === "nivel" && CONF.anchorJuego && document.documentElement.dataset.anchorJuego === "1") {
+  // Desde el 2 dic 2026 tiene su franja reservada (estilos.css, --anchor-reserva) y solo sale en pantallas de 700 px de alto
+  // o más: en las más bajas, reservar el espacio achica demasiado el crucigrama.
+  if (pagina === "nivel" && CONF.anchorJuego && document.documentElement.dataset.anchorJuego === "1" && matchMedia("(min-height: 700px)").matches) {
     // Algunos anchors de Google corren la página para no taparla (margen arriba, un espacio en blanco o el anuncio dentro
     // de la página). Aquí no: si pasa, se deshace y el anuncio queda encima, fijo arriba. El juego no se mueve nunca.
     var raiz = document.documentElement, cuerpoJ = document.body, cab = document.querySelector(".cabecera");

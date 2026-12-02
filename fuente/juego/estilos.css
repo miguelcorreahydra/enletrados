@@ -476,8 +476,10 @@ body.con-anchor { padding-bottom: calc(66px + env(safe-area-inset-bottom)); }
 .anchor-sim { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; height: calc(56px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom);
   display: grid; place-items: center; background: var(--papel-2); border-top: 2px dashed rgb(192 96 58 / .5); color: var(--terracota); font-size: var(--t-s); }
 /* anchor durante el juego (2 dic 2026): franja reservada arriba, para que el anuncio no tape la cabecera */
-html[data-anchor-reserva] body.nivel { padding-top: var(--anchor-reserva); }
-:root { --anchor-alto: 64px; --anchor-reserva: calc(var(--anchor-alto) + 12px); } /* 64 px del anuncio + 12 de separación */
+:root { --anchor-alto: 84px; --anchor-reserva: calc(var(--anchor-alto) + 12px); } /* el anuncio real mide ~82 px (iPhone, 2 dic 2026) + 12 de separación */
+/* solo en pantallas de 700 px de alto o más: en las más bajas el anchor no sale durante el juego (anuncios.js) */
+@media (min-height: 700px) { html[data-anchor-reserva] body.nivel { padding-top: var(--anchor-reserva); } }
+@media (max-height: 699px) { .anchor-sim.arriba { display: none; } }
 .anchor-sim.arriba { top: 0; bottom: auto; height: var(--anchor-alto); padding: 0; border-top: 0; border-bottom: 2px dashed rgb(192 96 58 / .5); }
 
 /* animaciones propias de las escenas de cada lugar */
