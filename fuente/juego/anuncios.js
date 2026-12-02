@@ -82,9 +82,34 @@
         else x.style.setProperty("display", "none", "important"); // un espacio en blanco para empujar: fuera
       });
     };
+    // Franja a la medida (2 dic 2026): Google sirve anchors de distinto alto (en un iPhone se vieron de 82 y de 115 px). Si
+    // el que llega es más alto que la franja, la franja crece hasta su borde + 12 px. Solo crece (el juego no sube y baja)
+    // y nunca a la mitad de un gesto: si el jugador tiene el dedo en la pantalla, espera a que lo levante.
+    var altoAnchor = 84, tocando = false, pendiente = 0;
+    var crecer = function (h) {
+      if (tocando) { pendiente = Math.max(pendiente, h); return; }
+      pendiente = 0; if (h <= altoAnchor) return; altoAnchor = h;
+      cuerpoJ.style.removeProperty("padding-top");
+      raiz.style.setProperty("--anchor-alto", h + "px");
+      base[1][0] = getComputedStyle(cuerpoJ).getPropertyValue("padding-top"); // la nueva franja es la base que se cuida
+    };
+    var medir = function () {
+      var tope = innerHeight * 0.3, abajo = 0;
+      [].forEach.call(cuerpoJ.children, function (x) {
+        if (propios.has(x) || !x.querySelector("iframe")) return;
+        [x].concat([].slice.call(x.querySelectorAll("*"))).forEach(function (el) {
+          var r = el.getBoundingClientRect(); // solo el cuerpo del anuncio (casi todo el ancho), no la pestañita de la flecha
+          if (r.height > 0 && r.width > innerWidth * 0.5 && r.top < tope && r.bottom < tope) abajo = Math.max(abajo, r.bottom);
+        });
+      });
+      if (abajo > 20) crecer(Math.ceil(abajo));
+    };
+    var soltar = function () { tocando = false; if (pendiente) crecer(pendiente); };
+    addEventListener("pointerdown", function () { tocando = true; }, true);
+    addEventListener("pointerup", soltar, true); addEventListener("pointercancel", soltar, true);
     new MutationObserver(sujetar).observe(raiz, { attributes: true, attributeFilter: ["style", "class"] });
     new MutationObserver(sujetar).observe(cuerpoJ, { attributes: true, attributeFilter: ["style", "class"], childList: true });
-    setInterval(sujetar, 500);
+    setInterval(function () { sujetar(); medir(); }, 500);
     cargarGpt();
     window.googletag.cmd.push(function () {
       var g = window.googletag, s = g.defineOutOfPageSlot(CONF.anchorJuego, g.enums.OutOfPageFormat.TOP_ANCHOR);

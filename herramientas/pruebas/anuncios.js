@@ -90,6 +90,14 @@ async function formar(p, palabra) {
       if (p0 === p1 && visible) ok(`si Google corre la página («${modo}»), se deshace: el juego no se mueve y el anuncio queda encima`); else mal(`modo ${modo}: ` + JSON.stringify({ p0, p1, visible }));
     }
     await p.evaluate(() => { delete window.__gptAnchorEmpuja; });
+    // anchors de distinto alto: la franja crece hasta el borde del anuncio (+ 12 px) y la cabecera nunca queda tapada
+    for (const alto of [84, 115]) {
+      await p.reload({ waitUntil: "load" }); await p.evaluate(a => { window.__gptAnchorAlto = a; }, alto); await espera(3200);
+      const r = await p.evaluate(() => { const a = document.querySelector('[id^="fuera-"]'), c = document.querySelector(".cabecera .redondo"), cel = document.querySelector(".celda");
+        return a && c ? { libre: Math.round(c.getBoundingClientRect().top - a.getBoundingClientRect().bottom), celda: Math.round(cel.getBoundingClientRect().width) } : null; });
+      if (r && r.libre >= 12) ok(`anchor de ${alto} px: la franja se ajusta y los botones quedan ${r.libre} px debajo (casillas de ${r.celda} px)`); else mal(`anchor de ${alto} px tapa la cabecera: ` + JSON.stringify(r));
+    }
+    await p.evaluate(() => { delete window.__gptAnchorAlto; });
     await completar(); const e1b = await estado();
     if (e1b.slots.some(s => /^display:Enletrados_Content3_/.test(s)) && !e1b.vineta && !e1b.anchor) ok("nivel 1 completado: Content3, sin viñeta ni anchor"); else mal("nivel 1 completado: " + JSON.stringify(e1b));
     await ir("/nivel/2/", 1500);

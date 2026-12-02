@@ -37,8 +37,9 @@
           var caja = document.createElement("div"); caja.style.cssText = "position:fixed;top:0;left:0;right:0;z-index:2147483000;transition:transform .2s";
           // como el real: la pestañita con la flecha cuelga debajo del anuncio, arriba a la izquierda; al ocultarlo el anuncio
           // sube y solo queda la pestañita (40 × 22 px) en la esquina
-          caja.innerHTML = '<div id="' + s.div + '" style="height:64px;background:#ccc;position:relative"><iframe title="Anchor simulado" style="border:0;width:100%;height:64px;display:block;background:#ccc"></iframe></div>' +
-            '<div style="position:absolute;left:0;top:64px;width:40px;height:22px;background:#eee;border-radius:0 0 8px 0;text-align:center">v</div>';
+          var alto = window.__gptAnchorAlto || 64; // Google sirve anchors de distinto alto (82 y 115 px vistos en un iPhone)
+          caja.innerHTML = '<div id="' + s.div + '" style="height:' + alto + 'px;background:#ccc;position:relative"><iframe title="Anchor simulado" style="border:0;width:100%;height:' + alto + 'px;display:block;background:#ccc"></iframe></div>' +
+            '<div style="position:absolute;left:0;top:' + alto + 'px;width:40px;height:22px;background:#eee;border-radius:0 0 8px 0;text-align:center">v</div>';
           // window.__gptAnchorEmpuja imita a los anchors que corren la página: "relleno" (padding en body),
           // "espacio" (un bloque en blanco antes del contenido) o "en-flujo" (el anuncio dentro de la página, arriba)
           var modoE = window.__gptAnchorEmpuja;
@@ -46,7 +47,7 @@
           else document.body.appendChild(caja);
           if (modoE === "relleno") document.body.style.paddingTop = "86px";
           if (modoE === "espacio") { var esp = document.createElement("div"); esp.style.height = "86px"; document.body.insertBefore(esp, document.body.firstChild); }
-          window.__gptAnchorOcultar = function () { caja.style.transform = "translateY(-64px)"; };
+          window.__gptAnchorOcultar = function () { caja.style.transform = "translateY(-" + alto + "px)"; };
           window.__gptAnchorMostrar = function () { caja.style.transform = "none"; };
           emitir("slotRenderEnded", { slot: s, isEmpty: false });
         }
