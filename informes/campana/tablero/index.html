@@ -31,6 +31,15 @@
 .enl-tabla th:first-child, .enl-tabla td:first-child { text-align: left; }
 .enl-tabla th { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); }
 .enl-dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--cds-gap-xl); }
+.enl-graficos { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--cds-gap-xl); }
+.enl-graf { display: grid; gap: var(--cds-gap-sm); min-width: 0; align-content: start; }
+.enl-graf h3 { margin: 0; font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); }
+.enl-graf .enl-chart { min-height: 200px; }
+.enl-graf p { margin: 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.enl-chart .ref { stroke: var(--cds-text-secondary); stroke-dasharray: 4 3; }
+.enl-tip b { font-weight: var(--cds-font-weight-medium); }
+.enl-tip div { display: flex; align-items: center; gap: 6px; }
+.enl-tip i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; }
 .enl-notas summary { cursor: pointer; color: var(--color-fg-muted); }
 .enl-notas ul { margin: var(--cds-gap-sm) 0 0; padding-left: 1.2em; color: var(--color-fg-muted); display: grid; gap: var(--cds-gap-xs); max-width: 72ch; }
 </style>
@@ -61,6 +70,23 @@
     <h2>Gasto en Meta frente a ingreso de anuncios, por día</h2>
     <div class="enl-leyenda"><span><i data-draw="ley-gasto"></i>Gasto en Meta (COP)</span><span><i data-draw="ley-ingreso"></i>Ingreso de anuncios (COP)</span></div>
     <div class="enl-chart" data-draw="g-dias" data-source="dias"></div>
+  </section>
+
+  <section class="enl-sec" id="dia-a-dia">
+    <h2>Día a día</h2>
+    <p>Todos los días de la prueba. El 28–29 nov va sumado porque las capturas llegaron juntas: en gasto, jugadores y vistas cuenta dos días.</p>
+    <div class="enl-graficos">
+      <div class="enl-graf"><h3>Ingreso ÷ gasto (%)</h3><div class="enl-chart" data-draw="d-retorno" data-source="dias"></div></div>
+      <div class="enl-graf"><h3>Regreso al día siguiente (%)</h3><div class="enl-chart" data-draw="d-regreso" data-source="dias"></div><p>Por día de llegada. Línea punteada: 25 %, el mínimo para seguir.</p></div>
+      <div class="enl-graf"><h3>Costo por jugador de nivel 3 (COP)</h3><div class="enl-chart" data-draw="d-costo" data-source="dias"></div></div>
+      <div class="enl-graf"><h3>Costo por jugador de nivel 3, por anuncio (COP)</h3><div class="enl-leyenda" data-draw="ley-anuncios"></div><div class="enl-chart" data-draw="d-anuncios" data-source="anuncios"></div></div>
+      <div class="enl-graf"><h3>Jugadores reales</h3><div class="enl-chart" data-draw="d-jugadores" data-source="dias"></div></div>
+      <div class="enl-graf"><h3>Minutos de juego por jugador</h3><div class="enl-chart" data-draw="d-minutos" data-source="dias"></div></div>
+      <div class="enl-graf"><h3>eCPM por bloque de Groone (USD)</h3><div class="enl-leyenda" data-draw="ley-bloques"></div><div class="enl-chart" data-draw="d-ecpm" data-source="bloques"></div><p>Content5 estuvo activo el 30 nov y el 1 dic.</p></div>
+      <div class="enl-graf"><h3>CTR por bloque de Groone (%)</h3><div class="enl-leyenda" data-draw="ley-ctr"></div><div class="enl-chart" data-draw="d-ctr" data-source="bloques"></div><p>Línea punteada: 1 %. Un anchor por encima indica clics accidentales.</p></div>
+      <div class="enl-graf"><h3>Anuncios con recompensa vistos</h3><div class="enl-chart" data-draw="d-recompensas" data-source="recompensas"></div></div>
+      <div class="enl-graf"><h3>Qué parte sigue jugando, por nivel (% del nivel 1)</h3><div class="enl-leyenda" data-draw="ley-embudo"></div><div class="enl-chart" data-draw="d-embudo" data-source="embudo"></div></div>
+    </div>
   </section>
 
   <section class="enl-sec" id="embudo">
@@ -119,7 +145,7 @@
     <li>Ingreso de anuncios: lo que reporta Groone en USD, pasado a pesos a 3.000 COP por dólar, como su propio panel. Ad Manager completa el ingreso con algunas horas de atraso.</li>
     <li>Meta y Groone se transcriben de las capturas diarias; GA4 se lee directamente. Cuando las capturas vienen sumadas (por ejemplo 28–29 nov), ese período va como un solo registro y GA4 se lee para el mismo período.</li>
     <li>Lo publicado el 30 nov se lee de GA4 día por día, sin esperar las capturas. «Anuncio cargado» cuenta las salidas de «nivel completado» en las que el display ya se veía; las demás son pedidos a Groone que probablemente quedaron sin impresión. Search Console va unos 2 días atrasado.</li>
-    <li>Regreso al día siguiente: el 27 nov sale de la cohorte de GA4 (11 de 53). El 28–29 es una estimación con el evento del juego enl_regreso (18 de 79), una cota alta, hasta que GA4 procese la cohorte.</li>
+    <li>Regreso al día siguiente: el 27 nov sale de la cohorte de GA4 (11 de 53). El 28–29 y el 30 nov son estimaciones con el evento del juego enl_regreso (18 de 79 y 8 de 62), hasta que GA4 procese la cohorte.</li>
   </ul></details>
 </div>
 
@@ -274,5 +300,123 @@ dash.calc("total", { title: "Acumulado de la prueba", description: "Sumas de tod
   tabla("t-salida", "salida", [["tramo", txt], ["salidas", F.num], ["pct_cargado", F.pct]], (a, b) => a.orden - b.orden);
   tabla("t-invitaciones", "invitaciones", [["tarjeta", txt], ["mostradas", F.num], ["abiertas", F.num], ["pct_abiertas", F.pct]], (a, b) => b.mostradas - a.mostradas);
   tabla("t-recompensas", "recompensas", [["oferta", txt], ["ofrecidos", F.num], ["aceptados", F.num], ["vistos", F.num], ["sin_anuncio", F.num]], (a, b) => b.ofrecidos - a.ofrecidos);
+})();
+</script>
+<script>
+// ---- día a día: un gráfico por indicador, todos los días de la prueba ----
+(() => {
+  const F = window.enlFmt;
+  const vacio = (el, r, msg) => { el.replaceChildren(); const p = document.createElement("p"); p.className = "enl-sub"; p.textContent = r.status === "error" ? "No se pudieron cargar los datos de este gráfico." : r.status === "loading" ? "Cargando…" : msg; el.append(p); };
+  const etiquetas = () => { const r = dash.data("dias"), m = {}; if (r.status === "ok") for (const d of r.data) m[d.fecha] = d.periodo || F.fecha(d.fecha); return (f) => m[f] || F.fecha(f); };
+  const fechasDe = (filas) => [...new Set(filas.map((d) => d.fecha))].sort();
+  // ejes y rejilla comunes; devuelve { svg, x, y, H, m }
+  const lienzo = (el, fechas, max, fmt, etq, aria, tipo) => {
+    const W = el.clientWidth || 360, H = 200, m = { t: 14, r: 12, b: 26, l: 8 };
+    el.replaceChildren();
+    const svg = d3.select(el).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img").attr("aria-label", aria);
+    const y = d3.scaleLinear().domain([0, max * 1.12 || 1]).nice().range([H - m.b, m.t]), ticks = y.ticks(4);
+    const med = svg.append("g").selectAll("text").data(ticks).join("text").attr("class", "eje").text(fmt);
+    m.l = Math.max(...med.nodes().map((n) => n.getComputedTextLength())) + 10; med.remove();
+    const x = tipo === "banda" ? d3.scaleBand().domain(fechas).range([m.l, W - m.r]).padding(0.35) : d3.scalePoint().domain(fechas).range([m.l + 18, W - m.r - 18]);
+    svg.append("g").attr("class", "grid").selectAll("line").data(ticks).join("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y).attr("y2", y);
+    svg.append("g").attr("class", "eje").selectAll("text").data(ticks).join("text").attr("x", m.l - 6).attr("y", y).attr("dy", "0.32em").attr("text-anchor", "end").text(fmt);
+    svg.append("g").attr("transform", `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickFormat(etq).tickSizeOuter(0));
+    return { svg, x, y, H, W, m };
+  };
+  const ponerTip = (el, html, px, py) => { let t = el.querySelector(".enl-tip"); if (!t) { t = document.createElement("div"); t.className = "enl-tip"; el.append(t); }
+    t.hidden = false; t.replaceChildren(...html); t.style.left = Math.max(0, Math.min(px + 12, el.clientWidth - t.offsetWidth)) + "px"; t.style.top = Math.max(0, py - 40) + "px"; };
+  const quitarTip = (el) => { const t = el.querySelector(".enl-tip"); if (t) t.hidden = true; };
+  const linea = (texto, color) => { const d = document.createElement("div"); if (color) { const i = document.createElement("i"); i.style.background = color; d.append(i); } d.append(texto); return d; };
+  const negrita = (texto) => { const b = document.createElement("b"); b.textContent = texto; return b; };
+
+  // barras: una serie por día
+  const barras = (name, src, valor, fmt, aria, ref, filtrar) => dash.draw(name, (el) => {
+    const r = dash.data(src); if (r.status !== "ok" || !r.data.length) return vacio(el, r, "Sin datos todavía.");
+    const filas = filtrar ? filtrar(r.data) : r.data, fechas = fechasDe(filas), etq = etiquetas();
+    const puntos = fechas.map((f) => ({ fecha: f, v: valor(filas.filter((d) => d.fecha === f)) }));
+    const max = Math.max(d3.max(puntos, (p) => p.v ?? 0), ref || 0);
+    const { svg, x, y } = lienzo(el, fechas, max, fmt, etq, aria, "banda");
+    if (ref) svg.append("line").attr("class", "ref").attr("x1", x.range()[0]).attr("x2", x.range()[1]).attr("y1", y(ref)).attr("y2", y(ref));
+    svg.append("g").selectAll("rect").data(puntos.filter((p) => p.v != null)).join("rect").attr("x", (p) => x(p.fecha)).attr("width", x.bandwidth())
+      .attr("y", (p) => y(p.v)).attr("height", (p) => y(0) - y(p.v)).attr("rx", 4).style("fill", dash.colors[0]);
+    svg.append("g").selectAll("text").data(puntos).join("text").attr("class", "eje").attr("x", (p) => x(p.fecha) + x.bandwidth() / 2)
+      .attr("y", (p) => p.v == null ? y(0) - 6 : y(p.v) - 5).attr("text-anchor", "middle").text((p) => p.v == null ? "pendiente" : fmt(p.v));
+    svg.append("g").selectAll("rect").data(puntos).join("rect").attr("x", (p) => x(p.fecha) - x.step() * x.paddingInner() / 2).attr("width", x.step())
+      .attr("y", 0).attr("height", y(0)).style("fill", "transparent")
+      .on("pointermove", (ev, p) => { const [px, py] = d3.pointer(ev, el); ponerTip(el, [negrita(etq(p.fecha)), linea(p.v == null ? "Pendiente" : fmt(p.v))], px, py); })
+      .on("pointerleave", () => quitarTip(el));
+  });
+
+  // líneas: varias series (entidades) a lo largo de los días, color fijo por entidad
+  const lineas = (name, leyenda, src, serieDe, valor, orden, fmt, aria, ref) => {
+    const series = () => { const r = dash.data(src); if (r.status !== "ok") return null; const filas = r.data.filter((d) => serieDe(d));
+      const nombres = orden.filter((n) => filas.some((d) => serieDe(d) === n));
+      return { filas, nombres, fechas: fechasDe(filas) }; };
+    const color = (n) => dash.colors[orden.indexOf(n) % dash.colors.length];
+    dash.draw(leyenda, (el) => { const s = series(); el.replaceChildren(); if (!s) return;
+      for (const n of s.nombres) { const sp = document.createElement("span"), i = document.createElement("i"); i.style.background = color(n); sp.append(i, n); el.append(sp); } });
+    dash.draw(name, (el) => {
+      const r = dash.data(src); if (r.status !== "ok" || !r.data.length) return vacio(el, r, "Sin datos todavía.");
+      const { filas, nombres, fechas } = series(), etq = etiquetas();
+      const datos = nombres.map((n) => ({ n, pts: fechas.map((f) => { const d = filas.find((z) => z.fecha === f && serieDe(z) === n); return { fecha: f, v: d ? valor(d) : null }; }) }));
+      const max = Math.max(d3.max(datos.flatMap((s) => s.pts), (p) => p.v ?? 0), ref || 0);
+      const { svg, x, y, m } = lienzo(el, fechas, max, fmt, etq, aria, "punto");
+      if (ref) svg.append("line").attr("class", "ref").attr("x1", m.l).attr("x2", x.range()[1] + 18).attr("y1", y(ref)).attr("y2", y(ref));
+      const ln = d3.line().defined((p) => p.v != null).x((p) => x(p.fecha)).y((p) => y(p.v));
+      for (const s of datos) {
+        svg.append("path").attr("d", ln(s.pts)).attr("fill", "none").attr("stroke", color(s.n)).attr("stroke-width", 2).attr("stroke-linejoin", "round");
+        svg.append("g").selectAll("circle").data(s.pts.filter((p) => p.v != null)).join("circle").attr("cx", (p) => x(p.fecha)).attr("cy", (p) => y(p.v)).attr("r", 4)
+          .attr("fill", color(s.n)).attr("stroke", "var(--color-panel, var(--cds-surface))").attr("stroke-width", 2);
+      }
+      const guia = svg.append("line").attr("class", "ref").attr("y1", m.t).attr("y2", y(0)).style("display", "none");
+      svg.append("rect").attr("x", m.l).attr("width", x.range()[1] + 18 - m.l).attr("y", 0).attr("height", y(0)).style("fill", "transparent")
+        .on("pointermove", (ev) => { const [px, py] = d3.pointer(ev, el), f = fechas.reduce((a, b) => Math.abs(x(b) - px) < Math.abs(x(a) - px) ? b : a);
+          guia.style("display", null).attr("x1", x(f)).attr("x2", x(f));
+          ponerTip(el, [negrita(etq(f)), ...datos.map((s) => { const p = s.pts.find((q) => q.fecha === f); return linea(s.n + ": " + (p.v == null ? "—" : fmt(p.v)), color(s.n)); })], px, py); })
+        .on("pointerleave", () => { guia.style("display", "none"); quitarTip(el); });
+    });
+  };
+
+  const suma = (k) => (fs) => fs.length ? fs.reduce((t, d) => t + (+d[k] || 0), 0) : null;
+  const uno = (k) => (fs) => fs.length ? fs[0][k] : null;
+  barras("d-retorno", "dias", uno("retorno_pct"), F.pct, "Ingreso de anuncios dividido por el gasto en Meta, por día");
+  barras("d-regreso", "dias", uno("regreso_d1_pct"), F.pct, "Porcentaje de jugadores que volvió al día siguiente, por día de llegada", 25);
+  barras("d-costo", "dias", uno("costo_n3_cop"), F.num, "Costo por jugador que llegó al nivel 3, por día");
+  barras("d-jugadores", "dias", uno("jugadores"), F.num, "Jugadores reales por día");
+  barras("d-minutos", "dias", uno("minutos_por_jugador"), F.dec, "Minutos de juego por jugador, por día");
+  barras("d-recompensas", "recompensas", suma("vistos"), F.num, "Anuncios con recompensa vistos por día");
+
+  // bloques de Groone con nombre estable (los nombres cambiaron entre capturas)
+  const bloque = (d) => /Content5/.test(d.bloque) ? "Content5" : /Content3/.test(d.bloque) ? "Content3" : /Interstitial|Viñeta/.test(d.bloque) ? "Viñeta" : /Anchor/.test(d.bloque) ? "Anchor" : /Reward/.test(d.bloque) ? "Recompensa" : null;
+  lineas("d-ecpm", "ley-bloques", "bloques", bloque, (d) => d.ecpm_usd, ["Viñeta", "Anchor", "Content3", "Content5", "Recompensa"], F.usd, "eCPM por bloque de anuncios y por día, en dólares");
+  const bloqueCtr = (d) => { const b = bloque(d); return b === "Viñeta" || b === "Anchor" || b === "Content3" || b === "Content5" ? b : null; };
+  lineas("d-ctr", "ley-ctr", "bloques", bloqueCtr, (d) => d.ctr_pct, ["Viñeta", "Anchor", "Content3", "Content5"], F.pct, "CTR por bloque de anuncios y por día", 1);
+  const anuncio = (d) => ({ "Anuncio 1": "10 s", "Anuncio 2": "Dinámico", "Anuncio 3": "20 s" })[d.anuncio] || null;
+  lineas("d-anuncios", "ley-anuncios", "anuncios", anuncio, (d) => d.costo_resultado_cop, ["20 s", "Dinámico", "10 s"], F.num, "Costo por jugador de nivel 3 de cada anuncio de Meta, por día");
+
+  // embudo: % de los que abrieron el nivel 1 que llegan a cada nivel, una línea por día
+  const embudoSeries = () => { const r = dash.data("embudo"); if (r.status !== "ok") return null; const etq = etiquetas();
+    return fechasDe(r.data).map((f) => { const fs = r.data.filter((d) => d.fecha === f), n1 = (fs.find((d) => d.nivel === 1) || {}).jugadores || 0;
+      return { f, n: etq(f), pts: d3.range(1, 31).map((nv) => { const d = fs.find((z) => z.nivel === nv); return { nivel: nv, v: d && n1 ? d.jugadores / n1 * 100 : null }; }) }; }); };
+  dash.draw("ley-embudo", (el) => { const s = embudoSeries(); el.replaceChildren(); if (!s) return;
+    s.forEach((o, i) => { const sp = document.createElement("span"), ic = document.createElement("i"); ic.style.background = dash.colors[i % dash.colors.length]; sp.append(ic, o.n); el.append(sp); }); });
+  dash.draw("d-embudo", (el) => {
+    const r = dash.data("embudo"); if (r.status !== "ok" || !r.data.length) return vacio(el, r, "Sin datos de niveles todavía.");
+    const s = embudoSeries(), W = el.clientWidth || 360, H = 200, m = { t: 14, r: 12, b: 26, l: 40 };
+    el.replaceChildren();
+    const svg = d3.select(el).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img").attr("aria-label", "Porcentaje de jugadores que llega a cada nivel, una línea por día");
+    const x = d3.scaleLinear().domain([1, 30]).range([m.l, W - m.r]), y = d3.scaleLinear().domain([0, 100]).range([H - m.b, m.t]);
+    svg.append("g").attr("class", "grid").selectAll("line").data([25, 50, 75, 100]).join("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y).attr("y2", y);
+    svg.append("g").attr("class", "eje").selectAll("text").data([0, 25, 50, 75, 100]).join("text").attr("x", m.l - 6).attr("y", y).attr("dy", "0.32em").attr("text-anchor", "end").text((v) => v + " %");
+    svg.append("g").attr("transform", `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues([1, 5, 10, 15, 20, 25, 30]).tickFormat((v) => "Nv " + v).tickSizeOuter(0));
+    const ln = d3.line().defined((p) => p.v != null).x((p) => x(p.nivel)).y((p) => y(p.v));
+    s.forEach((o, i) => svg.append("path").attr("d", ln(o.pts)).attr("fill", "none").attr("stroke", dash.colors[i % dash.colors.length]).attr("stroke-width", 2).attr("stroke-linejoin", "round"));
+    const guia = svg.append("line").attr("class", "ref").attr("y1", m.t).attr("y2", y(0)).style("display", "none");
+    svg.append("rect").attr("x", m.l).attr("width", W - m.r - m.l).attr("y", 0).attr("height", y(0)).style("fill", "transparent")
+      .on("pointermove", (ev) => { const [px, py] = d3.pointer(ev, el), nv = Math.max(1, Math.min(30, Math.round(x.invert(px))));
+        guia.style("display", null).attr("x1", x(nv)).attr("x2", x(nv));
+        ponerTip(el, [negrita("Nivel " + nv), ...s.map((o, i) => { const p = o.pts[nv - 1]; return linea(o.n + ": " + (p.v == null ? "—" : F.pct(p.v)), dash.colors[i % dash.colors.length]); })], px, py); })
+      .on("pointerleave", () => { guia.style("display", "none"); quitarTip(el); });
+  });
 })();
 </script>

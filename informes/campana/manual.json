@@ -512,7 +512,8 @@
   },
   "regreso": {
     "2026-11-27": 20.8,
-    "2026-11-28..2026-11-29": 22.8
+    "2026-11-28..2026-11-29": 22.8,
+    "2026-11-30": 12.9
   },
-  "nota_regreso": "Regreso al día siguiente: 27 nov = 20,8 % (cohorte de GA4: 11 de 53). 28–29 = 22,8 % estimado con el evento enl_regreso del 29 (18 de 79 llegados el 28; cota alta, porque algunos pueden ser del 27). GA4 aún no procesa esa cohorte."
+  "nota_regreso": "Regreso al día siguiente: 27 nov = 20,8 % (cohorte de GA4: 11 de 53). 28–29 = 22,8 % estimado con el evento enl_regreso del 29 (18 de 79 llegados el 28; cota alta, porque algunos pueden ser del 27). GA4 aún no procesa esa cohorte. 30 nov = 12,9 % (8 de 62 llegados el 30 volvieron el 1 dic, evento enl_regreso)."
 }
