@@ -85,6 +85,7 @@
       <div class="enl-graf"><h3>eCPM por bloque de Groone (USD)</h3><div class="enl-leyenda" data-draw="ley-bloques"></div><div class="enl-chart" data-draw="d-ecpm" data-source="bloques"></div><p>Content5 estuvo activo el 30 nov y el 1 dic.</p></div>
       <div class="enl-graf"><h3>CTR por bloque de Groone (%)</h3><div class="enl-leyenda" data-draw="ley-ctr"></div><div class="enl-chart" data-draw="d-ctr" data-source="bloques"></div><p>Línea punteada: 1 %. Un anchor por encima indica clics accidentales.</p></div>
       <div class="enl-graf"><h3>Anuncios con recompensa vistos</h3><div class="enl-chart" data-draw="d-recompensas" data-source="recompensas"></div></div>
+      <div class="enl-graf"><h3>Visitas que no vienen de la campaña</h3><div class="enl-leyenda" data-draw="ley-origen"></div><div class="enl-chart" data-draw="d-origen" data-source="origen"></div><p>Sesiones por día en todos los países. «Buscadores» es el tráfico orgánico de Google. «Directo» incluye al equipo probando y a los revisores de Meta.</p></div>
       <div class="enl-graf"><h3>Qué parte sigue jugando, por nivel (% del nivel 1)</h3><div class="enl-leyenda" data-draw="ley-embudo"></div><div class="enl-chart" data-draw="d-embudo" data-source="embudo"></div></div>
     </div>
   </section>
@@ -166,7 +167,7 @@ window.enlFmt = (() => {
 </script>
 <script>
 // ---- cada conjunto toma su parte del archivo de datos ----
-for (const k of ["dias", "paises", "embudo", "anuncios", "bloques", "recompensas", "salida", "invitaciones", "busqueda"]) {
+for (const k of ["dias", "paises", "embudo", "anuncios", "bloques", "recompensas", "salida", "invitaciones", "busqueda", "origen"]) {
   dash.loader(k, { description: "Toma la lista «" + k + "» del archivo de datos de la campaña.", fn: ({ answer }) => {
     if (!answer || !Array.isArray(answer[k])) throw new Error("El archivo no trae la lista " + k);
     return answer[k];
@@ -348,17 +349,17 @@ dash.calc("total", { title: "Acumulado de la prueba", description: "Sumas de tod
   });
 
   // líneas: varias series (entidades) a lo largo de los días, color fijo por entidad
-  const lineas = (name, leyenda, src, serieDe, valor, orden, fmt, aria, ref) => {
+  const lineas = (name, leyenda, src, serieDe, valor, orden, fmt, aria, ref, cero) => { // cero: un día sin fila vale 0 y se muestran todas las series
     const series = () => { const r = dash.data(src); if (r.status !== "ok") return null; const filas = r.data.filter((d) => serieDe(d));
-      const nombres = orden.filter((n) => filas.some((d) => serieDe(d) === n));
-      return { filas, nombres, fechas: fechasDe(filas) }; };
+      const nombres = cero ? orden.slice() : orden.filter((n) => filas.some((d) => serieDe(d) === n));
+      return { filas, nombres, fechas: fechasDe(cero ? r.data : filas) }; };
     const color = (n) => dash.colors[orden.indexOf(n) % dash.colors.length];
     dash.draw(leyenda, (el) => { const s = series(); el.replaceChildren(); if (!s) return;
       for (const n of s.nombres) { const sp = document.createElement("span"), i = document.createElement("i"); i.style.background = color(n); sp.append(i, n); el.append(sp); } });
     dash.draw(name, (el) => {
       const r = dash.data(src); if (r.status !== "ok" || !r.data.length) return vacio(el, r, "Sin datos todavía.");
-      const { filas, nombres, fechas } = series(), etq = etiquetas();
-      const datos = nombres.map((n) => ({ n, pts: fechas.map((f) => { const d = filas.find((z) => z.fecha === f && serieDe(z) === n); return { fecha: f, v: d ? valor(d) : null }; }) }));
+      const { filas, nombres, fechas } = series(), etq = cero ? F.fecha : etiquetas(); // con cero, cada día va suelto (sin el período 28–29)
+      const datos = nombres.map((n) => ({ n, pts: fechas.map((f) => { const d = filas.find((z) => z.fecha === f && serieDe(z) === n); return { fecha: f, v: d ? valor(d) : cero ? 0 : null }; }) }));
       const max = Math.max(d3.max(datos.flatMap((s) => s.pts), (p) => p.v ?? 0), ref || 0);
       const { svg, x, y, m } = lienzo(el, fechas, max, fmt, etq, aria, "punto");
       if (ref) svg.append("line").attr("class", "ref").attr("x1", m.l).attr("x2", x.range()[1] + 18).attr("y1", y(ref)).attr("y2", y(ref));
@@ -393,6 +394,9 @@ dash.calc("total", { title: "Acumulado de la prueba", description: "Sumas de tod
   lineas("d-ctr", "ley-ctr", "bloques", bloqueCtr, (d) => d.ctr_pct, ["Viñeta", "Anchor", "Content3", "Content5"], F.pct, "CTR por bloque de anuncios y por día", 1);
   const anuncio = (d) => ({ "Anuncio 1": "10 s", "Anuncio 2": "Dinámico", "Anuncio 3": "20 s" })[d.anuncio] || null;
   lineas("d-anuncios", "ley-anuncios", "anuncios", anuncio, (d) => d.costo_resultado_cop, ["20 s", "Dinámico", "10 s"], F.num, "Costo por jugador de nivel 3 de cada anuncio de Meta, por día");
+
+  // tráfico que no viene de la campaña (el pagado se ve en «Jugadores reales»; aquí no, porque aplastaría la escala)
+  lineas("d-origen", "ley-origen", "origen", (d) => d.origen === "Campaña de Meta" ? null : d.origen, (d) => d.sesiones, ["Buscadores", "Redes sin campaña", "Directo", "Otros"], F.num, "Sesiones por día que no vienen de la campaña de Meta, por origen", 0, true);
 
   // embudo: % de los que abrieron el nivel 1 que llegan a cada nivel, una línea por día
   const embudoSeries = () => { const r = dash.data("embudo"); if (r.status !== "ok") return null; const etq = etiquetas();

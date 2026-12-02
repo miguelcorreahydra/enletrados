@@ -64,9 +64,16 @@ const r1 = v => Math.round(v * 10) / 10, r2 = v => Math.round(v * 100) / 100;
     const t = ((await api(["sc_leer"], `${SC}/webmasters/v3/sites/${S}/searchAnalytics/query`, { method: "POST", body: JSON.stringify({ startDate: "2026-11-27", endDate: fin }) })).rows || [])[0] || {};
     busqueda.push({ fecha: hastaHoy, indexadas, paginas: urls.length, impresiones: t.impressions || 0, clics: t.clicks || 0, posicion: t.position ? r1(t.position) : null });
   } catch (e) { console.error("Search Console:", e.message.slice(0, 120)); }
-  const datos = { generado: new Date().toISOString(), cop_por_usd: MAN.cop_por_usd, dias, paises, embudo, anuncios, bloques, recompensas, salida: salidaFilas, invitaciones: invFilas, busqueda };
+  // de dónde llegan las visitas, día por día y en todos los países (2 dic 2026): para ver cuándo empieza el tráfico orgánico
+  const CANAL = { "Paid Social": "Campaña de Meta", "Organic Search": "Buscadores", "Organic Social": "Redes sin campaña", "Direct": "Directo" };
+  const org = filas(await ga({ dateRanges: [{ startDate: "2026-11-27", endDate: hastaHoy }], dimensions: [{ name: "date" }, { name: "sessionDefaultChannelGroup" }],
+    metrics: [{ name: "sessions" }, { name: "totalUsers" }], limit: 500 })), porOrigen = {};
+  for (const x of org) { const f = deFecha(x.d[0]), c = CANAL[x.d[1]] || "Otros", k = f + "|" + c, o = porOrigen[k] = porOrigen[k] || { fecha: f, origen: c, sesiones: 0, usuarios: 0 };
+    o.sesiones += x.m[0]; o.usuarios += x.m[1]; }
+  const origen = Object.values(porOrigen).sort((a, b) => a.fecha < b.fecha ? -1 : 1);
+  const datos = { generado: new Date().toISOString(), cop_por_usd: MAN.cop_por_usd, dias, paises, embudo, anuncios, bloques, recompensas, salida: salidaFilas, invitaciones: invFilas, busqueda, origen };
   const salida = path.join(RAIZ, "informes/campana/tablero/datos.json"); fs.writeFileSync(salida, JSON.stringify(datos));
   console.log("datos.json:", (fs.statSync(salida).size / 1024).toFixed(1), "KB ·", dias.length, "día(s)");
   console.log(JSON.stringify(dias, null, 0)); console.log("embudo:", embudo.sort((a, b) => a.nivel - b.nivel).map(e => e.nivel + ":" + e.jugadores).join(" ")); console.log("recompensas:", JSON.stringify(recompensas));
-  console.log("salida:", JSON.stringify(salidaFilas)); console.log("invitaciones:", JSON.stringify(invFilas)); console.log("búsqueda:", JSON.stringify(busqueda));
+  console.log("salida:", JSON.stringify(salidaFilas)); console.log("invitaciones:", JSON.stringify(invFilas)); console.log("búsqueda:", JSON.stringify(busqueda)); console.log("origen:", JSON.stringify(origen));
 })().catch(e => { console.error("✗", e.message); process.exit(1); });
