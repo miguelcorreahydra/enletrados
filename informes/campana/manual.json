@@ -374,6 +374,140 @@
           }
         ]
       }
+    },
+    "2026-12-01": {
+      "meta": {
+        "gasto_cop": 18455,
+        "impresiones": 3772,
+        "clics": 93,
+        "ctr_pct": 2.47,
+        "visitas": 73,
+        "resultados_n3": 28,
+        "costo_resultado_cop": 659,
+        "anuncios": [
+          {
+            "anuncio": "Anuncio 1",
+            "gasto_cop": 272,
+            "impresiones": 49,
+            "clics": 1,
+            "ctr_pct": 2.04,
+            "visitas": 1,
+            "resultados_n3": 1,
+            "costo_resultado_cop": 272
+          },
+          {
+            "anuncio": "Anuncio 2",
+            "gasto_cop": 1817,
+            "impresiones": 289,
+            "clics": 7,
+            "ctr_pct": 2.42,
+            "visitas": 7,
+            "resultados_n3": 2,
+            "costo_resultado_cop": 909
+          },
+          {
+            "anuncio": "Anuncio 3",
+            "gasto_cop": 16366,
+            "impresiones": 3434,
+            "clics": 85,
+            "ctr_pct": 2.48,
+            "visitas": 65,
+            "resultados_n3": 25,
+            "costo_resultado_cop": 655
+          },
+          {
+            "anuncio": "Anuncio 4",
+            "gasto_cop": 0,
+            "impresiones": 0,
+            "clics": 0,
+            "ctr_pct": 0,
+            "visitas": 0,
+            "resultados_n3": 0,
+            "costo_resultado_cop": null
+          }
+        ]
+      },
+      "groone": {
+        "solicitudes": 1549,
+        "impresiones": 957,
+        "relleno_pct": 61.78,
+        "clics": 20,
+        "ctr_pct": 2.09,
+        "ecpm_usd": 0.3,
+        "ingreso_usd": 0.29,
+        "bloques": [
+          {
+            "bloque": "Anchor (arriba)",
+            "solicitudes": 457,
+            "impresiones": 289,
+            "relleno_pct": 63.24,
+            "clics": 10,
+            "ctr_pct": 3.46,
+            "ecpm_usd": 0.35,
+            "ingreso_usd": 0.1
+          },
+          {
+            "bloque": "Viñeta (Interstitial)",
+            "solicitudes": 333,
+            "impresiones": 128,
+            "relleno_pct": 38.44,
+            "clics": 5,
+            "ctr_pct": 3.91,
+            "ecpm_usd": 0.55,
+            "ingreso_usd": 0.07
+          },
+          {
+            "bloque": "Recompensa (Rewards)",
+            "solicitudes": 38,
+            "impresiones": 38,
+            "relleno_pct": 100.0,
+            "clics": 1,
+            "ctr_pct": 2.63,
+            "ecpm_usd": 1.58,
+            "ingreso_usd": 0.06
+          },
+          {
+            "bloque": "Nivel completado 2 (Content5)",
+            "solicitudes": 403,
+            "impresiones": 312,
+            "relleno_pct": 77.42,
+            "clics": 3,
+            "ctr_pct": 0.96,
+            "ecpm_usd": 0.13,
+            "ingreso_usd": 0.04
+          },
+          {
+            "bloque": "Nivel completado (Content3)",
+            "solicitudes": 313,
+            "impresiones": 186,
+            "relleno_pct": 59.42,
+            "clics": 1,
+            "ctr_pct": 0.54,
+            "ecpm_usd": 0.11,
+            "ingreso_usd": 0.02
+          },
+          {
+            "bloque": "Portada (Content1)",
+            "solicitudes": 4,
+            "impresiones": 3,
+            "relleno_pct": 75.0,
+            "clics": 0,
+            "ctr_pct": 0,
+            "ecpm_usd": 0,
+            "ingreso_usd": 0
+          },
+          {
+            "bloque": "Diario completado (Content4)",
+            "solicitudes": 1,
+            "impresiones": 1,
+            "relleno_pct": 100.0,
+            "clics": 0,
+            "ctr_pct": 0,
+            "ecpm_usd": 0,
+            "ingreso_usd": 0
+          }
+        ]
+      }
     }
   },
   "regreso": {
