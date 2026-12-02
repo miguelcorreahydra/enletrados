@@ -77,6 +77,10 @@ async function formar(p, palabra) {
     const pos = () => p.evaluate(() => Math.round(document.querySelector(".cabecera").getBoundingClientRect().top) + "/" + Math.round(document.getElementById("rueda").getBoundingClientRect().top));
     const antes = await pos(); await p.evaluate(() => window.__gptAnchorOcultar()); await espera(800); const despues = await pos();
     const anc = await p.evaluate(() => !!document.querySelector('[id^="fuera-"]'));
+    await p.evaluate(() => window.__gptAnchorMostrar && window.__gptAnchorMostrar()); await espera(800);
+    const libre = await p.evaluate(() => { const a = document.querySelector('[id^="fuera-"]'), c = document.querySelector(".cabecera .redondo, .cabecera a, .cabecera button");
+      if (!a || !c) return null; return Math.round(c.getBoundingClientRect().top - a.getBoundingClientRect().bottom); });
+    if (libre !== null && libre >= 0) ok(`espacio reservado: los botones de la cabecera quedan ${libre} px debajo del anchor, sin taparse`); else mal("el anchor tapa la cabecera: " + libre);
     if (anc && antes === despues) ok("el anchor sale encima y el juego no se mueve (ni al ocultarlo)"); else mal("el juego se movió o no hubo anchor: " + JSON.stringify({ anc, antes, despues }));
     // aunque Google intente correr la página, el juego queda quieto y el anuncio visible encima
     for (const modo of ["relleno", "espacio", "en-flujo"]) {
@@ -102,10 +106,13 @@ async function formar(p, palabra) {
     await completar(); const e3b = await estado();
     const fin = await p.evaluate(() => { const ds = document.querySelectorAll(".hoja .espacio-anuncio.real"), d = ds[ds.length - 1], b = document.querySelector("a.con-vineta");
       return { distancia: d && b ? Math.round(d.getBoundingClientRect().top - b.getBoundingClientRect().bottom) : null, lleno: !!(d && d.querySelector(".gpt-sim")) }; });
-    if (e3b.slots.some(s => /^display:Enletrados_Content5_/.test(s))) ok("nivel 3 completado: segundo display Content5"); else mal("sin Content5: " + JSON.stringify(e3b.slots));
+    // Content5 apagado el 2 dic 2026 (bajaba el eCPM de la viñeta y de Content3): se prueba solo si está en anuncios.json
+    const CON5 = !!(JSON.parse(fs.readFileSync(path.join(RAIZ, "fuente/contenido/anuncios.json"), "utf8")).espacios || {}).nivel_completado_2;
+    if (!CON5) { if (!e3b.slots.some(s => /Content5/.test(s))) ok("nivel 3 completado: sin Content5 (apagado)"); else mal("Content5 sigue saliendo: " + JSON.stringify(e3b.slots)); }
+    else if (e3b.slots.some(s => /^display:Enletrados_Content5_/.test(s))) ok("nivel 3 completado: segundo display Content5"); else mal("sin Content5: " + JSON.stringify(e3b.slots));
     const orden = await p.evaluate(() => { const d = document.querySelector(".hoja .espacio-anuncio.real"), r = document.querySelector(".hoja .repaso"), b = document.querySelector(".hoja .botones");
       if (!d || !r || !b) return null; const c = d.getBoundingClientRect(); return { antesDelRepaso: c.bottom <= r.getBoundingClientRect().top, lejosBotones: b.getBoundingClientRect().top - c.bottom }; });
-    if (orden && orden.antesDelRepaso && orden.lejosBotones >= 32) ok(`Content5 va antes del repaso, a ${Math.round(orden.lejosBotones)} px de los botones`); else mal("Content5 fuera de lugar: " + JSON.stringify(orden));
+    if (!CON5) {} else if (orden && orden.antesDelRepaso && orden.lejosBotones >= 32) ok(`Content5 va antes del repaso, a ${Math.round(orden.lejosBotones)} px de los botones`); else mal("Content5 fuera de lugar: " + JSON.stringify(orden));
     if (e3b.vineta === "true" && e3b.slots.some(s => /^display:Enletrados_Content3_/.test(s)) && fin.lleno) ok(`nivel 3 completado: Content3 y viñeta para «Siguiente nivel» (${e3b.slots.join(", ")})`); else mal("nivel 3 completado: " + JSON.stringify({ e3b, fin }));
     const sal = await p.evaluate(() => { dispatchEvent(new Event("pagehide")); dispatchEvent(new Event("pagehide")); return (window.dataLayer || []).filter(x => x.event === "enl_salida_completado"); });
     if (sal.length === 1 && sal[0].nivel === 3 && sal[0].tipo === "anuncio_cargado" && /s/.test(sal[0].estado)) ok(`al salir de «nivel completado» se mide una vez: ${sal[0].tipo}, ${sal[0].estado}`); else mal("enl_salida_completado: " + JSON.stringify(sal));

@@ -131,6 +131,11 @@ if (ACTIVOS && (!/^\d+$/.test(GROONE.network || "") || !GROONE.domain || !GROONE
 // con Ad Manager activo: el anchor lo pone Groone (no hay div) y cada espacio de display es un <div groone="ContentN">
 const ANCHOR = SIMULADOS ? '<div class="anchor-sim" data-clarity-mask="true" data-hj-suppress>Anuncio anchor (simulado)</div>' : "";
 const CON_ANCHOR = SIMULADOS || ACTIVOS ? "con-anchor" : "";
+// anchor durante el juego con espacio reservado (2 dic 2026): el CTR del anchor encima de la cabecera llegó a 3,46 %
+// (clics accidentales). Ahora, en los niveles de crucigrama chico, el juego empieza 64 px más abajo desde que carga la
+// página: el anuncio ocupa su franja y no tapa la casa, el sonido ni la ayuda. Nada se mueve cuando aparece.
+const RESERVA_ANCHOR = SIMULADOS || (ACTIVOS && !!CONF_ANUNCIOS.anchor_juego);
+const ANCHOR_JUEGO = SIMULADOS ? '<div class="anchor-sim arriba" data-clarity-mask="true" data-hj-suppress>Anuncio anchor (simulado)</div>' : "";
 const anuncio = (cual, perezoso) => SIMULADOS ? '<div class="espacio-anuncio" data-clarity-mask="true" data-hj-suppress>Espacio de anuncio (simulado)</div>'
   : ACTIVOS && ESPACIOS[cual] ? `<div class="espacio-anuncio real" data-clarity-mask="true" data-hj-suppress><div groone="${ESPACIOS[cual]}"${perezoso ? ' lazyload="true"' : ""}></div></div>` : "";
 // medición: Google Tag Manager (lo administra el usuario). Solo en el sitio publicado, nunca en local ni en las pruebas.
@@ -214,12 +219,13 @@ niveles.forEach((l, i) => {
     postal: pos === 15 ? "dia" : pos === totalMundo ? "noche" : null };
   // fondo del lugar según la hora (1–10 mañana, 11–20 tarde, 21–30 noche, con los colores oscuros): herramientas/lib/fondos.js
   const hora = FONDOS.horaDe(pos), fo = FONDOS.fondo(m, hora, n);
+  const chico = l.filas <= 5 && l.palabras.length <= 6;
   pagina(`/nivel/${n}/`, { titulo: `Nivel ${n} · ${m.lugar} · Enletrados`, pagina: "nivel", clase: "nivel", robots: "noindex, follow", indexar: false,
     // anchor arriba solo en crucigramas chicos (hasta 5 filas y 6 palabras): con el anuncio abierto, en un celular de
     // 360 × 740, las casillas quedan en 42 px o más. En los grandes no va nunca (pedido del usuario, 28 nov 2026).
-    estiloExtra: `<style>${fo.css}</style>`, htmlExtra: ` data-hora="${hora}"` + (l.filas <= 5 && l.palabras.length <= 6 ? ' data-anchor-juego="1"' : ""),
+    estiloExtra: `<style>${fo.css}</style>`, htmlExtra: ` data-hora="${hora}"` + (chico ? ' data-anchor-juego="1"' + (RESERVA_ANCHOR ? ' data-anchor-reserva="1"' : "") : ""),
     descripcion: `Nivel ${n} de Enletrados: completa el crucigrama con las letras de la rueda.`,
-    contenido: plantilla("nivel.html", { n, lugar: esc(m.lugar), posicion: pos, totalMundo, porcentaje: (pos / totalMundo * 100).toFixed(1),
+    contenido: (chico ? ANCHOR_JUEGO : "") + plantilla("nivel.html", { n, lugar: esc(m.lugar), posicion: pos, totalMundo, porcentaje: (pos / totalMundo * 100).toFixed(1),
       fondo: fo.html, escena: ESC[m.id] ? escena(m.id) : "", vecinossvg: datos.vecino ? VECINOS_SVG : "", datos: json(datos) }) });
 });
 

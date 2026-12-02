@@ -1,5 +1,5 @@
 {
-  "nota": "Anuncios de Google Ad Manager a través de Groone (códigos entregados el 27 nov 2026). Con «activo» en false el sitio publicado no muestra anuncios ni ofertas de recompensa (en local se simulan). groone.js se carga fuera de la partida: en portada y páginas de texto al terminar de cargar; en niveles y diario solo cuando aparece la pantalla de completado. «recompensa» es la ruta de la unidad de Ad Manager del anuncio con recompensa (/red/dominio/unidad); vacía, el juego no ofrece anuncios con recompensa. No se usa rewardsv2.min.js de Groone: abre solo una ventana que bloquea la página. La unidad de recompensa se leyó de la configuración de Groone para el sitio (27 nov 2026, bloque Enletrados_Rewards_20261127). «anchor_juego»: anchor arriba en los niveles desde el nivel 1 (aprobado por el usuario y su jefe el 28 nov 2026), con su espacio propio; vacío = sin anchor durante el juego.",
+  "nota": "Anuncios de Google Ad Manager a través de Groone (códigos entregados el 27 nov 2026). Con «activo» en false el sitio publicado no muestra anuncios ni ofertas de recompensa (en local se simulan). groone.js se carga fuera de la partida: en portada y páginas de texto al terminar de cargar; en niveles y diario solo cuando aparece la pantalla de completado. «recompensa» es la ruta de la unidad de Ad Manager del anuncio con recompensa (/red/dominio/unidad); vacía, el juego no ofrece anuncios con recompensa. No se usa rewardsv2.min.js de Groone: abre solo una ventana que bloquea la página. La unidad de recompensa se leyó de la configuración de Groone para el sitio (27 nov 2026, bloque Enletrados_Rewards_20261127). «anchor_juego»: anchor arriba en los niveles desde el nivel 1 (aprobado por el usuario y su jefe el 28 nov 2026), con su espacio propio; vacío = sin anchor durante el juego. Content5 (segundo display en «nivel completado», 30 nov 2026) se apagó el 2 dic 2026: con él bajó el eCPM de la viñeta (1,23 → 0,38–0,55) y de Content3 (0,27 → 0,08–0,11). Para reactivarlo: \"nivel_completado_2\": \"Content5\" en «espacios».",
   "activo": true,
   "groone": {
     "network": "23070559321",
@@ -13,7 +13,6 @@
     "portada": "Content1",
     "como_jugar": "Content2",
     "nivel_completado": "Content3",
-    "nivel_completado_2": "Content5",
     "diario_completado": "Content4"
   },
   "recompensa": "/23070559321/enletrados.cosmovil.com.mx/Enletrados_Rewards_20261127",
