@@ -81,15 +81,16 @@ async function formar(p, palabra) {
   for (const w of delDia) { await formar(p, w); await espera(1200); }
   await espera(1800); await p.screenshot({ path: path.join(SALIDA, "diario-completo.png") });
   if (!(await p.evaluate(() => !!document.querySelector(".hoja .resultado")))) problemas.push("Diario: no apareció el resultado para compartir");
-  // Navegador de Facebook (Android): después del nivel 3 se ofrece seguir en el navegador del teléfono, con el avance en el enlace
+  // Navegador de Facebook (Android): desde el 3 dic 2026 ya no se ofrece salir del navegador de Facebook
   await p.setUserAgent("Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Mobile Safari/537.36 [FBAN/EMA;FBLC/es_LA;FBAV/450.0]");
   await p.goto(`${BASE}/nivel/3/`, { waitUntil: "load" }); await espera(1500);
   for (const w of await p.evaluate(() => JSON.parse(document.getElementById("datos-nivel").textContent).palabras.map(x => x.p))) { await formar(p, w); await espera(1200); }
   await espera(2000);
   const enlace = await p.evaluate(() => { const a = document.querySelector('.hoja [data-accion="abrir-externo"]'); if (a) a.scrollIntoView(); return a && a.getAttribute("href"); });
   await espera(400); await p.screenshot({ path: path.join(SALIDA, "navegador-facebook.png") });
-  if (!enlace || !enlace.startsWith("intent://")) problemas.push("Navegador de Facebook: no apareció el botón para abrir en el navegador");
-  else {
+  // «Guarda tu avance» quitada el 3 dic 2026 (rechazo de Meta por spam_policy): ahora NO debe aparecer
+  if (enlace || await p.evaluate(() => !!document.querySelector(".hoja .externo"))) problemas.push("Navegador de Facebook: volvió a aparecer «Guarda tu avance»");
+  else if (false) {
     // el avance viaja: se abre el enlace en un navegador «nuevo» (sin datos) y debe llegar con los mismos niveles
     const ruta = enlace.replace(/^intent:\/\/[^/]+/, "").replace(/#Intent.*$/, "");
     const otro = await nuevaPagina(nav, 390, 844);

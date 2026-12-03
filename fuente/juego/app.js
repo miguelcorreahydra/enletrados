@@ -1165,28 +1165,10 @@
     var datos = btoa(unescape(encodeURIComponent(JSON.stringify(p)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
     return ruta + "?enl=" + datos;
   }
-  function ofertaNavegador(n, ruta) {
-    if (!EN_META || n < 3) return "";
-    var o = leer("externo", { veces: 0, ultima: null });
-    if (o.veces >= 2 || (o.ultima && diasEntre(o.ultima, HOY) < 3)) return "";
-    o.veces++; o.ultima = HOY; guardar("externo", o); evento("enl_navegador_externo", { accion: "ofrecido", ios: IOS });
-    var url = location.origin + enlaceConAvance(ruta), h = '<div class="externo"><b>Guarda tu avance</b><small>Ábrelo en el navegador de tu teléfono para volver cuando quieras y seguir donde quedaste.</small>';
-    if (IOS) {
-      try { history.replaceState(null, "", enlaceConAvance(location.pathname)); } catch (e) {} // así «Abrir en el navegador» lleva el avance
-      h += '<ol><li>Toca <b>•••</b> arriba a la derecha.</li><li>Elige <b>«Abrir en el navegador externo»</b>.</li></ol>' +
-        '<div class="botones"><button class="boton sec" data-accion="copiar-enlace" data-url="' + url + '">Copiar el enlace</button>';
-    } else {
-      var intent = "intent://" + location.host + enlaceConAvance(ruta) + "#Intent;scheme=" + location.protocol.replace(":", "") + ";end";
-      h += '<div class="botones"><a class="boton sec" data-accion="abrir-externo" data-google-interstitial="false" href="' + intent + '">Abrir en mi navegador</a>';
-    }
-    return h + '<button class="boton sec" data-accion="ocultar-externo">Ahora no</button></div></div>';
-  }
-  document.addEventListener("click", function (e) {
-    var b = e.target.closest && e.target.closest('[data-accion="abrir-externo"],[data-accion="copiar-enlace"],[data-accion="ocultar-externo"]'); if (!b) return;
-    if (b.dataset.accion === "ocultar-externo") { var t = b.closest(".externo"); if (t) t.remove(); return; }
-    evento("enl_navegador_externo", { accion: b.dataset.accion === "abrir-externo" ? "abrir" : "copiar", ios: IOS });
-    if (b.dataset.accion === "copiar-enlace") { try { navigator.clipboard.writeText(b.dataset.url); aviso("Enlace copiado: pégalo en Safari"); } catch (x) {} }
-  });
+  // «Guarda tu avance» (abrir el juego fuera del navegador de Facebook o Instagram, con enlace intent:// en Android):
+  // QUITADA el 3 dic 2026. Meta rechazó todos los anuncios por spam_policy y sacar al jugador de su navegador es una de
+  // las causas probables. El código anterior está en el historial de git (commit 82eee16, fuente/juego/app.js).
+  function ofertaNavegador() { return ""; }
   // El juego ya no usa service worker (26 nov 2026): si quedó alguno de una versión anterior, se da de baja.
   if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); }).catch(function () {});
 
