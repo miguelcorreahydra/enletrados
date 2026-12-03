@@ -84,7 +84,8 @@ Responder siempre en español.
   `google.com, pub-5119245763044424, DIRECT, f08c47fec0942fa0`. `fuente/juego/anuncios.js` carga `groone.js` así:
   portada y páginas de texto, 1,2 s después de la página (con `data-anchor="TOP"`); niveles y diario, **solo cuando
   aparece la pantalla de completado** (groone busca los `div groone` una sola vez), con `data-interstitial` desde el
-  nivel 3. Espacios: portada Content1, cómo jugar Content2, nivel completado Content3, diario completado Content4
+  nivel 3. **Límite de la viñeta (3 dic 2026):** como mucho una cada 3 niveles y con 90 s desde la última vista (`enl_vineta`;
+  el 2 dic su CTR llegó a 9,3 %). Espacios: portada Content1, cómo jugar Content2, nivel completado Content3, diario completado Content4
   y Content5 (30 nov 2026, segundo display en nivel completado), **apagado el 2 dic 2026**: con él bajó el eCPM de la viñeta
   (1,23 → 0,38–0,55) y de Content3 (0,27 → 0,08–0,11). **Precarga (2 dic 2026):** a los 3 s de abrir un nivel o el Diario se
   descargan groone.js y el GPT sin ejecutar groone ni pedir anuncios, para que el anuncio de «nivel completado» llegue antes. Muro de ofertas bloqueado con `googlefc.controlledMessagingFunction`.
@@ -377,7 +378,7 @@ Responder siempre en español.
 | Paso al nivel siguiente | Viñeta | Al navegar a `/nivel/N+1/`, desde el nivel 3 y con límite de frecuencia. Nunca al abrir el sitio. |
 | Pantalla «nivel completado» | Display | Debajo del botón «Siguiente nivel», con 32 px de margen o más. |
 | Portada, mundos, cómo jugar | Display y anchor | Fuera de la partida. |
-| Durante la partida | **Anchor arriba** (desde el 28 nov 2026, pedido por el usuario y su jefe) | **Solo en niveles de crucigrama chico** (hasta 5 filas y 6 palabras: 125 de 300; `data-anchor-juego`), nunca en los grandes ni abajo junto a la rueda. **Desde el 2 dic 2026, con espacio reservado** (`data-anchor-reserva`, `--anchor-reserva` = 84 + 12 px, medido con el anuncio real en iPhone; solo en pantallas de 700 px de alto o más; si llega un anuncio más alto, la franja crece hasta su borde + 12 px, solo crece y nunca durante un gesto): el juego empieza más abajo desde que carga y el anuncio ya no tapa la cabecera (antes la tapaba y el CTR llegó a 3,46 %). Nada se mueve al aparecer. Vigilar su CTR en Groone: si sigue arriba de ~1 %, se quita. |
+| Durante la partida | **Anchor arriba** (desde el 28 nov 2026, pedido por el usuario y su jefe) | **Solo en niveles de crucigrama chico** (hasta 5 filas y 6 palabras; `data-anchor-juego`) y **desde el nivel 6** (3 dic 2026: Meta rechazó un anuncio por `spam_policy`; la página de destino y los niveles 1–5 van sin anuncios), nunca en los grandes ni abajo junto a la rueda. **Desde el 2 dic 2026, con espacio reservado** (`data-anchor-reserva`, `--anchor-reserva` = 84 + 12 px, medido con el anuncio real en iPhone; solo en pantallas de 700 px de alto o más; si llega un anuncio más alto, la franja crece hasta su borde + 12 px, solo crece y nunca durante un gesto): el juego empieza más abajo desde que carga y el anuncio ya no tapa la cabecera (antes la tapaba y el CTR llegó a 3,46 %). Nada se mueve al aparecer. Vigilar su CTR en Groone: si sigue arriba de ~1 %, se quita. |
 
 - **Muro de ofertas** (Offerwall de Google): apagado en todo el sitio. Se bloquea por código con
   `googlefc.controlledMessagingFunction`, definida antes del tag.
