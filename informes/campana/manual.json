@@ -508,12 +508,147 @@
           }
         ]
       }
+    },
+    "2026-12-02": {
+      "meta": {
+        "gasto_cop": 19457,
+        "impresiones": 4143,
+        "clics": 115,
+        "ctr_pct": 2.78,
+        "visitas": 92,
+        "resultados_n3": 40,
+        "costo_resultado_cop": 486,
+        "anuncios": [
+          {
+            "anuncio": "Anuncio 1",
+            "gasto_cop": 0,
+            "impresiones": 0,
+            "clics": 0,
+            "ctr_pct": 0,
+            "visitas": 0,
+            "resultados_n3": 0,
+            "costo_resultado_cop": null
+          },
+          {
+            "anuncio": "Anuncio 2",
+            "gasto_cop": 1598,
+            "impresiones": 297,
+            "clics": 13,
+            "ctr_pct": 4.38,
+            "visitas": 10,
+            "resultados_n3": 4,
+            "costo_resultado_cop": 400
+          },
+          {
+            "anuncio": "Anuncio 3",
+            "gasto_cop": 17530,
+            "impresiones": 3778,
+            "clics": 102,
+            "ctr_pct": 2.7,
+            "visitas": 82,
+            "resultados_n3": 36,
+            "costo_resultado_cop": 487
+          },
+          {
+            "anuncio": "Anuncio 4",
+            "gasto_cop": 0,
+            "impresiones": 0,
+            "clics": 0,
+            "ctr_pct": 0,
+            "visitas": 0,
+            "resultados_n3": 0,
+            "costo_resultado_cop": null
+          }
+        ]
+      },
+      "groone": {
+        "solicitudes": 2224,
+        "impresiones": 1170,
+        "relleno_pct": 52.61,
+        "clics": 27,
+        "ctr_pct": 2.31,
+        "ecpm_usd": 0.38,
+        "ingreso_usd": 0.45,
+        "bloques": [
+          {
+            "bloque": "Viñeta (Interstitial)",
+            "solicitudes": 810,
+            "impresiones": 215,
+            "relleno_pct": 26.54,
+            "clics": 20,
+            "ctr_pct": 9.3,
+            "ecpm_usd": 0.7,
+            "ingreso_usd": 0.15
+          },
+          {
+            "bloque": "Anchor (arriba)",
+            "solicitudes": 520,
+            "impresiones": 356,
+            "relleno_pct": 68.46,
+            "clics": 7,
+            "ctr_pct": 1.97,
+            "ecpm_usd": 0.39,
+            "ingreso_usd": 0.14
+          },
+          {
+            "bloque": "Recompensa (Rewards)",
+            "solicitudes": 35,
+            "impresiones": 31,
+            "relleno_pct": 88.57,
+            "clics": 0,
+            "ctr_pct": 0,
+            "ecpm_usd": 2.26,
+            "ingreso_usd": 0.07
+          },
+          {
+            "bloque": "Nivel completado (Content3)",
+            "solicitudes": 618,
+            "impresiones": 343,
+            "relleno_pct": 55.5,
+            "clics": 0,
+            "ctr_pct": 0,
+            "ecpm_usd": 0.17,
+            "ingreso_usd": 0.06
+          },
+          {
+            "bloque": "Nivel completado 2 (Content5)",
+            "solicitudes": 230,
+            "impresiones": 219,
+            "relleno_pct": 95.22,
+            "clics": 0,
+            "ctr_pct": 0,
+            "ecpm_usd": 0.14,
+            "ingreso_usd": 0.03
+          },
+          {
+            "bloque": "Portada (Content1)",
+            "solicitudes": 9,
+            "impresiones": 5,
+            "relleno_pct": 55.56,
+            "clics": 0,
+            "ctr_pct": 0,
+            "ecpm_usd": 0,
+            "ingreso_usd": 0
+          },
+          {
+            "bloque": "Diario completado (Content4)",
+            "solicitudes": 2,
+            "impresiones": 1,
+            "relleno_pct": 50.0,
+            "clics": 0,
+            "ctr_pct": 0,
+            "ecpm_usd": 0,
+            "ingreso_usd": 0
+          }
+        ]
+      }
     }
   },
   "regreso": {
     "2026-11-27": 20.8,
     "2026-11-28..2026-11-29": 22.8,
-    "2026-11-30": 12.9
+    "2026-11-30": 12.9,
+    "2026-12-01": 27.4
   },
-  "nota_regreso": "Regreso al día siguiente: 27 nov = 20,8 % (cohorte de GA4: 11 de 53). 28–29 = 22,8 % estimado con el evento enl_regreso del 29 (18 de 79 llegados el 28; cota alta, porque algunos pueden ser del 27). GA4 aún no procesa esa cohorte. 30 nov = 12,9 % (8 de 62 llegados el 30 volvieron el 1 dic, evento enl_regreso)."
+  "nota_regreso": "Regreso al día siguiente: 27 nov = 20,8 % (cohorte de GA4: 11 de 53). 28–29 = 22,8 % estimado con el evento enl_regreso del 29 (18 de 79 llegados el 28; cota alta, porque algunos pueden ser del 27). GA4 aún no procesa esa cohorte. 30 nov = 12,9 % (8 de 62 llegados el 30 volvieron el 1 dic, evento enl_regreso). 1 dic = 27,4 % (17 de 62; cota alta, el evento también cuenta a los que llegaron antes)."
 }
