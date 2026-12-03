@@ -118,6 +118,13 @@
     });
   }
 
+  // ---- límite de la viñeta (3 dic 2026): se anota cuándo Google la mostró de verdad (app.js decide la próxima) ----
+  if (pagina === "nivel") window.googletag.cmd.push(function () {
+    window.googletag.pubads().addEventListener("impressionViewable", function (e) {
+      if (/Interstitial/i.test(e.slot.getAdUnitPath())) try { localStorage.setItem("enl_vineta", JSON.stringify({ t: Date.now(), n: 0 })); } catch (x) {}
+    });
+  });
+
   // ---- recompensa: la pide el jugador desde la tarjeta «Anuncio» del juego ----
   // app.js llama a recompensa(listo) y espera «visto», «cerrado» o «sin-anuncio».
   if (!CONF.recompensa) return; // sin unidad de recompensa, el juego no ofrece anuncios con recompensa

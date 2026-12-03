@@ -324,6 +324,13 @@
     var nombre = ANUNCIOS === "activos" && document.documentElement.dataset[cual === "diario" ? "espacioDiario" : cual === "nivel2" ? "espacioNivel2" : "espacioNivel"];
     return nombre && /^Content\d+$/.test(nombre) ? '<div class="espacio-anuncio real" data-clarity-mask="true" data-hj-suppress><div groone="' + nombre + '" lazyload="true"></div></div>' : "";
   }
+  // Límite de la viñeta (3 dic 2026): el 2 dic su CTR llegó a 9,3 % con un jugador que pasó 99 niveles en una hora (toques
+  // dobles sobre «Siguiente nivel»). Ahora sale como mucho una vez cada 3 niveles y con 90 s o más desde la última que se
+  // vio. anuncios.js anota en enl_vineta cuándo Google mostró una de verdad; aquí se cuentan los niveles desde entonces.
+  var VINETA_NIVELES = 3, VINETA_MS = 90000;
+  function vinetaEstado() { var v = leer("vineta", null); return v && typeof v.t === "number" && typeof v.n === "number" ? v : null; }
+  function contarNivelVineta() { var v = vinetaEstado(); if (v) guardar("vineta", { t: v.t, n: Math.min(v.n + 1, 99) }); }
+  function vinetaPermitida() { var v = vinetaEstado(); return !v || (v.n >= VINETA_NIVELES && Date.now() - v.t >= VINETA_MS) || v.t > Date.now(); }
   function recompensasHoy() { var r = leer("recompensas", null); return r && r.fecha === HOY ? r.n : 0; }
   function quedanRecompensas() { return hayAnuncios() && recompensasHoy() < TOPE_RECOMPENSAS; }
   function verAnuncio(tipo, alGanar, sinAnuncio) {
@@ -1023,7 +1030,9 @@
       h += repaso();
       if (st.x.length) h += '<p class="extras-nota">Además encontraste ' + st.x.length + " palabra" + (st.x.length > 1 ? "s" : "") + " extra.</p>";
       h += tarjetaRegreso();
-      var sig = D.siguiente ? '<a class="boton prin' + (D.vinetaSiguiente ? " con-vineta" : "") + '" href="' + D.siguiente + '"' + (D.vinetaSiguiente ? "" : ' data-google-interstitial="false"') +
+      contarNivelVineta();
+      var conVineta = D.vinetaSiguiente && vinetaPermitida();
+      var sig = D.siguiente ? '<a class="boton prin' + (conVineta ? " con-vineta" : "") + '" href="' + D.siguiente + '"' + (conVineta ? "" : ' data-google-interstitial="false"') +
         ">Siguiente nivel <svg class=\"i\"><use href=\"#i-flecha\"/></svg></a>" : '<a class="boton prin" href="/mundos/" data-google-interstitial="false">Ver los lugares</a>';
       h += '<div class="botones">' + sig + '<a class="boton sec" href="/" data-google-interstitial="false">Volver al pueblo</a></div>';
       h += ofertaNavegador(D.n, D.siguiente || location.pathname);

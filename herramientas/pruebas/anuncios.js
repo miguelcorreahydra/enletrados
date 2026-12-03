@@ -124,6 +124,15 @@ async function formar(p, palabra) {
     if (e3b.vineta === "true" && e3b.slots.some(s => /^display:Enletrados_Content3_/.test(s)) && fin.lleno) ok(`nivel 3 completado: Content3 y viñeta para «Siguiente nivel» (${e3b.slots.join(", ")})`); else mal("nivel 3 completado: " + JSON.stringify({ e3b, fin }));
     const sal = await p.evaluate(() => { dispatchEvent(new Event("pagehide")); dispatchEvent(new Event("pagehide")); return (window.dataLayer || []).filter(x => x.event === "enl_salida_completado"); });
     if (sal.length === 1 && sal[0].nivel === 3 && sal[0].tipo === "anuncio_cargado" && /s/.test(sal[0].estado)) ok(`al salir de «nivel completado» se mide una vez: ${sal[0].tipo}, ${sal[0].estado}`); else mal("enl_salida_completado: " + JSON.stringify(sal));
+    // límite de la viñeta (3 dic 2026): al verse una, los 2 niveles siguientes no la llevan; al tercero, con 90 s o más, sí
+    const vista = await p.evaluate(() => { const ok = window.__gptVinetaVista(); return { ok, v: JSON.parse(localStorage.getItem("enl_vineta") || "null") }; });
+    if (vista.ok && vista.v && vista.v.n === 0) ok("al verse la viñeta se anota en enl_vineta"); else mal("viñeta vista no anotada: " + JSON.stringify(vista));
+    const conVin = async (n, estado) => { await p.evaluate((n, e) => { const pr = JSON.parse(localStorage.getItem("enl_progreso")); pr.hechos = Array.from({ length: n - 1 }, (_, i) => i + 1);
+      localStorage.setItem("enl_progreso", JSON.stringify(pr)); localStorage.setItem("enl_vineta", JSON.stringify(e)); localStorage.removeItem("enl_partida_" + n); }, n, estado);
+      await ir(`/nivel/${n}/`, 1500); await completar(); return p.evaluate(() => { const a = document.querySelector(".hoja .botones a.prin"); return a && a.dataset.googleInterstitial !== "false"; }); };
+    const r1 = await conVin(11, { t: Date.now(), n: 0 }), r2 = await conVin(12, { t: Date.now() - 200000, n: 1 }), r3 = await conVin(13, { t: Date.now() - 200000, n: 2 }), r4 = await conVin(14, { t: Date.now() - 30000, n: 5 });
+    if (!r1 && !r2 && r3 && !r4) ok("límite de la viñeta: no en los 2 niveles siguientes, sí al tercero con 90 s o más, no si pasaron menos de 90 s");
+    else mal("límite de la viñeta: " + JSON.stringify({ r1, r2, r3, r4 }));
     const CAP = path.join(__dirname, "capturas"); fs.mkdirSync(CAP, { recursive: true });
     await p.evaluate(() => { const d = document.querySelector(".espacio-anuncio.real"); d && d.scrollIntoView({ block: "center" }); }); await espera(400);
     await p.screenshot({ path: path.join(CAP, "anuncio-nivel-completado.png") });

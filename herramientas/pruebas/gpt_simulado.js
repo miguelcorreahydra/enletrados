@@ -6,6 +6,8 @@
   if (window.__gpt && window.googletag && window.googletag.apiReady) return;
   var previo = window.googletag || {}, cola = previo.cmd || [], oyentes = {}, n = 0;
   var reg = window.__gpt = { slots: [], servicios: false, eventos: [] };
+  // como cuando Google muestra la viñeta al tocar un enlace: avisa impressionViewable de la unidad Interstitial
+  window.__gptVinetaVista = function () { var v = reg.slots.filter(function (s) { return s.tipo === "vineta"; })[0]; if (v) emitir("impressionViewable", { slot: v }); return !!v; };
   function emitir(tipo, e) { e.type = tipo; reg.eventos.push(tipo); (oyentes[tipo] || []).forEach(function (f) { f(e); }); }
   function Slot(ruta, tipo, div) { this.ruta = ruta; this.tipo = tipo; this.div = div || "fuera-" + (++n); this.vivo = true; }
   Slot.prototype.addService = function () { return this; };
