@@ -219,7 +219,9 @@ niveles.forEach((l, i) => {
     postal: pos === 15 ? "dia" : pos === totalMundo ? "noche" : null };
   // fondo del lugar según la hora (1–10 mañana, 11–20 tarde, 21–30 noche, con los colores oscuros): herramientas/lib/fondos.js
   const hora = FONDOS.horaDe(pos), fo = FONDOS.fondo(m, hora, n);
-  const chico = l.filas <= 5 && l.palabras.length <= 6;
+  // anchor durante el juego: solo crucigramas chicos y desde el nivel 6 (3 dic 2026: Meta rechazó un anuncio por
+  // spam_policy; la página de destino y los primeros minutos del jugador van sin anuncios)
+  const chico = l.filas <= 5 && l.palabras.length <= 6 && n >= 6;
   pagina(`/nivel/${n}/`, { titulo: `Nivel ${n} · ${m.lugar} · Enletrados`, pagina: "nivel", clase: "nivel", robots: "noindex, follow", indexar: false,
     // anchor arriba solo en crucigramas chicos (hasta 5 filas y 6 palabras): con el anuncio abierto, en un celular de
     // 360 × 740, las casillas quedan en 42 px o más. En los grandes no va nunca (pedido del usuario, 28 nov 2026).

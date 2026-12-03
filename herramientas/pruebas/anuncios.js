@@ -71,8 +71,11 @@ async function formar(p, palabra) {
     if (ec.slots.some(s => /^display:Enletrados_Content2_/.test(s))) ok("cómo jugar: Content2"); else mal("cómo jugar: " + JSON.stringify(ec));
 
     // 2) niveles y diario
+    // niveles 1 a 5 sin anchor (3 dic 2026, rechazo de Meta por spam_policy): la página de destino va limpia
     await progreso({ hechos: [], monedas: 100, llegada: "2026-11-01" }); await ir("/nivel/1/");
-    const e1 = await estado(); if (!e1.groone && e1.slots.length === 1 && /^anchor:enl_prueba_anchor_juego/.test(e1.slots[0])) ok("nivel 1 mientras se juega: solo el anchor de arriba (sin groone, display ni viñeta)"); else mal("nivel 1 en juego: " + JSON.stringify(e1));
+    const e0 = await estado(); if (!e0.groone && !e0.slots.length) ok("nivel 1 (página de destino): ningún anuncio mientras se juega"); else mal("nivel 1 con anuncios: " + JSON.stringify(e0));
+    await progreso({ hechos: [1, 2, 3, 4, 5, 6], monedas: 100, llegada: "2026-11-01" }); await ir("/nivel/7/");
+    const e1 = await estado(); if (!e1.groone && e1.slots.length === 1 && /^anchor:enl_prueba_anchor_juego/.test(e1.slots[0])) ok("nivel 7 mientras se juega: solo el anchor de arriba (sin groone, display ni viñeta)"); else mal("nivel 7 en juego: " + JSON.stringify(e1));
     // el juego no se mueve con el anchor (decisión del usuario): ni al aparecer ni al ocultarlo
     const pos = () => p.evaluate(() => Math.round(document.querySelector(".cabecera").getBoundingClientRect().top) + "/" + Math.round(document.getElementById("rueda").getBoundingClientRect().top));
     const antes = await pos(); await p.evaluate(() => window.__gptAnchorOcultar()); await espera(800); const despues = await pos();
@@ -98,18 +101,19 @@ async function formar(p, palabra) {
       if (r && r.libre >= 12) ok(`anchor de ${alto} px: la franja se ajusta y los botones quedan ${r.libre} px debajo (casillas de ${r.celda} px)`); else mal(`anchor de ${alto} px tapa la cabecera: ` + JSON.stringify(r));
     }
     await p.evaluate(() => { delete window.__gptAnchorAlto; });
+    await progreso({ hechos: [], monedas: 100, llegada: "2026-11-01" }); await ir("/nivel/1/");
     await completar(); const e1b = await estado();
     if (e1b.slots.some(s => /^display:Enletrados_Content3_/.test(s)) && !e1b.vineta && !e1b.anchor) ok("nivel 1 completado: Content3, sin viñeta ni anchor"); else mal("nivel 1 completado: " + JSON.stringify(e1b));
     await ir("/nivel/2/", 1500);
     if (await p.evaluate(() => [...document.querySelectorAll("a")].every(a => a.dataset.googleInterstitial === "false"))) ok("nivel 2: todos los enlaces con la viñeta apagada"); else mal("nivel 2: hay enlaces que podrían disparar la viñeta");
     await progreso({ hechos: [1, 2], monedas: 100, llegada: "2026-11-01" }); await ir("/nivel/3/");
-    const e3 = await estado(); if (!e3.groone && e3.slots.every(s => s.startsWith("anchor:"))) ok("nivel 3 mientras se juega: solo el anchor de arriba"); else mal("nivel 3 en juego: " + JSON.stringify(e3));
+    const e3 = await estado(); if (!e3.groone && !e3.slots.length) ok("nivel 3 mientras se juega: ningún anuncio"); else mal("nivel 3 en juego: " + JSON.stringify(e3));
     // precarga (1 dic 2026): a los ~3 s se descargan groone.js y el GPT, sin ejecutar groone ni crear espacios
     await espera(1500);
     const pre = await p.evaluate(() => ({ link: !!document.querySelector('link[rel="preload"][href="https://genius.groone.com/groone.js"]'),
       gpt: !!document.querySelector('script[src*="gpt.js"]'), groone: !!document.getElementById("grooneads"), espacios: document.querySelectorAll("[groone]").length }));
     const e3p = await estado();
-    if (pre.link && pre.gpt && !pre.groone && !pre.espacios && pedidoGroone && e3p.slots.every(s => s.startsWith("anchor:"))) ok("nivel 3 mientras se juega: groone.js y el GPT precargados, sin ejecutar groone ni pedir anuncios");
+    if (pre.link && pre.gpt && !pre.groone && !pre.espacios && pedidoGroone && !e3p.slots.length) ok("nivel 3 mientras se juega: groone.js y el GPT precargados, sin ejecutar groone ni pedir anuncios");
     else mal("precarga: " + JSON.stringify(Object.assign(pre, { pedido: !!pedidoGroone, slots: e3p.slots })));
     await completar(); const e3b = await estado();
     const fin = await p.evaluate(() => { const ds = document.querySelectorAll(".hoja .espacio-anuncio.real"), d = ds[ds.length - 1], b = document.querySelector("a.con-vineta");
