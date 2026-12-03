@@ -46,7 +46,8 @@ Responder siempre en español.
   - **sin app instalable y sin service worker** (decisión del usuario, 26 nov 2026): por ahora es un juego de navegador
     y **no se promete app** en ningún texto. Se quitaron el manifiesto, la oferta de instalar y `sw.js`; el juego da de
     baja cualquier service worker que haya quedado;
-  - navegador de Facebook o Instagram: después del nivel 3, en la pantalla de nivel completado, una tarjeta opcional
+  - navegador de Facebook o Instagram: **QUITADA el 3 dic 2026** (Meta rechazó los 4 anuncios por `spam_policy`; sacar al
+    jugador del navegador de Meta con `intent://` es causa probable; el código está en el historial, commit 82eee16). Era: después del nivel 3, en la pantalla de nivel completado, una tarjeta opcional
     «Guarda tu avance» (botón con enlace `intent://` en Android, guía de «•••» en iPhone). El avance viaja en el enlace
     (`?enl=`) y se borra de la barra al llegar. Se ofrece una vez y, como mucho, otra a los 3 días. Evento
     `enl_navegador_externo` (ofrecido, abrir, copiar, llego);
